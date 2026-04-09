@@ -17,14 +17,14 @@ import plotly.express as px
 import plotly.graph_objects as go
 import networkx as nx
 
-from pipeline_config import PipelineConfig
-from pipeline_core import run_pipeline, collect_summary_from_dir
-from llm_literature import (
+from motif2gene.pipeline_config import PipelineConfig
+from motif2gene.pipeline_core import run_pipeline, collect_summary_from_dir
+from motif2gene.llm_literature import (
     generate_literature_report,
     load_existing_literature_report,
     load_citation_verification,
 )
-from reference_store import (
+from motif2gene.reference_store import (
     list_references, get_reference, save_reference, delete_reference,
     YEAST_CHROM_MAPPING,
     list_jaspar_dbs, save_jaspar_db, delete_jaspar_db,

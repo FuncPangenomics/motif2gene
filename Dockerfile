@@ -51,7 +51,8 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # ---- Application code -------------------------------------------------------
-COPY *.py .
+COPY motif2gene/ ./motif2gene/
+COPY app.py run_pipeline.py .
 
 # ---- Runtime ----------------------------------------------------------------
 EXPOSE 8501

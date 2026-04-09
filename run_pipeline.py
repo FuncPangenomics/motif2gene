@@ -37,8 +37,8 @@ import os
 import sys
 import argparse
 
-from pipeline_config import PipelineConfig
-from pipeline_core import run_pipeline
+from motif2gene.pipeline_config import PipelineConfig
+from motif2gene.pipeline_core import run_pipeline
 
 
 def _resolve_chrom_mapping(reference_fasta: str | None,
@@ -77,7 +77,7 @@ def _resolve_chrom_mapping(reference_fasta: str | None,
         )
 
     if yeast_chrom_mapping:
-        from reference_store import YEAST_CHROM_MAPPING
+        from motif2gene.reference_store import YEAST_CHROM_MAPPING
 
         chrom_mapping = dict(YEAST_CHROM_MAPPING)
         print(

@@ -11,7 +11,7 @@ import os
 import traceback
 from collections import Counter
 
-from pipeline_config import PipelineConfig
+from .pipeline_config import PipelineConfig
 
 
 def run_pipeline(config: PipelineConfig, on_progress=None):
@@ -322,28 +322,28 @@ def _build_steps(cfg: PipelineConfig):
 # ------------------------------------------------------------------
 
 def _step_gff_to_bed(cfg: PipelineConfig):
-    from convert_gff2bed import convert_gff_to_bed
+    from .convert_gff2bed import convert_gff_to_bed
     ok = convert_gff_to_bed(cfg.gff_file, cfg.reference_bed)
     if not ok:
         raise RuntimeError("GFF to BED conversion failed.")
 
 
 def _step_bowtie2(cfg: PipelineConfig):
-    from bowtie2_runner import build_index, align
+    from .bowtie2_runner import build_index, align
     index_prefix = os.path.join(cfg.output_dir, "bt2_index")
     build_index(cfg.reference_fasta, index_prefix)
     align(index_prefix, cfg.regions_fasta, cfg.aligned_sam_path)
 
 
 def _step_sam_to_bed(cfg: PipelineConfig):
-    from sam_to_bed import sam_to_bed
+    from .sam_to_bed import sam_to_bed
     ok = sam_to_bed(cfg.aligned_sam_path, cfg.aligned_bed_path)
     if not ok:
         raise RuntimeError("SAM to BED conversion failed.")
 
 
 def _step_nearest_genes(cfg: PipelineConfig):
-    from bedtools_closest import run as bedtools_run
+    from .bedtools_closest import run as bedtools_run
     bedtools_run(
         query_bed=cfg.aligned_bed_path,
         reference_bed=cfg.reference_bed,
@@ -353,19 +353,19 @@ def _step_nearest_genes(cfg: PipelineConfig):
 
 
 def _step_meme(cfg: PipelineConfig):
-    from meme_runner import run_meme
+    from .meme_runner import run_meme
     run_meme(cfg.regions_fasta, cfg.meme_output_dir)
 
 
 def _step_tomtom(cfg: PipelineConfig):
-    from meme_runner import run_tomtom
+    from .meme_runner import run_tomtom
     os.makedirs(cfg.tomtom_output_dir, exist_ok=True)
     jaspar = cfg.jaspar_db  # may be None – runner handles default
     run_tomtom(cfg.meme_xml_path, jaspar, cfg.tomtom_output_dir)
 
 
 def _step_integrate(cfg: PipelineConfig):
-    from interpret_meme_tomtom_genes import run as integrate_run
+    from .interpret_meme_tomtom_genes import run as integrate_run
     integrate_run(
         meme_file=cfg.meme_txt_path,
         tomtom_file=cfg.tomtom_tsv_path,
@@ -376,7 +376,7 @@ def _step_integrate(cfg: PipelineConfig):
 
 
 def _step_map_tfs(cfg: PipelineConfig):
-    from map_tomtom_tfs_to_genes import run as map_run
+    from .map_tomtom_tfs_to_genes import run as map_run
     map_run(
         tomtom_file=cfg.tomtom_tsv_path,
         meme_file=cfg.meme_txt_path,
@@ -387,7 +387,7 @@ def _step_map_tfs(cfg: PipelineConfig):
 
 
 def _step_final_csv(cfg: PipelineConfig):
-    from build_tf_closest_genes_report import run as csv_run
+    from .build_tf_closest_genes_report import run as csv_run
     csv_run(
         report_path=cfg.tf_gene_mapping_report,
         csv_out=cfg.final_csv,

@@ -111,41 +111,32 @@ docker exec -it dis_spring-motif2gene-1 python run_pipeline.py \
 
 ## Architecture
 
-```
-Browser → Streamlit UI (app.py, port 8501)
-              │
-              ▼
-        PipelineConfig → pipeline_core.py (orchestrator)
-              │
-    ┌────┬────┼────┬────┬────┐
-    ▼    ▼    ▼    ▼    ▼    ▼
-  GFF→  BT2  SAM→ Near  MEME TOMTOM
-  BED       BED  Genes    │
-                     ┌────┼────┐
-                     ▼    ▼    ▼
-                  Integrate Map  CSV
-```
+The Streamlit UI drives `motif2gene.pipeline_core`, which runs alignment (Bowtie2), motif discovery (MEME / TOMTOM), and reporting steps; persistent data lives under Docker volumes (`/app/output`, `/app/data`).
+
+![Motif2Gene pipeline overview](pipeline.png)
 
 ## Project Structure
 
 ```
-├── app.py                             # Streamlit web UI
-├── pipeline_core.py                   # Pipeline orchestrator
-├── pipeline_config.py                 # Config dataclass
-├── reference_store.py                 # Reference/JASPAR persistence
+├── app.py                             # Streamlit web UI (imports motif2gene)
 ├── run_pipeline.py                    # CLI entry point
-├── bowtie2_runner.py                  # Bowtie2 wrapper
-├── meme_runner.py                     # MEME/TOMTOM wrapper
-├── convert_gff2bed.py                 # GFF → BED (smart gene extraction)
-├── sam_to_bed.py                      # SAM → BED
-├── extract_coordinates.py             # Coordinate extraction
-├── bedtools_closest.py                # Nearest gene finder
-├── interpret_meme_tomtom_genes.py     # MEME+TOMTOM+genes integration
-├── map_tomtom_tfs_to_genes.py         # TF→gene mapping
-├── build_tf_closest_genes_report.py   # Final CSV builder
-├── Dockerfile                         # Docker image (Ubuntu + Python + Bowtie2 + MEME)
-├── docker-compose.yml                 # Docker Compose with persistent volumes
-└── requirements.txt                   # Python deps (streamlit, pandas, plotly, networkx)
+├── motif2gene/                        # Python package (pipeline + helpers)
+│   ├── pipeline_core.py               # Orchestrator
+│   ├── pipeline_config.py             # Config dataclass
+│   ├── reference_store.py             # Reference/JASPAR persistence
+│   ├── llm_literature.py              # Optional literature report generation
+│   ├── bowtie2_runner.py              # Bowtie2 wrapper
+│   ├── meme_runner.py                 # MEME/TOMTOM wrapper
+│   ├── convert_gff2bed.py             # GFF → BED
+│   ├── sam_to_bed.py                  # SAM → BED
+│   ├── extract_coordinates.py         # Coordinate extraction
+│   ├── bedtools_closest.py            # Nearest gene finder
+│   ├── interpret_meme_tomtom_genes.py
+│   ├── map_tomtom_tfs_to_genes.py
+│   └── build_tf_closest_genes_report.py
+├── Dockerfile
+├── docker-compose.yml
+└── requirements.txt
 ```
 
 ## Stopping / Restarting
