@@ -1,0 +1,40 @@
+# Data files (user uploads through UI)
+reference/
+bowtie2/
+output/
+*.sam
+*.bed
+*.tsv
+*.csv
+*.fa
+*.fasta
+*.fsa
+*.gff
+*.gff3
+
+# MEME/TOMTOM outputs
+*_meme_output/
+*_tomtom_output/
+
+# Reports
+*_report.txt
+*_Report.txt
+
+# Old config / scripts
+config.yaml
+config.py
+pipeline_paths_config.py
+run_pipeline_with_paths.py
+*.bat
+*.ps1
+
+# Git / IDE
+.git/
+.gitignore
+.cursor/
+*.md
+
+# Python
+__pycache__/
+*.pyc
+.venv/

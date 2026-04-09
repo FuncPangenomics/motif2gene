@@ -1,0 +1,17 @@
+services:
+  motif2gene:
+    build: .
+    env_file:
+      - .env
+    ports:
+      - "8501:8501"
+    volumes:
+      - pipeline-output:/app/output
+      - pipeline-data:/app/data
+      # Top-200 region FASTAs (35 phenotypes); paths in batch_manifest_top200_35.csv use /batch/phenotypes/
+      - C:/Users/sriha/OneDrive/Documents/Top200Regions_35Pheno:/batch/phenotypes:ro
+    restart: unless-stopped
+
+volumes:
+  pipeline-output:
+  pipeline-data:
