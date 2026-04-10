@@ -109,7 +109,7 @@ docker exec -it dis_spring-motif2gene-1 python run_pipeline.py \
     --name my_analysis
 ```
 
-## Architecture
+## WorkFlow
 
 The Streamlit UI drives `motif2gene.pipeline_core`, which runs alignment (Bowtie2), motif discovery (MEME / TOMTOM), and reporting steps; persistent data lives under Docker volumes (`/app/output`, `/app/data`).
 
