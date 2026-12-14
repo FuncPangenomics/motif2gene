@@ -74,6 +74,33 @@ def align(index_prefix, regions_fasta, output_sam, threads=4):
     print(f"[bowtie2] Alignment written to {output_sam}")
 
 
+def align_multi(index_prefix, regions_fasta, output_sam, k=10, threads=4):
+    """Second Bowtie2 pass that reports up to *k* alignments per region (-k).
+
+    The primary alignment (``align``) is left untouched; this pass is only used
+    to find other genome locations that fit a region almost as well.
+    """
+    exe = _find_executable("bowtie2")
+    os.makedirs(os.path.dirname(output_sam) or ".", exist_ok=True)
+    cmd = [
+        exe,
+        "-x", index_prefix,
+        "-f",
+        "-U", regions_fasta,
+        "-S", output_sam,
+        "-k", str(k),
+        "--no-unal",
+        "-p", str(threads),
+    ]
+    print(f"[bowtie2 -k] {' '.join(cmd)}")
+    result = subprocess.run(cmd, capture_output=True, text=True)
+    if result.returncode != 0:
+        raise RuntimeError(
+            f"bowtie2 -k failed (exit {result.returncode}):\n{result.stderr}"
+        )
+    print(f"[bowtie2 -k] Multi-alignment written to {output_sam}")
+
+
 # --- Standalone CLI ---------------------------------------------------------
 if __name__ == "__main__":
     import argparse

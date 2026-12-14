@@ -43,8 +43,14 @@ def parse_meme_txt(meme_file):
     return motif_id_to_consensus
 
 
-def parse_meme_motif_to_regions(meme_file):
-    """Parse MEME output to get motif_id -> region IDs."""
+def parse_meme_motif_to_regions(meme_file, fix_region_counts=True):
+    """Parse MEME output to get motif_id -> region IDs.
+
+    fix_region_counts=True (default): each region counted once per motif, and the
+    final "SUMMARY OF MOTIFS" section is not credited to the last motif.
+    fix_region_counts=False keeps the original paper-era behaviour (counts 3x
+    inflated, last motif over-credited). See CHANGELOG.md.
+    """
     motif_to_regions = defaultdict(list)
     current_motif = None
     if not os.path.exists(meme_file):
@@ -58,10 +64,14 @@ def parse_meme_motif_to_regions(meme_file):
                         current_motif = p
                         break
                 continue
+            if fix_region_counts and line.startswith('SUMMARY OF MOTIFS'):
+                current_motif = None
             if current_motif and line.strip().startswith('FR'):
                 fr_match = re.search(r'FR(\d+)', line)
                 if fr_match:
-                    motif_to_regions[current_motif].append(f"FR{fr_match.group(1)}")
+                    fr_id = f"FR{fr_match.group(1)}"
+                    if not fix_region_counts or fr_id not in motif_to_regions[current_motif]:
+                        motif_to_regions[current_motif].append(fr_id)
     return motif_to_regions
 
 
@@ -81,8 +91,10 @@ def parse_nearest_genes_bed(genes_bed):
     return region_to_gene
 
 
-def build_motif_to_genes_from_meme_and_bed(meme_file, genes_bed):
-    motif_to_regions = parse_meme_motif_to_regions(meme_file)
+def build_motif_to_genes_from_meme_and_bed(meme_file, genes_bed, alt_genes=None, fix_region_counts=True):
+    """motif -> gene -> region count. alt_genes ({region: [genes]}) adds genes found
+    at other near-identical genome locations of a region."""
+    motif_to_regions = parse_meme_motif_to_regions(meme_file, fix_region_counts=fix_region_counts)
     region_to_gene = parse_nearest_genes_bed(genes_bed)
     motif_to_genes = defaultdict(lambda: defaultdict(int))
     for motif_id, regions in motif_to_regions.items():
@@ -90,6 +102,8 @@ def build_motif_to_genes_from_meme_and_bed(meme_file, genes_bed):
             gene = region_to_gene.get(region)
             if gene:
                 motif_to_genes[motif_id][gene] += 1
+            for alt_gene in (alt_genes or {}).get(region, []):
+                motif_to_genes[motif_id][alt_gene] += 1
     return motif_to_genes
 
 
@@ -124,12 +138,14 @@ def get_tf_name(tf_id):
 # ---------------------------------------------------------------------------
 
 def create_tf_gene_mapping_report(tomtom_file, meme_file, integrated_report,
-                                  output_file, genes_bed=None):
+                                  output_file, genes_bed=None, alt_genes=None,
+                                  fix_region_counts=True):
     motif_consensus_to_tfs = parse_tomtom_tsv(tomtom_file)
     all_consensus = parse_meme_txt(meme_file)
 
     if genes_bed and os.path.exists(genes_bed):
-        motif_to_genes = build_motif_to_genes_from_meme_and_bed(meme_file, genes_bed)
+        motif_to_genes = build_motif_to_genes_from_meme_and_bed(
+            meme_file, genes_bed, alt_genes=alt_genes, fix_region_counts=fix_region_counts)
     else:
         motif_to_genes = parse_integrated_report(integrated_report)
 
@@ -173,8 +189,16 @@ def create_tf_gene_mapping_report(tomtom_file, meme_file, integrated_report,
 # Public run() function (called by pipeline_core)
 # ---------------------------------------------------------------------------
 
-def run(tomtom_file, meme_file, integrated_report, output_file, genes_bed=None):
-    """Map TFs to genes and write the mapping report."""
+def run(tomtom_file, meme_file, integrated_report, output_file, genes_bed=None,
+        strand_csv=None, legacy=False):
+    """Map TFs to genes and write the mapping report.
+
+    legacy=True reproduces the paper-era report (regions 3x inflated, primary
+    genome location only). Default: regions counted once per motif and genes at
+    other near-identical genome locations (strand_csv) are included.
+    """
+    from .strand_neighbors import alt_location_genes
+    alt_genes = None if legacy else alt_location_genes(strand_csv)
     if not os.path.exists(integrated_report) and not (
         os.path.exists(meme_file) and genes_bed and os.path.exists(genes_bed)
     ):
@@ -184,6 +208,7 @@ def run(tomtom_file, meme_file, integrated_report, output_file, genes_bed=None):
         )
     create_tf_gene_mapping_report(
         tomtom_file, meme_file, integrated_report, output_file, genes_bed=genes_bed,
+        alt_genes=alt_genes, fix_region_counts=not legacy,
     )
 
 

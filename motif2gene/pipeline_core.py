@@ -337,8 +337,12 @@ def _build_steps(cfg: PipelineConfig):
         steps.append(("Aligning with Bowtie2", lambda: _step_bowtie2(cfg)))
         # 3. SAM -> BED
         steps.append(("Converting SAM to BED", lambda: _step_sam_to_bed(cfg)))
+        # 3b. Alternative genome locations (near-identical copies)
+        steps.append(("Finding alternative genome locations", lambda: _step_alt_locations(cfg)))
         # 4. Nearest genes
         steps.append(("Finding nearest genes", lambda: _step_nearest_genes(cfg)))
+        # 4b. Strand-aware neighbors (same/opposite x upstream/downstream)
+        steps.append(("Finding strand-aware gene neighbors", lambda: _step_strand_neighbors(cfg)))
         # 5. Known motif branch with FIMO
         steps.append(("Running FIMO known-motif mapping", lambda: _step_fimo_known(cfg)))
 
@@ -391,6 +395,38 @@ def _step_nearest_genes(cfg: PipelineConfig):
     )
 
 
+def _step_alt_locations(cfg: PipelineConfig):
+    """Second Bowtie2 pass (-k) to find other near-identical genome locations.
+
+    The primary alignment is not changed. If the -k pass cannot run, the
+    pipeline continues with the primary location only.
+    """
+    from .alt_locations import run as locations_run
+    from .bowtie2_runner import align_multi
+    index_prefix = os.path.join(cfg.output_dir, "bt2_index")
+    multi_sam = None
+    if cfg.legacy_paper_mode:
+        print("[alt-locations] paper-compatible mode: primary location only (no Bowtie2 -k pass).")
+    else:
+        try:
+            align_multi(index_prefix, cfg.regions_fasta, cfg.aligned_all_sam_path)
+            multi_sam = cfg.aligned_all_sam_path
+        except Exception as exc:  # keep the run going with the primary alignment
+            print(f"[alt-locations] Bowtie2 -k pass failed ({exc}); primary location only.")
+    locations_run(cfg.aligned_bed_path, multi_sam, cfg.aligned_locations_path)
+
+
+def _step_strand_neighbors(cfg: PipelineConfig):
+    from .strand_neighbors import run as neighbors_run
+    neighbors_run(
+        query_bed=cfg.aligned_bed_path,
+        reference_bed=cfg.reference_bed,
+        output_csv=cfg.strand_neighbors_csv,
+        chrom_mapping=cfg.chrom_mapping,
+        locations_bed=cfg.aligned_locations_path,
+    )
+
+
 def _step_meme(cfg: PipelineConfig):
     from .meme_runner import run_meme
     run_meme(cfg.regions_fasta, cfg.meme_output_dir)
@@ -416,6 +452,9 @@ def _step_integrate(cfg: PipelineConfig):
         genes_file=cfg.nearest_genes_bed_path,
         output_file=cfg.integrated_report,
         phenotype=cfg.name,
+        strand_csv=cfg.strand_neighbors_csv,
+        region_report_csv=cfg.region_neighbors_report,
+        legacy=cfg.legacy_paper_mode,
     )
 
 
@@ -427,6 +466,8 @@ def _step_map_tfs(cfg: PipelineConfig):
         integrated_report=cfg.integrated_report,
         output_file=cfg.tf_gene_mapping_report,
         genes_bed=cfg.nearest_genes_bed_path,
+        strand_csv=cfg.strand_neighbors_csv,
+        legacy=cfg.legacy_paper_mode,
     )
 
 

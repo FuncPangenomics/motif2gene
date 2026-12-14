@@ -166,10 +166,12 @@ div[data-testid="stVerticalBlock"] > div:has(> .stSubheader) { margin-top: 0; }
 # Pipeline step definitions
 # ---------------------------------------------------------------------------
 STEPS_FULL   = [("📋","GFF → BED"),("🧭","Bowtie2 align"),("📄","SAM → BED"),
-                ("🔍","Nearest genes"),("🧬","MEME motifs"),("🎯","TOMTOM TFs"),
+                ("📍","Alt. locations"),
+                ("🔍","Nearest genes"),("↕️","Strand neighbors"),("🔬","FIMO known motifs"),
+                ("🧬","MEME motifs"),("🎯","TOMTOM TFs"),
                 ("🔗","Integrate"),("🗺️","Map TF→genes"),("📊","Final CSV")]
-STEPS_SKIP   = [s for i,s in enumerate(STEPS_FULL) if i not in (4,5)]
-STEPS_REPORT = STEPS_FULL[6:]
+STEPS_SKIP   = [s for i,s in enumerate(STEPS_FULL) if i not in (7,8)]
+STEPS_REPORT = STEPS_FULL[9:]
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -434,6 +436,99 @@ def _metric_html(df):
         f'<div class="metric-card mc-pink"><div class="value">{nr}</div><div class="label">Total Regions</div></div>'
         '</div>'
     )
+
+_STRAND_SLOTS = [
+    ("Same_Up", "Same strand, upstream"),
+    ("Same_Down", "Same strand, downstream"),
+    ("Opp_Up", "Opposite strand, upstream"),
+    ("Opp_Down", "Opposite strand, downstream"),
+]
+
+
+def _compact_strand_view(df):
+    """One cell per slot: GENE | distance | rank. Keeps the table readable."""
+    out = pd.DataFrame(index=df.index)
+    for col in ("Region_ID", "Location_Index", "Location_Count", "Motifs_Found", "TF_Name",
+                "Motif_ID", "Genomic_Start", "Genomic_End"):
+        if col in df.columns:
+            out[col] = df[col]
+    for slot, _label in _STRAND_SLOTS:
+        gene, dist, rank = f"{slot}_Gene", f"{slot}_Distance_bp", f"{slot}_Rank"
+        if gene not in df.columns:
+            continue
+
+        def _cell(r, gene=gene, dist=dist, rank=rank):
+            if not str(r[gene]).strip() or str(r[gene]) == "nan":
+                return ""
+            return f"{r[gene]} | {r[dist]} bp | #{r[rank]}"
+        out[slot] = df.apply(_cell, axis=1)
+    for col in ("Rank1_Slot", "Rank1_Gene"):
+        if col in df.columns:
+            out[col] = df[col]
+    return out
+
+
+def _render_strand_neighbors(run_path, key_prefix="res"):
+    """Show the 4 strand-aware gene records per region (MEME/TOMTOM and FIMO)."""
+    import glob
+    region_csv = os.path.join(run_path, "Region_Strand_Neighbors_Report.csv")
+    fimo_csvs = sorted(glob.glob(os.path.join(run_path, "FIMO_*_Hit_Level_Report.csv")))
+    sources = {}
+    if os.path.isfile(region_csv):
+        sources["MEME / TOMTOM regions"] = region_csv
+    for p in fimo_csvs:
+        try:
+            cols = pd.read_csv(p, nrows=0).columns
+        except Exception:
+            continue
+        if "Rank1_Slot" in cols:
+            sources[f"FIMO hits ({os.path.basename(p).replace('_Hit_Level_Report.csv', '')})"] = p
+    if not sources:
+        return
+
+    st.divider()
+    st.subheader("Strand-aware gene neighbors")
+    st.caption(
+        "For each region, the closest gene in four slots: same or opposite strand as the region, "
+        "upstream or downstream of it (direction relative to the region strand). "
+        "Each slot shows gene | signed distance | rank (#1 = nearest of the four). "
+        "A gene overlapping the region has distance 0 and is placed upstream/downstream by midpoint."
+    )
+    c1, c2, c3 = st.columns([2, 2, 1.4])
+    with c1:
+        src = st.selectbox("Report", list(sources), key=f"{key_prefix}_sn_src")
+    df = pd.read_csv(sources[src], dtype=str, keep_default_na=False)
+    with c2:
+        slots = st.multiselect("Nearest slot", [s for s, _ in _STRAND_SLOTS], key=f"{key_prefix}_sn_slot")
+    with c3:
+        full = st.checkbox("Show coordinates", value=False, key=f"{key_prefix}_sn_full",
+                           help="Gene start/end/strand, overlap flag and rank for every slot.")
+    if "Location_Count" in df.columns:
+        n_multi = df.loc[df["Location_Count"].astype(float) > 1, "Region_ID"].nunique()
+        if n_multi:
+            st.info(
+                f"{n_multi} region(s) fit more than one genome location (near-identical copies). "
+                "Each location has its own row; Location_Index 1 is the primary alignment."
+            )
+            if st.checkbox("Only regions with more than one location", key=f"{key_prefix}_sn_multi"):
+                df = df[df["Location_Count"].astype(float) > 1]
+    if slots:
+        df = df[df["Rank1_Slot"].isin(slots)]
+    gene_q = st.text_input("Find gene (any slot)", key=f"{key_prefix}_sn_gene").strip().upper()
+    if gene_q:
+        gcols = [f"{s}_Gene" for s, _ in _STRAND_SLOTS if f"{s}_Gene" in df.columns]
+        mask = False
+        for g in gcols:
+            mask = mask | df[g].str.upper().str.contains(gene_q, regex=False)
+        df = df[mask]
+    view = df if full else _compact_strand_view(df)
+    st.dataframe(view, use_container_width=True, hide_index=True, height=450)
+    st.download_button(
+        "⬇ Download table (CSV)", df.to_csv(index=False).encode(),
+        f"strand_neighbors_{key_prefix}.csv", "text/csv",
+        use_container_width=True, key=f"{key_prefix}_sn_dl",
+    )
+
 
 def _render_steps(steps, idx=-1, fail=-1):
     h = ""
@@ -802,6 +897,8 @@ with tab_results:
                 use_container_width=True, key="dfc")
         else:
             st.warning("No results CSV in this run.")
+
+        _render_strand_neighbors(sp, key_prefix="res")
 
 
 # ===== TAB 3: EXPLORE ======================================================

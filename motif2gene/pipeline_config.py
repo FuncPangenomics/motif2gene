@@ -26,6 +26,16 @@ class PipelineConfig:
     nearest_genes_bed: Optional[str] = None
     jaspar_db: Optional[str] = None
 
+    # Paper-compatible mode (default off; env M2G_LEGACY_PAPER_MODE=1 turns it on).
+    # Reproduces the published BIBM 2026 behaviour: one genome location per region
+    # (no Bowtie2 -k pass), original region parsing (each region listed 3x per motif in
+    # meme.txt is NOT de-duplicated), and no strand/location columns in the FIMO reports.
+    # See CHANGELOG.md.
+    legacy_paper_mode: bool = field(
+        default_factory=lambda: os.environ.get("M2G_LEGACY_PAPER_MODE", "").strip().lower()
+        in ("1", "true", "yes", "on")
+    )
+
     # Chromosome name mapping (e.g. NCBI accession -> chrI).
     # Only needed when the FASTA and GFF use different naming conventions.
     # Empty dict = no mapping needed (most organisms).
@@ -104,6 +114,26 @@ class PipelineConfig:
     @property
     def nearest_genes_bed_path(self) -> str:
         return self.nearest_genes_bed or self.out("nearest_genes.bed")
+
+    @property
+    def aligned_all_sam_path(self) -> str:
+        """Bowtie2 -k pass: up to k alignments per region."""
+        return self.out("aligned_all.sam")
+
+    @property
+    def aligned_locations_path(self) -> str:
+        """Primary + near-identical alternative genome locations per region."""
+        return self.out("aligned_locations.bed")
+
+    @property
+    def strand_neighbors_csv(self) -> str:
+        """Per-region same/opposite x upstream/downstream gene records (4 slots)."""
+        return self.out("strand_neighbors.csv")
+
+    @property
+    def region_neighbors_report(self) -> str:
+        """Per-region MEME/TOMTOM report with the 4 strand-aware gene records."""
+        return self.out("Region_Strand_Neighbors_Report.csv")
 
     @property
     def meme_output_dir(self) -> str:

@@ -138,8 +138,19 @@ def main():
             "Overrides chrom_mapping from meta.json / --chrom-mapping-json."
         ),
     )
+    ap.add_argument(
+        "--paper-mode",
+        action="store_true",
+        help=(
+            "Reproduce the published BIBM 2026 behaviour: primary genome location only, "
+            "original region counting, no strand/location columns in FIMO reports "
+            "(same as env M2G_LEGACY_PAPER_MODE=1). See CHANGELOG.md."
+        ),
+    )
 
     args = ap.parse_args()
+    if args.paper_mode:
+        os.environ["M2G_LEGACY_PAPER_MODE"] = "1"
 
     # Build output dir path
     out_dir = os.path.join(args.output_dir, args.name)
