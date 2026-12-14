@@ -34,8 +34,12 @@ SLOTS = (
     ("Opp_Up", "opposite", "upstream"),
     ("Opp_Down", "opposite", "downstream"),
 )
-SLOT_FIELDS = ("Gene", "Start", "End", "Strand", "Distance_bp", "Overlap", "Rank")
-REGION_FIELDS = ("Region_ID", "Region_Chrom", "Region_Start", "Region_End", "Region_Strand")
+# Region_Start/End and <slot>_Start/End are BED coordinates (0-based start, end exclusive).
+# *_Start_1based = start + 1 (1-based inclusive, as in GFF/SGD/genome browsers; End is the same in both).
+# Region_Chrom_Name = chromosome name used by the gene table (e.g. chrXII), via the chromosome mapping.
+SLOT_FIELDS = ("Gene", "Start", "Start_1based", "End", "Strand", "Distance_bp", "Overlap", "Rank")
+REGION_FIELDS = ("Region_ID", "Region_Chrom", "Region_Chrom_Name", "Region_Start",
+                 "Region_Start_1based", "Region_End", "Region_Strand")
 LOCATION_FIELDS = ("Location_Index", "Location_Count", "Is_Primary", "Alignment_Score", "Primary_MAPQ")
 SUMMARY_FIELDS = ("Rank1_Slot", "Rank1_Gene")
 
@@ -89,12 +93,14 @@ def classify(query: dict, gene: dict):
     return relation, direction, signed, overlaps, abs(delta)
 
 
-def neighbors_for_region(query: dict, genes: list[dict]) -> dict:
+def neighbors_for_region(query: dict, genes: list[dict], chrom_name: str | None = None) -> dict:
     """Return one output row (dict keyed by ``header()``) for a region."""
     row = {
         "Region_ID": query["name"],
         "Region_Chrom": query["chrom"],
+        "Region_Chrom_Name": chrom_name if chrom_name is not None else query["chrom"],
         "Region_Start": query["start"],
+        "Region_Start_1based": query["start"] + 1,
         "Region_End": query["end"],
         "Region_Strand": query["strand"],
         "Location_Index": query.get("location_index", 1),
@@ -133,6 +139,7 @@ def neighbors_for_region(query: dict, genes: list[dict]) -> dict:
         _, _, _, signed, overlaps, gene = item
         row[f"{prefix}_Gene"] = gene["name"]
         row[f"{prefix}_Start"] = gene["start"]
+        row[f"{prefix}_Start_1based"] = gene["start"] + 1
         row[f"{prefix}_End"] = gene["end"]
         row[f"{prefix}_Strand"] = gene["strand"]
         row[f"{prefix}_Distance_bp"] = signed
@@ -180,7 +187,10 @@ def compute(query_bed, reference_bed, chrom_mapping=None, gene_name_start="Y",
     for gene in genes:
         by_chrom[chrom_mapping.get(gene["chrom"], gene["chrom"])].append(gene)
     return [
-        neighbors_for_region(q, by_chrom.get(chrom_mapping.get(q["chrom"], q["chrom"]), []))
+        neighbors_for_region(
+            q, by_chrom.get(chrom_mapping.get(q["chrom"], q["chrom"]), []),
+            chrom_name=chrom_mapping.get(q["chrom"], q["chrom"]),
+        )
         for q in queries
     ]
 

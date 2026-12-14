@@ -74,10 +74,12 @@ FIMO hit-level report):
 | Column | Meaning |
 |---|---|
 | `Region_ID`, `Region_Chrom`, `Region_Start`, `Region_End`, `Region_Strand` | Where the region aligned (BED: 0-based start, exclusive end; chromosome as in the alignment, e.g. `ref|NC_001144|`) |
+| `Region_Chrom_Name` | Same chromosome in the gene-table naming (e.g. `chrXII`), via the chromosome mapping |
+| `Region_Start_1based`, `<slot>_Start_1based` | BED start + 1 (1-based inclusive, as in GFF/SGD/genome browsers). The end coordinate is identical in both conventions. The 0-based `*_Start` columns are kept. Added after the first push; absent from the earliest strand_neighbors files |
 | `Location_Index`, `Location_Count`, `Is_Primary` | Which genome location this row is (1 = primary alignment) and how many near-identical locations exist |
 | `Alignment_Score` | Bowtie2 `AS:i` of this location (0 = perfect); blank if no `-k` pass |
 | `Primary_MAPQ` | MAPQ of the primary alignment (42 = unique best hit, 0-1 = equally good alternatives) |
-| `Same_Up_*`, `Same_Down_*`, `Opp_Up_*`, `Opp_Down_*` | Closest gene on the same / opposite strand as the region, upstream / downstream of it. Fields: `Gene`, `Start`, `End`, `Strand` (gene coordinates, BED), `Distance_bp` (signed, `bedtools -D a`: negative = upstream, 0 = overlap), `Overlap` (Yes/No), `Rank` (1-4 by absolute distance; ties: same strand first, then midpoint gap) |
+| `Same_Up_*`, `Same_Down_*`, `Opp_Up_*`, `Opp_Down_*` | Closest gene on the same / opposite strand as the region, upstream / downstream of it. Fields: `Gene`, `Start`, `Start_1based`, `End`, `Strand` (gene coordinates, BED), `Distance_bp` (signed, `bedtools -D a`: negative = upstream, 0 = overlap), `Overlap` (Yes/No), `Rank` (1-4 by absolute distance; ties: same strand first, then midpoint gap) |
 | `Rank1_Slot`, `Rank1_Gene` | The nearest of the four |
 
 Rules: direction is relative to the region strand. A gene overlapping the region has distance 0 and is

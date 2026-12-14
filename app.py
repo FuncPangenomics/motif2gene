@@ -448,7 +448,8 @@ _STRAND_SLOTS = [
 def _compact_strand_view(df):
     """One cell per slot: GENE | distance | rank. Keeps the table readable."""
     out = pd.DataFrame(index=df.index)
-    for col in ("Region_ID", "Location_Index", "Location_Count", "Motifs_Found", "TF_Name",
+    for col in ("Region_ID", "Region_Chrom_Name", "Region_Start_1based", "Region_End",
+                "Location_Index", "Location_Count", "Motifs_Found", "TF_Name",
                 "Motif_ID", "Genomic_Start", "Genomic_End"):
         if col in df.columns:
             out[col] = df[col]
@@ -502,7 +503,8 @@ def _render_strand_neighbors(run_path, key_prefix="res"):
         slots = st.multiselect("Nearest slot", [s for s, _ in _STRAND_SLOTS], key=f"{key_prefix}_sn_slot")
     with c3:
         full = st.checkbox("Show coordinates", value=False, key=f"{key_prefix}_sn_full",
-                           help="Gene start/end/strand, overlap flag and rank for every slot.")
+                           help="Gene start (0-based BED and 1-based), end, strand, overlap flag and rank "
+                                "for every slot. BED start is 0-based; *_Start_1based = start + 1.")
     if "Location_Count" in df.columns:
         n_multi = df.loc[df["Location_Count"].astype(float) > 1, "Region_ID"].nunique()
         if n_multi:
