@@ -448,9 +448,12 @@ _STRAND_SLOTS = [
 def _compact_strand_view(df):
     """One cell per slot: GENE | distance | rank. Keeps the table readable."""
     out = pd.DataFrame(index=df.index)
-    for col in ("Region_ID", "Region_Chrom_Name", "Region_Start_1based", "Region_End",
+    for col in ("Source", "Motif_Name", "Motif_ID", "TOMTOM_TF_Matches", "Region_ID",
+                "Region_Chrom_Name", "Region_Start_1based", "Region_End",
+                "Instance_Chrom_Name", "Instance_Start_1based", "Instance_End", "Instance_Strand",
+                "Site_Local_Start", "Site_Local_End", "Pvalue", "Qvalue",
                 "Location_Index", "Location_Count", "Motifs_Found", "TF_Name",
-                "Motif_ID", "Genomic_Start", "Genomic_End"):
+                "Genomic_Start", "Genomic_End"):
         if col in df.columns:
             out[col] = df[col]
     for slot, _label in _STRAND_SLOTS:
@@ -477,6 +480,9 @@ def _render_strand_neighbors(run_path, key_prefix="res"):
     sources = {}
     if os.path.isfile(region_csv):
         sources["MEME / TOMTOM regions"] = region_csv
+    instance_csv = os.path.join(run_path, "Motif_Instance_Neighbors_Report.csv")
+    if os.path.isfile(instance_csv):
+        sources["Motif instances (MEME sites + FIMO hits)"] = instance_csv
     for p in fimo_csvs:
         try:
             cols = pd.read_csv(p, nrows=0).columns
@@ -493,7 +499,9 @@ def _render_strand_neighbors(run_path, key_prefix="res"):
         "For each region, the closest gene in four slots: same or opposite strand as the region, "
         "upstream or downstream of it (direction relative to the region strand). "
         "Each slot shows gene | signed distance | rank (#1 = nearest of the four). "
-        "A gene overlapping the region has distance 0 and is placed upstream/downstream by midpoint."
+        "A gene overlapping the region has distance 0 and is placed upstream/downstream by midpoint. "
+        "The motif-instance table measures from each motif occurrence (its own coordinates and strand) "
+        "instead of the whole region."
     )
     c1, c2, c3 = st.columns([2, 2, 1.4])
     with c1:

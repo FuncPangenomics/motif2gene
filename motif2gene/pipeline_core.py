@@ -456,6 +456,16 @@ def _step_integrate(cfg: PipelineConfig):
         region_report_csv=cfg.region_neighbors_report,
         legacy=cfg.legacy_paper_mode,
     )
+    # Additional instance-level report; failure must not stop the pipeline.
+    try:
+        from .motif_instances import run as instances_run
+        instances_run(
+            cfg.meme_txt_path, cfg.tomtom_tsv_path, cfg.fimo_hits_bed_path,
+            cfg.strand_neighbors_csv, cfg.reference_bed, cfg.motif_instance_report,
+            cfg.chrom_mapping,
+        )
+    except Exception as exc:
+        print(f"[motif-instances] report skipped: {exc}")
 
 
 def _step_map_tfs(cfg: PipelineConfig):

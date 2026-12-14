@@ -136,6 +136,11 @@ class PipelineConfig:
         return self.out("Region_Strand_Neighbors_Report.csv")
 
     @property
+    def motif_instance_report(self) -> str:
+        """One row per motif instance (MEME site / FIMO hit) with its own 4 gene slots."""
+        return self.out("Motif_Instance_Neighbors_Report.csv")
+
+    @property
     def meme_output_dir(self) -> str:
         return self.out("meme_output")
 

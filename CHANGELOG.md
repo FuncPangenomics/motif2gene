@@ -140,14 +140,28 @@ motif counts, TOMTOM matches or FIMO hits. Paper mode keeps the old behaviour.
   missing).
 - `run_pipeline.py --paper-mode`; `PipelineConfig.legacy_paper_mode` (env `M2G_LEGACY_PAPER_MODE`).
 
-### 4.7 Retrofit tool
-`scripts/add_strand_neighbors_to_run.py` adds all of the above to a finished run without re-running
+### 4.7 Motif-instance report (additive, new file)
+`Motif_Instance_Neighbors_Report.csv` (module `motif2gene/motif_instances.py`) has one row per motif occurrence: every MEME site
+(from `sites sorted by position p-value` in meme.txt) and every FIMO hit, at every genome location of its region.
+Columns: Source, motif (MEME consensus + MEME-n, or JASPAR id + TF name), TOMTOM TF matches, region, location,
+local site start/end (1-based), site sequence, p-value (q-value for FIMO), the instance's own genome position
+(chromosome, BED start, 1-based start, end, strand), the motif strand within the region, and the 4 slots
+(same/opposite strand x upstream/downstream: gene, coordinates, signed distance, overlap, rank) plus Rank1_Slot / Rank1_Gene.
+Unlike the region reports, the slots here are measured from the instance interval, in the instance's orientation.
+MEME ran on the given strand only, so a MEME site has its region's orientation; FIMO hits can be on either strand.
+Checked in Docker on YPDKCL2M: FIMO primary instance coordinates equal `fimo_hits.bed` for all hits; no instance lies
+outside its region location; default mode 748 MEME + 5 FIMO rows, paper mode (primary only) 440 + 5.
+Sites in regions that did not align to the genome are skipped (no position). Instances are clamped to the aligned
+region, because gapped alignments (indels) make the linear local-to-genome projection a few bp off (same as FIMO).
+
+### 4.8 Retrofit tool
+`scripts/add_strand_neighbors_to_run.py` adds all of the above (including the motif-instance report) to a finished run without re-running
 MEME/TOMTOM/FIMO. It overwrites the aggregate reports unless `--keep-aggregates` (writes
 `*_all_locations` copies instead). `--paper-mode` regenerates them as published.
 
 ## 5. Known limitations / choices
-- The FIMO per-location nearest gene uses the hit's own coordinates; the 4 slots describe the whole
-  region at that location, not the individual hit.
+- In the FIMO hit-level report the 4 slots describe the whole region at that location, not the individual hit;
+  use Motif_Instance_Neighbors_Report.csv for slots measured from the hit itself (section 4.7).
 - Alternative locations are limited by `-k 10` and the score gap of 12; change `--k` /
   `alt_locations.DEFAULT_MAX_SCORE_GAP` to be stricter or looser. Some regions hit the cap of 10
   (repeat families can have more copies), so their location list is truncated.

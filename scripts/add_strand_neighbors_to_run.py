@@ -38,7 +38,7 @@ sys.path.insert(0, str(ROOT))
 
 from motif2gene import (
     alt_locations, build_tf_closest_genes_report, fimo_known_motifs,
-    interpret_meme_tomtom_genes, map_tomtom_tfs_to_genes, strand_neighbors,
+    interpret_meme_tomtom_genes, map_tomtom_tfs_to_genes, motif_instances, strand_neighbors,
 )
 from motif2gene.bowtie2_runner import align_multi
 from motif2gene.reference_store import YEAST_CHROM_MAPPING
@@ -117,6 +117,15 @@ def process(run_dir: Path, name, chrom_mapping, regions_fasta, index_prefix, mul
                   + (" (paper mode)" if paper_mode else ""))
     else:
         print(f"[info] {run_dir.name}: no FIMO hit-level report to update")
+
+    # 5. Motif-instance report (MEME sites + FIMO hits, neighbors of each instance)
+    motif_instances.run(
+        str(meme) if meme.is_file() else None,
+        str(tomtom) if tomtom.is_file() else None,
+        str(hits) if hits.is_file() else None,
+        str(strand_csv), str(ref), str(run_dir / "Motif_Instance_Neighbors_Report.csv"),
+        chrom_mapping,
+    )
 
 
 def main() -> int:
