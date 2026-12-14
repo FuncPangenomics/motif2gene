@@ -1,0 +1,18 @@
+{
+  "run_manifest_id": "RUN-YPETHANOL_top200_FR-001",
+  "validated_utc": "2026-05-01T00:53:37.710731+00:00",
+  "metrics": {
+    "derived_claims_total": 512,
+    "bundles_synthesized": 512,
+    "claims_with_at_least_one_bundle": 512,
+    "trace_coverage_claims": 1.0,
+    "orphan_claims": 0,
+    "baseline_without_bundles_orphan_claims": 512,
+    "baseline_trace_coverage_claims": 0.0
+  },
+  "rules_checked": [
+    "R1",
+    "R3"
+  ],
+  "notes": "Pilot: one bundle per TF_Closest_Genes_Report.csv row. Baseline row reflects shipping pipeline (no bundle file)."
+}

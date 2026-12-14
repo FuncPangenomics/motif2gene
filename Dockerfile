@@ -52,6 +52,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # ---- Application code -------------------------------------------------------
 COPY motif2gene/ ./motif2gene/
+COPY .streamlit/config.toml ./.streamlit/config.toml
 COPY app.py run_pipeline.py .
 
 # ---- Runtime ----------------------------------------------------------------

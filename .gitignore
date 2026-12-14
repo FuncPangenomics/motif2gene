@@ -5,3 +5,25 @@ __pycache__/
 .env
 .venv/
 venv/
+deploy/ncgr/staging/
+
+# --- secrets ---
+.env
+*.pem
+id_*
+
+# --- large generated data (transfer separately, not in git) ---
+pipeline_output/
+pipeline_outputs_random_null/
+random_null_100_outputs_jaspar2024_nmotifs15/
+matched_null_csv_gc_n500_downloads/
+matched_null_windows/
+matched_null_csv_gc_n500_paper_stats/per_set/
+
+# --- unrelated course project kept in same folder ---
+docs/course_ir_tm/
+
+# --- binary documents ---
+*.pptx
+*.pdf
+*.tgz

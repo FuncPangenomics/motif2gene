@@ -1,0 +1,354 @@
+%%
+%% YEASTRACT+ TF--gene relation classification (Overleaf / ACM sigconf)
+%% Compile: pdflatex main && bibtex main && pdflatex main && pdflatex main
+%%
+\documentclass[sigconf]{acmart}
+
+\AtBeginDocument{%
+  \providecommand\BibTeX{{%
+    Bib\TeX}}}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, fit}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{placeins}
+
+\title{Relation Classification of TF--Gene Regulatory Relations in YEASTRACT+}
+
+\author{Tejaswi Vemuri}
+\email{n00968063@unf.edu}
+\affiliation{%
+  \institution{University of North Florida}
+  \city{Jacksonville}
+  \state{FL}
+  \country{USA}
+}
+
+\begin{abstract}
+Curated yeast regulation databases encode which transcription factors (TFs) regulate which genes, but deciding whether a new PubMed abstract \emph{asserts} that relation remains a text-mining problem.
+We construct a distant-supervision corpus from the YEASTRACT+ documented regulation matrix and PubMed abstracts: each TF--gene co-mention inherits a binary label (\texttt{regulates} / \texttt{not\_regulates}).
+Using a PMID-disjoint 70/15/15 split, five paper-level holdouts for model selection, and a sealed test set scored once, we compare classical bag-of-words models, a BiLSTM, fine-tuned DistilBERT, and TinyLlama prompting on pair-sentence evidence.
+Fine-tuned DistilBERT achieves the best sealed-test macro-F1 (0.773), narrowly ahead of Linear SVM (0.768) and logistic regression (0.763); prompt-only TinyLlama underperforms (0.439).
+The results show that supervised pair-sentence classification recovers YEASTRACT+ labels far more reliably than zero-shot LLM prompting on this corpus.
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+ <concept>
+  <concept_id>10002951.10003317.10003347.10003350</concept_id>
+  <concept_desc>Information systems~Information extraction</concept_desc>
+  <concept_significance>500</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10010147.10010178.10010179</concept_id>
+  <concept_desc>Computing methodologies~Natural language processing</concept_desc>
+  <concept_significance>300</concept_significance>
+ </concept>
+</ccs2012>
+\end{CCSXML}
+\ccsdesc[500]{Information systems~Information extraction}
+\ccsdesc[300]{Computing methodologies~Natural language processing}
+
+\keywords{YEASTRACT+, transcription factors, relation classification, distant supervision, DistilBERT, biomedical text mining}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+Transcriptional regulation is central to how yeast cells respond to stress, nutrients, and environment.
+YEASTRACT and YEASTRACT+ curate documented TF--gene associations from experimental literature and release regulation matrices linked to PubMed evidence~\cite{teixeira2018yeastract,monteiro2018yeastract}.
+Those matrices store the curated fact; they do not automatically decide whether a newly retrieved abstract \emph{states} that a named TF regulates a named gene.
+Manual reading does not scale: PubMed indexes more than 37 million citations and grows by over 1.6 million records per year~\cite{sayers2025ncbi}, while YEASTRACT+ alone integrates on the order of \(10^5\) documented associations across yeast species~\cite{monteiro2018yeastract}.
+
+We study binary relation classification under distant supervision~\cite{mintz2009distant}: PubMed abstracts that co-mention a TF and a gene inherit the YEASTRACT+ matrix label.
+The scientific question is whether text evidence supports a regulatory claim (\texttt{regulates}) or not (\texttt{not\_regulates}).
+Figure~\ref{fig:blackbox} shows the system as a black box.
+\textbf{Inputs:} a TF name, a target gene, and PubMed title/abstract text.
+\textbf{Outputs:} a document-level relation label, a confidence score, and (optionally) an aggregate pair-level decision.
+We treat YEASTRACT+ as the labeling authority and evaluation benchmark for this study; no external case-study corpus is used here.
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[
+    font=\footnotesize,
+    node distance=0.55cm,
+    box/.style={draw, rounded corners=2pt, align=center, inner sep=5pt, text width=6.8cm},
+    io/.style={box, fill=black!4},
+    core/.style={box, fill=blue!8},
+    arr/.style={-{Stealth[length=2mm]}, thick}
+  ]
+    \node[io] (in) {%
+      \textbf{Inputs}\\[2pt]
+      TF name (e.g., \textit{RLM1}); target gene (e.g., \textit{SLT2});\\
+      PubMed title and abstract
+    };
+    \node[core, below=of in] (bb) {%
+      \textbf{Literature relation classifier}\\[2pt]
+      Retrieval support + binary relation classification
+    };
+    \node[io, below=of bb] (out) {%
+      \textbf{Outputs}\\[2pt]
+      Relation label (\texttt{regulates} / \texttt{not\_regulates});\\
+      confidence; optional pair-level aggregate
+    };
+    \draw[arr] (in) -- (bb);
+    \draw[arr] (bb) -- (out);
+  \end{tikzpicture}%
+  }
+  \caption{Black-box view of YEASTRACT+-grounded TF--gene relation classification from PubMed text.}
+  \Description{Vertical flow: inputs TF, gene, and abstract; classifier module; outputs binary relation label and confidence.}
+  \label{fig:blackbox}
+\end{figure}
+
+An acceptable operating point for this binary task is to clearly exceed untuned bag-of-words baselines (macro-F1 roughly 0.56--0.62 on our sealed test) and to approach or surpass strong linear models, while remaining transparent about distant-supervision noise.
+
+\section{Background}
+
+YEASTRACT organizes DNA-binding and expression evidence for \textit{Saccharomyces cerevisiae} into TF--gene associations with bibliographic support~\cite{teixeira2018yeastract}; YEASTRACT+ extends curation across yeast species and releases comparative regulation matrices~\cite{monteiro2018yeastract}.
+Expert-labeled biomedical relation benchmarks such as BioRED target several relation types~\cite{luo2022biored,huang2024survey}.
+When sentence labels are unavailable, distant supervision projects a knowledge base onto text co-mentions~\cite{mintz2009distant}.
+We combine YEASTRACT+ as the knowledge base with classical vector-space classifiers~\cite{salton1975vsm,manning2008ir,mccallum1998nb,zhang2001regularized,pedregosa2011sklearn}, a BiLSTM, DistilBERT~\cite{sanh2019distilbert,wolf2020transformers}, and open-weight LLM prompting~\cite{zhang2024tinyllama,grattafiori2024llama,noel2026llm}.
+Macro-averaged F1 is the primary metric because both classes matter~\cite{sokolova2009measures}.
+
+\section{Methodology}
+
+\subsection{Data}
+\label{sec:data}
+
+\paragraph{Class labels.}
+Two labels are defined against the YEASTRACT+ documented regulation matrix:
+\begin{itemize}
+  \item \textbf{\texttt{regulates}}: TF and gene co-mentioned; matrix entry \(=1\).
+  \item \textbf{\texttt{not\_regulates}}: TF and gene co-mentioned; matrix entry \(=0\).
+\end{itemize}
+Labels come from distant supervision on a matrix of \textbf{128} yeast TFs \(\times\) 7{,}135 genes (134{,}813 documented positive pairs in the companion export), not from manual sentence annotation.
+
+\paragraph{Dataset construction.}
+For each TF, yeast-focused PubMed titles and abstracts were retrieved with NCBI Entrez.
+Gene symbols from the matrix vocabulary were detected as whole-token mentions.
+Each (TF, gene, abstract) co-mention became one instance.
+After deduplication: 8{,}249 instances (4{,}601 \texttt{regulates}, 3{,}648 \texttt{not\_regulates}); majority-class downsampling yielded 7{,}296 balanced instances (3{,}648 per class).
+
+\paragraph{Instance split (descriptive).}
+A stratified seed-42 split of instances (70/15/15) is summarized in Table~\ref{tab:splits} and Figure~\ref{fig:pies} for corpus description.
+Each record stores \texttt{tf}, \texttt{gene}, \texttt{pmid}, \texttt{title}, \texttt{abstract}, \texttt{text}, and the label.
+Model selection and final scoring use the paper-level split in Section~\ref{sec:setup}.
+
+\begin{table}[H]
+  \caption{Instance-level split statistics (descriptive; evaluation uses PMID-disjoint partitions).}
+  \label{tab:splits}
+  \begin{tabular}{lrrr}
+    \toprule
+    Dataset & \# instances & \# attributes & Avg.\ tokens / instance \\
+    \midrule
+    train & 5{,}107 & 6 (+ label) & 227.5 \\
+    development & 1{,}094 & 6 (+ label) & 228.1 \\
+    test & 1{,}095 & 6 (+ label) & 229.9 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.32\textwidth]{figures/pie_train.png}
+  \hfill
+  \includegraphics[width=0.32\textwidth]{figures/pie_dev.png}
+  \hfill
+  \includegraphics[width=0.32\textwidth]{figures/pie_test.png}
+  \caption{Class-label distribution for the descriptive train, development, and test instance splits.}
+  \Description{Three pie charts with nearly balanced regulates vs not_regulates proportions.}
+  \label{fig:pies}
+\end{figure*}
+
+\paragraph{Training vocabulary (NLTK).}
+Following Bird et al.~\cite{bird2009nltk}, we tokenized training texts, removed English stopwords and non-alphabetic tokens, and computed types/tokens per class (Table~\ref{tab:vocab}).
+Figure~\ref{fig:freq} shows top-10 tokens per class; organism boilerplate (\emph{yeast}, \emph{cerevisiae}) motivates stop-word / organism filtering later.
+
+\begin{table}[H]
+  \caption{Token/type statistics on the training set by class (NLTK; stopwords removed).}
+  \label{tab:vocab}
+  \begin{tabular}{lrrr}
+    \toprule
+    Class label & \# tokens & \# types & Lexical diversity \\
+    \midrule
+    \texttt{not\_regulates} & 315{,}235 & 9{,}580 & 0.0304 \\
+    \texttt{regulates} & 315{,}372 & 10{,}019 & 0.0318 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figures/freq_top10_regulates.png}\\[0.6em]
+  \includegraphics[width=\linewidth]{figures/freq_top10_not_regulates.png}
+  \caption{Top-10 token frequencies on the training set for each class.}
+  \Description{Two bar charts of the most frequent tokens in regulates and not_regulates training text.}
+  \label{fig:freq}
+\end{figure}
+\FloatBarrier
+
+\subsection{Models}
+
+Figure~\ref{fig:pipeline} outlines the pipeline from a TF--gene mention to a label.
+YEASTRACT+ supplies training labels only; at prediction time the classifier sees text, not the matrix.
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[
+    font=\footnotesize,
+    node distance=0.32cm,
+    box/.style={draw, rounded corners=2pt, align=center, inner sep=4pt, text width=7.2cm},
+    arr/.style={-{Stealth[length=2mm]}, thick}
+  ]
+    \node[box, fill=black!4] (in) {\textbf{Input}\\ TF name, gene name, PubMed title and abstract};
+    \node[box, fill=blue!8, below=of in] (sent) {\textbf{Sentence selection}\\ Keep sentences that name the gene; prefer those that also name the TF};
+    \node[box, fill=blue!8, below=of sent] (vec) {\textbf{Representation}\\ Counts / TF--IDF, or token sequences / DistilBERT / LLM prompts};
+    \node[box, fill=blue!8, below=of vec] (clf) {\textbf{Classifier family}\\ NB, LR, Linear SVM, BiLSTM, DistilBERT, or LLM prompting};
+    \node[box, fill=black!4, below=of clf] (out) {\textbf{Output}\\ \texttt{regulates} or \texttt{not\_regulates}};
+    \draw[arr] (in) -- (sent);
+    \draw[arr] (sent) -- (vec);
+    \draw[arr] (vec) -- (clf);
+    \draw[arr] (clf) -- (out);
+  \end{tikzpicture}%
+  }
+  \caption{Pipeline from a TF--gene mention to a relation label.}
+  \Description{Flowchart: input, sentence selection, representation, classifier families, binary output.}
+  \label{fig:pipeline}
+\end{figure}
+
+\paragraph{Sentence selection.}
+NLTK sentence-splits the title and abstract, keeps gene-mentioning sentences (preferring those that also name the TF), and prepends the TF and gene names.
+If no gene sentence exists, the full abstract is kept.
+Untuned baselines use the full abstract without this filter.
+
+\paragraph{Classical models.}
+Pair-sentence text is converted to count or TF--IDF features~\cite{salton1975vsm,manning2008ir,pedregosa2011sklearn}.
+Search covers preprocessing (raw / Snowball stem / WordNet lemma), English+organism stops, count vs.\ TF--IDF, 1-gram vs.\ 1--2 grams, and classifier parameters: NB \(\alpha\in\{0.1,0.5,1.0\}\); LR and Linear SVM \(C\in\{0.1,1,10\}\).
+
+\paragraph{Neural and LLM families.}
+A BiLSTM classifies token sequences (embedding, hidden size, dropout selected on paper folds).
+DistilBERT~\cite{sanh2019distilbert} is fine-tuned as a sequence classifier via Transformers~\cite{wolf2020transformers}.
+TinyLlama~\cite{zhang2024tinyllama} is prompted zero-shot, few-shot, and with chain-of-thought (Llama~3.2~\cite{grattafiori2024llama} when a Hugging Face token is available; TinyLlama was the model used in the reported runs).
+
+\paragraph{Baselines.}
+Untuned multinomial NB and logistic regression on full-abstract counts with library defaults~\cite{pedregosa2011sklearn} are reported on the sealed test set.
+
+\subsection{Experimental Setup}
+\label{sec:setup}
+
+Because one abstract yields many labeled pairs, we split \textbf{papers} (PMIDs), not pairs.
+Each PMID is assigned to train, development, or test (70/15/15, seed 42), stratified by paper-level majority label.
+Partitions: 1{,}383 / 296 / 297 papers (5{,}148 / 1{,}009 / 1{,}139 pairs).
+
+Hyperparameters are chosen by stratified five-fold CV on non-test papers only (Figure~\ref{fig:folds}).
+The selected configuration is refit on all non-test papers and scored \textbf{once} on the sealed test set.
+Primary metric: macro-F1 over \texttt{regulates} and \texttt{not\_regulates}~\cite{sokolova2009measures}.
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[
+    font=\footnotesize,
+    node distance=0.35cm,
+    box/.style={draw, rounded corners=2pt, align=center, inner sep=4pt, text width=7.2cm},
+    arr/.style={-{Stealth[length=2mm]}, thick}
+  ]
+    \node[box, fill=black!4] (all) {All papers, split by PMID (seed 42)};
+    \node[box, fill=orange!15, below=of all] (test) {Test papers (15\%): sealed until the model is chosen};
+    \node[box, fill=blue!8, below=of test] (pool) {Training and development papers\\ five stratified folds};
+    \node[box, fill=blue!4, below=of pool] (round) {Each round: fit on four folds, score the held-out fold};
+    \node[box, fill=green!10, below=of round] (pick) {Select the configuration with the highest mean macro-F1};
+    \draw[arr] (all) -- (test);
+    \draw[arr] (test) -- (pool);
+    \draw[arr] (pool) -- (round);
+    \draw[arr] (round) -- (pick);
+  \end{tikzpicture}%
+  }
+  \caption{Validation setup: sealed test papers; five stratified paper folds for selection.}
+  \Description{Diagram of PMID split, sealed test, and five-fold selection by mean macro-F1.}
+  \label{fig:folds}
+\end{figure}
+
+\section{Results and Discussion}
+
+Table~\ref{tab:cv5} lists selected configurations on non-test papers.
+Pair-sentence text with English/organism stops and 1--2 gram counts or TF--IDF wins for every classical family.
+LR reaches \(0.723 \pm 0.012\) mean macro-F1, Linear SVM \(0.719 \pm 0.010\), NB \(0.678 \pm 0.011\).
+Best BiLSTM: emb 128, hidden 128, dropout 0.3 (\(0.647 \pm 0.012\)).
+DistilBERT: 0.749 on the first paper holdout used for selection.
+TinyLlama zero-shot: 0.507 on a 200-example non-test probe (few-shot 0.488; CoT 0.310).
+
+\begin{table}[H]
+  \caption{Selected configuration per family on non-test papers.}
+  \label{tab:cv5}
+  \begin{tabular}{llp{3.6cm}r}
+    \toprule
+    Family & Best setting & Macro-F1 \\
+    \midrule
+    Logistic regression & raw, en/org stops, counts, 1--2 grams, \(C{=}10\) & \(0.723 \pm 0.012\) \\
+    Linear SVM & raw, en/org stops, TF--IDF, 1--2 grams, \(C{=}10\) & \(0.719 \pm 0.010\) \\
+    DistilBERT & \texttt{distilbert-base-uncased}, fine-tuned & \(0.749\) \\
+    Naive Bayes & raw, en/org stops, counts, 1--2 grams, \(\alpha{=}0.5\) & \(0.678 \pm 0.011\) \\
+    BiLSTM & emb 128, hidden 128, dropout 0.3 & \(0.647 \pm 0.012\) \\
+    TinyLlama & zero-shot prompt (\(n{=}200\)) & \(0.507\) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Table~\ref{tab:test} and Figure~\ref{fig:test} report sealed-test scores.
+\textbf{DistilBERT} is best at macro-F1 \textbf{0.773}, ahead of Linear SVM (0.768) and tuned LR (0.763).
+BiLSTM reaches 0.647; TinyLlama zero-shot 0.439 (below untuned baselines).
+Supervised pair-sentence learning dominates prompt-only LLM classification on this distant-supervision task.
+
+\begin{table}[H]
+  \caption{Sealed test scores (one evaluation per family after selection).}
+  \label{tab:test}
+  \begin{tabular}{lrrrr}
+    \toprule
+    Model & Accuracy & Precision & Recall & Macro-F1 \\
+    \midrule
+    Naive Bayes, full abstract (untuned) & 0.629 & 0.632 & 0.626 & 0.624 \\
+    Logistic regression, full abstract (untuned) & 0.564 & 0.566 & 0.566 & 0.563 \\
+    Naive Bayes (tuned) & 0.699 & 0.704 & 0.701 & 0.698 \\
+    Logistic regression (tuned) & 0.763 & 0.763 & 0.763 & 0.763 \\
+    Linear SVM (tuned) & 0.768 & 0.772 & 0.770 & 0.768 \\
+    BiLSTM (emb 128 / hid 128 / drop 0.3) & 0.650 & 0.651 & 0.647 & 0.647 \\
+    DistilBERT (fine-tuned) & 0.776 & 0.783 & 0.774 & 0.773 \\
+    TinyLlama (zero-shot) & 0.468 & 0.453 & 0.461 & 0.439 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figures/step4_test_comparison.png}
+  \caption{Sealed test comparison across all model families.}
+  \Description{Grouped bars of accuracy, precision, recall, and macro-F1 for all models.}
+  \label{fig:test}
+\end{figure}
+
+There is no YEASTRACT+ shared-task leaderboard for this exact setting; related LLM TF--target assessments~\cite{noel2026llm} and BioRED-style RE~\cite{luo2022biored,huang2024survey} are not directly comparable.
+Errors largely reflect distant supervision: co-mention \(\neq\) regulatory assertion.
+
+\section{Limitations and Future Work}
+
+Labels are noisy by construction.
+DistilBERT here is general-domain (\texttt{distilbert-base-uncased}), not PubMed-pretrained.
+LLM results use prompt-only TinyLlama without task fine-tuning.
+Future work that would strengthen a journal submission includes biomedical encoders (PubMedBERT / BioLinkBERT), multi-seed DistilBERT/BERT runs with significance tests, error analysis and optional human adjudication of a test subset, PMC full-text features, evidence-type stratification from YEASTRACT+, and stronger LLM baselines (larger models or supervised fine-tuning).
+
+\section{Conclusion}
+
+We framed TF--gene relation classification as distant supervision from YEASTRACT+ and PubMed abstracts, with PMID-disjoint selection and a sealed test.
+DistilBERT reaches sealed-test macro-F1 0.773, with Linear SVM a close classical runner-up (0.768); TinyLlama zero-shot does not compete under prompt-only evaluation.
+Supervised pair-sentence models are currently the reliable approach on this corpus.
+
+\clearpage
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

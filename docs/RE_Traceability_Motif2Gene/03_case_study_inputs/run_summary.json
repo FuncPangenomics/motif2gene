@@ -1,0 +1,20 @@
+{
+  "analysis_name": "YPETHANOL_top200_FR",
+  "run_mode": "full",
+  "total_input_regions": 200,
+  "aligned_regions": 194,
+  "nearest_gene_regions": 194,
+  "regions_with_gene": 194,
+  "regions_with_overlap": 165,
+  "motifs_discovered": 15,
+  "tf_matches": 28,
+  "top_genes": [
+    "YGL150C",
+    "YHR115C",
+    "YBR239C",
+    "YNL270C",
+    "YGL210W"
+  ],
+  "alignment_pct": 97.0,
+  "gene_overlap_pct": 85.1
+}

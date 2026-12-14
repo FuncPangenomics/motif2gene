@@ -1,0 +1,13 @@
+# NCGR / Linux server overlay. Use from project root:
+#   docker compose -f docker-compose.yml -f deploy/ncgr/docker-compose.ncgr.yml up --build -d
+services:
+  motif2gene:
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data/output:/app/output
+      - ./data/references:/app/data/references
+      - ./data/jaspar:/app/data/jaspar
+      - ./data/input:/batch/input:ro
+    environment:
+      MEME_NMOTIFS: "15"

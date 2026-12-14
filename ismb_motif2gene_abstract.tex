@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\title{\textbf{Motif2Gene: Interpreting Model-Identified Important Regions via Motifs, Transcription Factors, and Nearest Genes}}
+\author{ }
+\date{}
+
+\begin{document}
+\maketitle
+
+% \noindent\textbf{Keywords:} genotype--phenotype prediction; explainable ML; regulatory genomics; DNA motifs; transcription factors; \textit{Saccharomyces cerevisiae}; Enformer; Docker; reproducibility.
+
+\section{Introduction}
+Predicting phenotype (observable traits or conditions) from genotype (DNA sequence) is a central challenge in bioinformatics. Although modern machine learning (ML) models can achieve strong predictive performance, the biological meaning of model-highlighted genomic regions often remains unclear: it is difficult to determine whether influential loci correspond to plausible regulatory mechanisms or represent model-specific artifacts. To address this interpretation gap, we developed \textbf{Motif2Gene}, a containerized, web-based pipeline that converts model-identified important regions into biologically interpretable outputs. Motif2Gene aligns important regions to a reference genome, links them to nearest or overlapping annotated genes, discovers enriched sequence motifs, and matches motifs to candidate transcription factors (TFs) using curated motif databases. The workflow integrates established alignment and motif-analysis tools with automated reporting and interactive visualization in a single Docker deployment, reducing setup burden and improving reproducibility for non-specialist users. An optional LLM-assisted literature module provides contextual summaries of top TF--gene findings with citation-oriented guardrails. Building on our prior ICMLA 2025 study on yeast genotype-to-phenotype modeling (Ref.~\cite{vemuri_icmla}), we apply this framework to 35 yeast phenotypes by analyzing the top 200 model-prioritized regions per phenotype under a shared reference/annotation setup. This design supports consistent cross-condition interpretation and prioritization of experimentally testable hypotheses.
+
+\section{Methodology}
+Motif2Gene is organism-agnostic: users provide a FASTA of important regions, a reference genome FASTA, and a GFF/GFF3 annotation. The end-to-end split-and-merge workflow is shown in Figure~\ref{fig:pipeline}. The pipeline aligns regions with Bowtie2~\cite{langmead2012}, converts alignments to BED, and assigns nearest or overlapping genes using interval-based mapping against gene-level features extracted from the GFF. If reference and annotation use different sequence names, an optional chromosome map harmonizes coordinate namespaces; a built-in preset is available for \textit{S. cerevisiae}. Motif discovery is performed with MEME~\cite{bailey2015}; discovered motifs are matched to known TF profiles using TOMTOM against a user-selected MEME-format motif database. The default image includes JASPAR CORE fungi (2024 release)~\cite{castro2024}, while other motif libraries can be supplied for non-fungal applications.
+
+Integration scripts merge motif--region links, TF matches, and gene assignments into machine-readable outputs (CSV and JSON) and user-facing summaries. A Streamlit interface supports interactive execution, while the same core engine is exposed through CLI/batch mode to process large phenotype sets with consistent software versions, parameters, and reference files. Optional LLM-assisted literature summaries provide contextual interpretation with citation-oriented guardrails.
+
+\begin{figure}[t]
+\centering
+\IfFileExists{pipeline.png}{%
+    \includegraphics[width=\textwidth]{pipeline.png}%
+}{%
+    \fbox{\parbox{0.95\textwidth}{\centering
+    Add pipeline figure here: \texttt{pipeline.png}.\\
+    Suggested layout: Important Regions $\rightarrow$ Alignment $\rightarrow$ Gene Mapping $\rightarrow$ MEME Motifs $\rightarrow$ TOMTOM TF Matches $\rightarrow$ Integrated TF--Gene Report.}}
+}
+\caption{Motif2Gene workflow integrating genomic context and motif/TF evidence}
+\label{fig:pipeline}
+\end{figure}
+
+\section{Results and Discussion}
+We applied Motif2Gene to 35 \textit{S. cerevisiae} phenotypes using regions prioritized by an Enformer-style model~\cite{avsec2021}, analyzing the top 200 important regions per phenotype with a shared reference and annotation set. Across conditions, most intervals mapped unambiguously to the assembly and received gene context; each run produced motif and TF annotations together with integrated reports and run-level summaries. For the YPETHANOL phenotype, Motif2Gene aligned 194/200 important regions (97.0\%), assigned nearest-gene context to all aligned regions, recovered 165 overlapping-gene intervals (85.1\%), discovered 15 motifs, and reported 28 TF matches. In YPACETATE, alignment and gene-context recovery were similarly high (196 aligned regions, 196 nearest-gene assignments, 154 overlaps; 78.6\% overlap among aligned regions), but TF matches were lower (10), indicating that region-to-gene mapping remained stable while motif-to-TF match density varied by condition. Across all 35 \texttt{*\_top200\_FR} phenotypes, TF matches ranged from 1 to 28 per run (mean 11.2), further supporting substantial condition-dependent variability in inferred regulatory candidates. This batch design enabled condition-to-condition comparison under a fixed computational environment and reduced confounding from inconsistent tool versions or references.
+
+These results position Motif2Gene as a practical interpretation layer between black-box sequence models and testable regulatory hypotheses. The current outputs support prioritization rather than definitive causal claims, and collaborating biologists manually review high-priority TF--gene and region--gene associations. \textbf{Future work} includes: cross-phenotype meta-analysis modules to surface recurring TF families and genes across the 35 conditions; provenance-rich run manifests (tool versions, parameters, input checksums) to strengthen reproducibility audits; tighter integration with attribution outputs from multiple model architectures and training regimes; validation-oriented extensions such as benchmarking prioritized regions against external tracks or designing hooks for orthogonal experimental follow-up; ensemble or multi-library motif matching to reduce dependence on a single database and MEME/TOMTOM hyperparameter choices; interactive review and stronger retrieval-grounding for the optional LLM literature stage; and organism transfer workflows beyond yeast by streamlining reference, annotation, and motif-library exchange.
+
+\clearpage % Keep references outside the main 2-page abstract body if allowed
+
+\begin{thebibliography}{99}
+\bibitem{vemuri_icmla}
+Vemuri, T., Dinh, T., Yang, Z., Ramaraj, T., Mudge, J., Mumey, B., and Kahanda, I.
+Genotype-to-Phenotype Associations in Yeast with Frequented Region Variants and Deep Learning.
+In \textit{Proceedings of the IEEE International Conference on Machine Learning and Applications (ICMLA)}, 2025 (proceedings in press).
+
+\bibitem{avsec2021}
+Avsec, {\v Z}., Agarwal, V., Visentin, D., Ledsam, J.R., Grabska-Barwinska, A., Taylor, K.R., Assael, Y., Jumper, J., Kohli, P., Kelley, D.R.
+Effective gene expression prediction from sequence by integrating long-range interactions.
+\textit{Nature} \textbf{592}, 60--67 (2021).
+
+\bibitem{langmead2012}
+Langmead, B., Salzberg, S.L.
+Fast gapped-read alignment with Bowtie~2.
+\textit{Nature Methods} \textbf{9}, 357--359 (2012).
+
+\bibitem{bailey2015}
+Bailey, T.L., Johnson, J., Grant, C.E., Noble, W.S.
+The MEME Suite.
+\textit{Nucleic Acids Research} \textbf{43}, W39--W49 (2015).
+
+\bibitem{castro2024}
+Castro-Mondragon, J.A., et al.
+JASPAR 2024: 20th anniversary of the open-access database of transcription factor binding profiles.
+\textit{Nucleic Acids Research} \textbf{52}, D174--D182 (2024). \url{https://doi.org/10.1093/nar/gkad1059}
+\end{thebibliography}
+
+\end{document}

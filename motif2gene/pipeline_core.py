@@ -156,6 +156,38 @@ def _count_tf_matches(tomtom_tsv_path):
     return len(unique_tfs)
 
 
+def _count_fimo_hits(fimo_tsv_path):
+    """Count raw FIMO hits from fimo.tsv (excluding comments/header)."""
+    if not fimo_tsv_path or not os.path.isfile(fimo_tsv_path):
+        return None
+    count = 0
+    with open(fimo_tsv_path, "r", encoding="utf-8") as f:
+        for line in f:
+            if line.startswith("#") or not line.strip():
+                continue
+            if line.startswith("motif_id\t"):
+                continue
+            count += 1
+    return count
+
+
+def _count_unique_fimo_motifs(fimo_tsv_path):
+    """Count unique known motifs hit by FIMO."""
+    if not fimo_tsv_path or not os.path.isfile(fimo_tsv_path):
+        return None
+    motifs = set()
+    with open(fimo_tsv_path, "r", encoding="utf-8") as f:
+        for line in f:
+            if line.startswith("#") or not line.strip():
+                continue
+            if line.startswith("motif_id\t"):
+                continue
+            fields = line.rstrip("\n").split("\t")
+            if fields:
+                motifs.add(fields[0])
+    return len(motifs)
+
+
 def _top_genes_from_csv(csv_path, top_n=5):
     """Get top genes by region count from the final CSV."""
     if not csv_path or not os.path.isfile(csv_path):
@@ -200,6 +232,8 @@ def collect_summary(config: PipelineConfig):
 
     # 5. Unique TF matches (from tomtom.tsv)
     summary["tf_matches"] = _count_tf_matches(config.tomtom_tsv_path)
+    summary["fimo_hits"] = _count_fimo_hits(config.fimo_tsv_path)
+    summary["fimo_unique_motifs"] = _count_unique_fimo_motifs(config.fimo_tsv_path)
 
     # 6. Top associated genes (from final CSV)
     summary["top_genes"] = _top_genes_from_csv(config.final_csv, top_n=5)
@@ -264,6 +298,9 @@ def collect_summary_from_dir(run_dir, analysis_name=""):
 
     tomtom_tsv = _find("tomtom.tsv")
     summary["tf_matches"] = _count_tf_matches(tomtom_tsv)
+    fimo_tsv = _find("fimo.tsv")
+    summary["fimo_hits"] = _count_fimo_hits(fimo_tsv)
+    summary["fimo_unique_motifs"] = _count_unique_fimo_motifs(fimo_tsv)
 
     final_csv = _find("TF_Closest_Genes_Report.csv")
     summary["top_genes"] = _top_genes_from_csv(final_csv, top_n=5)
@@ -302,14 +339,16 @@ def _build_steps(cfg: PipelineConfig):
         steps.append(("Converting SAM to BED", lambda: _step_sam_to_bed(cfg)))
         # 4. Nearest genes
         steps.append(("Finding nearest genes", lambda: _step_nearest_genes(cfg)))
+        # 5. Known motif branch with FIMO
+        steps.append(("Running FIMO known-motif mapping", lambda: _step_fimo_known(cfg)))
 
     if cfg.run_mode == "full":
-        # 5. MEME
+        # 6. MEME
         steps.append(("Running MEME motif discovery", lambda: _step_meme(cfg)))
-        # 6. TOMTOM
+        # 7. TOMTOM
         steps.append(("Running TOMTOM TF matching", lambda: _step_tomtom(cfg)))
 
-    # 7-9. Report steps (all modes)
+    # 8-10. Report steps (all modes)
     steps.append(("Integrating MEME + TOMTOM + genes", lambda: _step_integrate(cfg)))
     steps.append(("Mapping TFs to genes", lambda: _step_map_tfs(cfg)))
     steps.append(("Building final CSV report", lambda: _step_final_csv(cfg)))
@@ -355,6 +394,11 @@ def _step_nearest_genes(cfg: PipelineConfig):
 def _step_meme(cfg: PipelineConfig):
     from .meme_runner import run_meme
     run_meme(cfg.regions_fasta, cfg.meme_output_dir)
+
+
+def _step_fimo_known(cfg: PipelineConfig):
+    from .fimo_known_motifs import run as fimo_run
+    fimo_run(cfg)
 
 
 def _step_tomtom(cfg: PipelineConfig):

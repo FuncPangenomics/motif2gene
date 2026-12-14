@@ -1,0 +1,3509 @@
+********************************************************************************
+MEME - Motif discovery tool
+********************************************************************************
+MEME version 5.5.5 (Release date: Thu Sep 14 08:48:04 2023 +1000)
+
+For further information on how to interpret these results please access https://meme-suite.org/meme.
+To get a copy of the MEME Suite software please access https://meme-suite.org.
+
+********************************************************************************
+
+
+********************************************************************************
+REFERENCE
+********************************************************************************
+If you use this program in your research, please cite:
+
+Timothy L. Bailey and Charles Elkan,
+"Fitting a mixture model by expectation maximization to
+discover motifs in biopolymers",
+Proceedings of the Second International Conference on Intelligent Systems
+for Molecular Biology, pp. 28-36, AAAI Press, Menlo Park, California, 1994.
+********************************************************************************
+
+
+********************************************************************************
+TRAINING SET
+********************************************************************************
+PRIMARY SEQUENCES= /batch/phenotypes/YPETHANOL_top200_FR.fa
+CONTROL SEQUENCES= --none--
+ALPHABET= ACGT
+Sequence name            Weight Length  Sequence name            Weight Length  
+-------------            ------ ------  -------------            ------ ------  
+FR1                      1.0000    101  FR2                      1.0000    101  
+FR3                      1.0000    101  FR4                      1.0000    101  
+FR5                      1.0000    101  FR6                      1.0000    101  
+FR7                      1.0000    101  FR8                      1.0000    101  
+FR9                      1.0000    101  FR10                     1.0000    101  
+FR11                     1.0000    101  FR12                     1.0000    101  
+FR13                     1.0000    101  FR14                     1.0000    101  
+FR15                     1.0000    101  FR16                     1.0000    101  
+FR17                     1.0000    101  FR18                     1.0000    101  
+FR19                     1.0000    101  FR20                     1.0000    101  
+FR21                     1.0000    101  FR22                     1.0000    101  
+FR23                     1.0000    101  FR24                     1.0000    101  
+FR25                     1.0000    101  FR26                     1.0000    101  
+FR27                     1.0000    101  FR28                     1.0000    101  
+FR29                     1.0000    101  FR30                     1.0000    101  
+FR31                     1.0000    101  FR32                     1.0000    101  
+FR33                     1.0000    101  FR34                     1.0000    101  
+FR35                     1.0000    101  FR36                     1.0000    101  
+FR37                     1.0000    101  FR38                     1.0000    101  
+FR39                     1.0000    101  FR40                     1.0000    101  
+FR41                     1.0000    101  FR42                     1.0000    101  
+FR43                     1.0000    101  FR44                     1.0000    101  
+FR45                     1.0000    101  FR46                     1.0000    101  
+FR47                     1.0000    101  FR48                     1.0000    101  
+FR49                     1.0000    101  FR50                     1.0000    101  
+FR51                     1.0000    101  FR52                     1.0000    101  
+FR53                     1.0000    101  FR54                     1.0000    101  
+FR55                     1.0000    101  FR56                     1.0000    101  
+FR57                     1.0000    101  FR58                     1.0000    101  
+FR59                     1.0000    101  FR60                     1.0000    101  
+FR61                     1.0000    101  FR62                     1.0000    101  
+FR63                     1.0000    101  FR64                     1.0000    101  
+FR65                     1.0000    101  FR66                     1.0000    101  
+FR67                     1.0000    101  FR68                     1.0000    101  
+FR69                     1.0000    101  FR70                     1.0000    101  
+FR71                     1.0000    101  FR72                     1.0000    101  
+FR73                     1.0000    101  FR74                     1.0000    101  
+FR75                     1.0000    101  FR76                     1.0000    101  
+FR77                     1.0000    101  FR78                     1.0000    101  
+FR79                     1.0000    101  FR80                     1.0000    101  
+FR81                     1.0000    101  FR82                     1.0000    101  
+FR83                     1.0000    101  FR84                     1.0000    101  
+FR85                     1.0000    101  FR86                     1.0000    101  
+FR87                     1.0000    101  FR88                     1.0000    101  
+FR89                     1.0000    101  FR90                     1.0000    101  
+FR91                     1.0000    101  FR92                     1.0000    101  
+FR93                     1.0000    101  FR94                     1.0000    101  
+FR95                     1.0000    101  FR96                     1.0000    101  
+FR97                     1.0000    101  FR98                     1.0000    101  
+FR99                     1.0000    101  FR100                    1.0000    101  
+FR101                    1.0000    101  FR102                    1.0000    101  
+FR103                    1.0000    101  FR104                    1.0000    101  
+FR105                    1.0000    101  FR106                    1.0000    101  
+FR107                    1.0000    101  FR108                    1.0000    101  
+FR109                    1.0000    101  FR110                    1.0000    101  
+FR111                    1.0000    101  FR112                    1.0000    101  
+FR113                    1.0000    101  FR114                    1.0000    101  
+FR115                    1.0000    101  FR116                    1.0000    101  
+FR117                    1.0000    101  FR118                    1.0000    101  
+FR119                    1.0000    101  FR120                    1.0000    101  
+FR121                    1.0000    101  FR122                    1.0000    101  
+FR123                    1.0000    101  FR124                    1.0000    101  
+FR125                    1.0000    101  FR126                    1.0000    101  
+FR127                    1.0000    101  FR128                    1.0000    101  
+FR129                    1.0000    101  FR130                    1.0000    101  
+FR131                    1.0000    101  FR132                    1.0000    101  
+FR133                    1.0000    101  FR134                    1.0000    101  
+FR135                    1.0000    101  FR136                    1.0000    101  
+FR137                    1.0000    101  FR138                    1.0000    101  
+FR139                    1.0000    101  FR140                    1.0000    101  
+FR141                    1.0000    101  FR142                    1.0000    101  
+FR143                    1.0000    101  FR144                    1.0000    101  
+FR145                    1.0000    101  FR146                    1.0000    101  
+FR147                    1.0000    101  FR148                    1.0000    101  
+FR149                    1.0000    101  FR150                    1.0000    101  
+FR151                    1.0000    101  FR152                    1.0000    101  
+FR153                    1.0000    101  FR154                    1.0000    101  
+FR155                    1.0000    101  FR156                    1.0000    101  
+FR157                    1.0000    101  FR158                    1.0000    101  
+FR159                    1.0000    101  FR160                    1.0000    101  
+FR161                    1.0000    101  FR162                    1.0000    101  
+FR163                    1.0000    101  FR164                    1.0000    101  
+FR165                    1.0000    101  FR166                    1.0000    101  
+FR167                    1.0000    101  FR168                    1.0000    101  
+FR169                    1.0000    101  FR170                    1.0000    101  
+FR171                    1.0000    101  FR172                    1.0000    101  
+FR173                    1.0000    101  FR174                    1.0000    101  
+FR175                    1.0000    101  FR176                    1.0000    101  
+FR177                    1.0000    101  FR178                    1.0000    101  
+FR179                    1.0000    101  FR180                    1.0000    101  
+FR181                    1.0000    101  FR182                    1.0000    101  
+FR183                    1.0000    101  FR184                    1.0000    101  
+FR185                    1.0000    101  FR186                    1.0000    101  
+FR187                    1.0000    101  FR188                    1.0000    101  
+FR189                    1.0000    101  FR190                    1.0000    101  
+FR191                    1.0000    101  FR192                    1.0000    101  
+FR193                    1.0000    101  FR194                    1.0000    101  
+FR195                    1.0000    101  FR196                    1.0000    101  
+FR197                    1.0000    101  FR198                    1.0000    101  
+FR199                    1.0000    101  FR200                    1.0000    101  
+********************************************************************************
+
+********************************************************************************
+COMMAND LINE SUMMARY
+********************************************************************************
+This information can also be useful in the event you wish to report a
+problem with the MEME software.
+
+command: meme /batch/phenotypes/YPETHANOL_top200_FR.fa -dna -mod zoops -nmotifs 15 -minw 6 -maxw 20 -oc /app/output/YPETHANOL_top200_FR/meme_output 
+
+model:  mod=         zoops    nmotifs=        15    evt=           inf
+objective function:           em=       E-value of product of p-values
+                              starts=   E-value of product of p-values
+strands: +
+width:  minw=            6    maxw=           20
+nsites: minsites=        2    maxsites=      200    wnsites=       0.8
+theta:  spmap=         uni    spfuzz=        0.5
+em:     prior=   dirichlet    b=            0.01    maxiter=        50
+        distance=    1e-05
+trim:   wg=             11    ws=              1    endgaps=       yes
+data:   n=           20200    N=             200
+sample: seed=            0    hsfrac=          0
+        searchsize=  20200    norand=         no    csites=       1000
+Letter frequencies in dataset:
+A 0.289 C 0.203 G 0.198 T 0.309 
+Background letter frequencies (from file dataset with add-one prior applied):
+A 0.289 C 0.203 G 0.198 T 0.309 
+Background model order: 0
+********************************************************************************
+
+
+********************************************************************************
+MOTIF YTSTCYAAMGHSWSCWRAGS MEME-1	width =  20  sites =  56  llr = 852  E-value = 6.0e-161
+********************************************************************************
+--------------------------------------------------------------------------------
+	Motif YTSTCYAAMGHSWSCWRAGS MEME-1 Description
+--------------------------------------------------------------------------------
+Simplified        A  :::::2a851514::458:1
+pos.-specific     C  6:41a4::4:33168:1::3
+probability       G  1:5::::::9:5:4:132a6
+matrix            T  4a29:5:21:315:261::1
+
+         bits    2.3     *             * 
+                 2.1     *             * 
+                 1.9     * *           * 
+                 1.6  *  * *  *    *   * 
+Relative         1.4  * ** *  *   **   * 
+Entropy          1.2  * ** ** *   **  ** 
+(22.0 bits)      0.9 ** ** ** *   **  ** 
+                 0.7 ***** ****   **  ***
+                 0.5 **************** ***
+                 0.2 ********************
+                 0.0 --------------------
+
+Multilevel           CTGTCTAAAGAGTCCTAAGG
+consensus            T C  C  C TCAG AG  C
+sequence                       C         
+                                         
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif YTSTCYAAMGHSWSCWRAGS MEME-1 sites sorted by position p-value
+--------------------------------------------------------------------------------
+Sequence name             Start   P-value                    Site      
+-------------             ----- ---------            --------------------
+FR197                        63  7.72e-11 AGGAAGATGG CTCTCCAAAGACTCCTAAGG AAATTGAAAA
+FR182                        44  7.72e-11 AGGAAGATGG CTCTCCAAAGACTCCTAAGG AAATTGAAAA
+FR175                        65  7.72e-11 AGGAAGATGG CTCTCCAAAGACTCCTAAGG AAATTGAAAA
+FR166                        32  7.72e-11 AGGAAGATGG CTCTCCAAAGACTCCTAAGG AAATTGAAAA
+FR147                        77  7.72e-11 AGGAAGATGG CTCTCCAAAGACTCCTAAGG AAATT     
+FR133                        82  7.72e-11 AGGAAGATGG CTCTCCAAAGACTCCTAAGG           
+FR123                        36  7.72e-11 AGGAAGATGG CTCTCCAAAGACTCCTAAGG AAATTGAAAA
+FR111                        55  7.72e-11 AGGAAGATGG CTCTCCAAAGACTCCTAAGG AAATTGAAAA
+FR80                         80  7.72e-11 AGGAAGATGG CTCTCCAAAGACTCCTAAGG AA        
+FR77                         37  7.72e-11 AGGAAGATGG CTCTCCAAAGACTCCTAAGG AAATTGAAAA
+FR72                         76  7.72e-11 AGGAAGATGG CTCTCCAAAGACTCCTAAGG AAATTG    
+FR66                         66  7.72e-11 AGGAAGATGG CTCTCCAAAGACTCCTAAGG AAATTGAAAA
+FR61                         78  7.72e-11 AGGAAGATGG CTCTCCAAAGACTCCTAAGG AAAT      
+FR51                         54  7.72e-11 AGGAAGATGG CTCTCCAAAGACTCCTAAGG AAATTGAAAA
+FR36                         39  7.72e-11 AGGAAGATGG CTCTCCAAAGACTCCTAAGG AAATTGAAAA
+FR2                          79  7.72e-11 AGGAAGATGG CTCTCCAAAGACTCCTAAGG AAA       
+FR183                        45  1.48e-09 GCCAAGGTTC TTGTCTAACGTGACCAGAGG TGGTGTTCCA
+FR179                        24  1.48e-09 GCCAAGGTTC TTGTCTAACGTGACCAGAGG TGGTGTTCCA
+FR178                        21  1.48e-09 GCCAAGGTTC TTGTCTAACGTGACCAGAGG TGGTGTTCCA
+FR169                         4  1.48e-09        TTC TTGTCTAACGTGACCAGAGG TGGTGTTCCA
+FR161                        57  1.48e-09 GCCAAGGTTC TTGTCTAACGTGACCAGAGG TGGTGTTCCA
+FR155                        68  1.48e-09 GCCAAGGTTC TTGTCTAACGTGACCAGAGG TGGTGTTCCA
+FR151                        49  1.48e-09 GCCAAGGTTC TTGTCTAACGTGACCAGAGG TGGTGTTCCA
+FR117                        53  1.48e-09 GCCAAGGTTC TTGTCTAACGTGACCAGAGG TGGTGTTCCA
+FR113                        61  1.48e-09 GCCAAGGTTC TTGTCTAACGTGACCAGAGG TGGTGTTCCA
+FR91                         23  1.48e-09 GCCAAGGTTC TTGTCTAACGTGACCAGAGG TGGTGTTCCA
+FR87                         80  1.48e-09 GCCAAGGTTC TTGTCTAACGTGACCAGAGG TG        
+FR76                         40  1.48e-09 GCCAAGGTTC TTGTCTAACGTGACCAGAGG TGGTGTTCCA
+FR45                          7  1.48e-09     AGGTTC TTGTCTAACGTGACCAGAGG TGGTGTTCCA
+FR43                          8  1.48e-09    AAGGTTC TTGTCTAACGTGACCAGAGG TGGTGTTCCA
+FR12                         19  1.48e-09 GCCAAGGTTC TTGTCTAACGTGACCAGAGG TGGTGTTCCA
+FR186                        20  4.76e-07 TTTTCAATTT CTTTCAATCGCGTGTTAAGC TTCTGCTGTT
+FR168                        57  4.76e-07 TTTTCAATTT CTTTCAATCGCGTGTTAAGC TTCTGCTGTT
+FR153                        49  4.76e-07 TTTTCAATTT CTTTCAATCGCGTGTTAAGC TTCTGCTGTT
+FR145                        60  4.76e-07 TTTTCAATTT CTTTCAATCGCGTGTTAAGC TTCTGCTGTT
+FR119                        39  4.76e-07 TTTTCAATTT CTTTCAATCGCGTGTTAAGC TTCTGCTGTT
+FR49                         66  4.76e-07 TTTTCAATTT CTTTCAATCGCGTGTTAAGC TTCTGCTGTT
+FR46                         14  4.76e-07 TTTTCAATTT CTTTCAATCGCGTGTTAAGC TTCTGCTGTT
+FR38                         43  4.76e-07 TTTTCAATTT CTTTCAATCGCGTGTTAAGC TTCTGCTGTT
+FR35                         15  4.76e-07 TTTTCAATTT CTTTCAATCGCGTGTTAAGC TTCTGCTGTT
+FR177                        79  7.02e-07 ACTGTATAGT CTGTCTAAAAATAGCTTGGC GCC       
+FR154                        78  7.02e-07 ACTGTATAGT CTGTCTAAAAATAGCTTGGC GCCA      
+FR120                        80  7.02e-07 ACTGTATAGT CTGTCTAAAAATAGCTTGGC GC        
+FR118                        76  7.02e-07 ACTGTATAGT CTGTCTAAAAATAGCTTGGC GCCAAG    
+FR96                         81  7.02e-07 ACTGTATAGT CTGTCTAAAAATAGCTTGGC G         
+FR64                         60  7.02e-07 ACTGTATAGT CTGTCTAAAAATAGCTTGGC GCCAAGGTTC
+FR39                         77  7.02e-07 ACTGTATAGT CTGTCTAAAAATAGCTTGGC GCCAA     
+FR199                        80  1.44e-06 CGGCCACAGA TTGCCTAATGCATCCAAAGT AC        
+FR185                        76  1.44e-06 CGGCCACAGA TTGCCTAATGCATCCAAAGT ACGATC    
+FR171                        50  1.44e-06 CGGCCACAGA TTGCCTAATGCATCCAAAGT ACGATCAAAG
+FR82                         51  1.44e-06 CGGCCACAGA TTGCCTAATGCATCCAAAGT ACGATCAAAG
+FR63                         73  1.44e-06 CGGCCACAGA TTGCCTAATGCATCCAAAGT ACGATCAAA 
+FR176                         8  2.75e-06    CGTGAAT GTCTCCAAAGAGCGCGCGGA AAGACCCTCT
+FR138                        28  2.75e-06 GGCCGTGAAT GTCTCCAAAGAGCGCGCGGA AAGACCCTCT
+FR47                         29  2.75e-06 GGCCGTGAAT GTCTCCAAAGAGCGCGCGGA AAGACCCTCT
+FR24                         16  2.75e-06 GGCCGTGAAT GTCTCCAAAGAGCGCGCGGA AAGACCCTCT
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif YTSTCYAAMGHSWSCWRAGS MEME-1 block diagrams
+--------------------------------------------------------------------------------
+SEQUENCE NAME            POSITION P-VALUE  MOTIF DIAGRAM
+-------------            ----------------  -------------
+FR197                             7.7e-11  62_[+1]_19
+FR182                             7.7e-11  43_[+1]_38
+FR175                             7.7e-11  64_[+1]_17
+FR166                             7.7e-11  31_[+1]_50
+FR147                             7.7e-11  76_[+1]_5
+FR133                             7.7e-11  81_[+1]
+FR123                             7.7e-11  35_[+1]_46
+FR111                             7.7e-11  54_[+1]_27
+FR80                              7.7e-11  79_[+1]_2
+FR77                              7.7e-11  36_[+1]_45
+FR72                              7.7e-11  75_[+1]_6
+FR66                              7.7e-11  65_[+1]_16
+FR61                              7.7e-11  77_[+1]_4
+FR51                              7.7e-11  53_[+1]_28
+FR36                              7.7e-11  38_[+1]_43
+FR2                               7.7e-11  78_[+1]_3
+FR183                             1.5e-09  44_[+1]_37
+FR179                             1.5e-09  23_[+1]_58
+FR178                             1.5e-09  20_[+1]_61
+FR169                             1.5e-09  3_[+1]_78
+FR161                             1.5e-09  56_[+1]_25
+FR155                             1.5e-09  67_[+1]_14
+FR151                             1.5e-09  48_[+1]_33
+FR117                             1.5e-09  52_[+1]_29
+FR113                             1.5e-09  60_[+1]_21
+FR91                              1.5e-09  22_[+1]_59
+FR87                              1.5e-09  79_[+1]_2
+FR76                              1.5e-09  39_[+1]_42
+FR45                              1.5e-09  6_[+1]_75
+FR43                              1.5e-09  7_[+1]_74
+FR12                              1.5e-09  18_[+1]_63
+FR186                             4.8e-07  19_[+1]_62
+FR168                             4.8e-07  56_[+1]_25
+FR153                             4.8e-07  48_[+1]_33
+FR145                             4.8e-07  59_[+1]_22
+FR119                             4.8e-07  38_[+1]_43
+FR49                              4.8e-07  65_[+1]_16
+FR46                              4.8e-07  13_[+1]_68
+FR38                              4.8e-07  42_[+1]_39
+FR35                              4.8e-07  14_[+1]_67
+FR177                               7e-07  78_[+1]_3
+FR154                               7e-07  77_[+1]_4
+FR120                               7e-07  79_[+1]_2
+FR118                               7e-07  75_[+1]_6
+FR96                                7e-07  80_[+1]_1
+FR64                                7e-07  59_[+1]_22
+FR39                                7e-07  76_[+1]_5
+FR199                             1.4e-06  79_[+1]_2
+FR185                             1.4e-06  75_[+1]_6
+FR171                             1.4e-06  49_[+1]_32
+FR82                              1.4e-06  50_[+1]_31
+FR63                              1.4e-06  72_[+1]_9
+FR176                             2.8e-06  7_[+1]_74
+FR138                             2.8e-06  27_[+1]_54
+FR47                              2.8e-06  28_[+1]_53
+FR24                              2.8e-06  15_[+1]_66
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif YTSTCYAAMGHSWSCWRAGS MEME-1 in BLOCKS format
+--------------------------------------------------------------------------------
+BL   MOTIF YTSTCYAAMGHSWSCWRAGS width=20 seqs=56
+FR197                    (   63) CTCTCCAAAGACTCCTAAGG  1 
+FR182                    (   44) CTCTCCAAAGACTCCTAAGG  1 
+FR175                    (   65) CTCTCCAAAGACTCCTAAGG  1 
+FR166                    (   32) CTCTCCAAAGACTCCTAAGG  1 
+FR147                    (   77) CTCTCCAAAGACTCCTAAGG  1 
+FR133                    (   82) CTCTCCAAAGACTCCTAAGG  1 
+FR123                    (   36) CTCTCCAAAGACTCCTAAGG  1 
+FR111                    (   55) CTCTCCAAAGACTCCTAAGG  1 
+FR80                     (   80) CTCTCCAAAGACTCCTAAGG  1 
+FR77                     (   37) CTCTCCAAAGACTCCTAAGG  1 
+FR72                     (   76) CTCTCCAAAGACTCCTAAGG  1 
+FR66                     (   66) CTCTCCAAAGACTCCTAAGG  1 
+FR61                     (   78) CTCTCCAAAGACTCCTAAGG  1 
+FR51                     (   54) CTCTCCAAAGACTCCTAAGG  1 
+FR36                     (   39) CTCTCCAAAGACTCCTAAGG  1 
+FR2                      (   79) CTCTCCAAAGACTCCTAAGG  1 
+FR183                    (   45) TTGTCTAACGTGACCAGAGG  1 
+FR179                    (   24) TTGTCTAACGTGACCAGAGG  1 
+FR178                    (   21) TTGTCTAACGTGACCAGAGG  1 
+FR169                    (    4) TTGTCTAACGTGACCAGAGG  1 
+FR161                    (   57) TTGTCTAACGTGACCAGAGG  1 
+FR155                    (   68) TTGTCTAACGTGACCAGAGG  1 
+FR151                    (   49) TTGTCTAACGTGACCAGAGG  1 
+FR117                    (   53) TTGTCTAACGTGACCAGAGG  1 
+FR113                    (   61) TTGTCTAACGTGACCAGAGG  1 
+FR91                     (   23) TTGTCTAACGTGACCAGAGG  1 
+FR87                     (   80) TTGTCTAACGTGACCAGAGG  1 
+FR76                     (   40) TTGTCTAACGTGACCAGAGG  1 
+FR45                     (    7) TTGTCTAACGTGACCAGAGG  1 
+FR43                     (    8) TTGTCTAACGTGACCAGAGG  1 
+FR12                     (   19) TTGTCTAACGTGACCAGAGG  1 
+FR186                    (   20) CTTTCAATCGCGTGTTAAGC  1 
+FR168                    (   57) CTTTCAATCGCGTGTTAAGC  1 
+FR153                    (   49) CTTTCAATCGCGTGTTAAGC  1 
+FR145                    (   60) CTTTCAATCGCGTGTTAAGC  1 
+FR119                    (   39) CTTTCAATCGCGTGTTAAGC  1 
+FR49                     (   66) CTTTCAATCGCGTGTTAAGC  1 
+FR46                     (   14) CTTTCAATCGCGTGTTAAGC  1 
+FR38                     (   43) CTTTCAATCGCGTGTTAAGC  1 
+FR35                     (   15) CTTTCAATCGCGTGTTAAGC  1 
+FR177                    (   79) CTGTCTAAAAATAGCTTGGC  1 
+FR154                    (   78) CTGTCTAAAAATAGCTTGGC  1 
+FR120                    (   80) CTGTCTAAAAATAGCTTGGC  1 
+FR118                    (   76) CTGTCTAAAAATAGCTTGGC  1 
+FR96                     (   81) CTGTCTAAAAATAGCTTGGC  1 
+FR64                     (   60) CTGTCTAAAAATAGCTTGGC  1 
+FR39                     (   77) CTGTCTAAAAATAGCTTGGC  1 
+FR199                    (   80) TTGCCTAATGCATCCAAAGT  1 
+FR185                    (   76) TTGCCTAATGCATCCAAAGT  1 
+FR171                    (   50) TTGCCTAATGCATCCAAAGT  1 
+FR82                     (   51) TTGCCTAATGCATCCAAAGT  1 
+FR63                     (   73) TTGCCTAATGCATCCAAAGT  1 
+FR176                    (    8) GTCTCCAAAGAGCGCGCGGA  1 
+FR138                    (   28) GTCTCCAAAGAGCGCGCGGA  1 
+FR47                     (   29) GTCTCCAAAGAGCGCGCGGA  1 
+FR24                     (   16) GTCTCCAAAGAGCGCGCGGA  1 
+//
+
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif YTSTCYAAMGHSWSCWRAGS MEME-1 position-specific scoring matrix
+--------------------------------------------------------------------------------
+log-odds matrix: alength= 4 w= 20 n= 16400 bayes= 7.16356 E= 6.0e-161 
+ -1245    149   -147     21 
+ -1245  -1245  -1245    169 
+ -1245     81    128    -94 
+ -1245   -119  -1245    156 
+ -1245    230  -1245  -1245 
+   -85     81  -1245     64 
+   179  -1245  -1245  -1245 
+   154  -1245  -1245    -94 
+    74    108  -1245   -179 
+  -121  -1245    214  -1245 
+    74     30  -1245    -21 
+  -170     49    133   -131 
+    44   -151  -1245     79 
+ -1245    166     85  -1245 
+ -1245    205  -1245    -94 
+    30  -1245   -147     89 
+    89   -151     43   -131 
+   147  -1245     -1  -1245 
+ -1245  -1245    233  -1245 
+  -202     49    148   -179 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif YTSTCYAAMGHSWSCWRAGS MEME-1 position-specific probability matrix
+--------------------------------------------------------------------------------
+letter-probability matrix: alength= 4 w= 20 nsites= 56 E= 6.0e-161 
+ 0.000000  0.571429  0.071429  0.357143 
+ 0.000000  0.000000  0.000000  1.000000 
+ 0.000000  0.357143  0.482143  0.160714 
+ 0.000000  0.089286  0.000000  0.910714 
+ 0.000000  1.000000  0.000000  0.000000 
+ 0.160714  0.357143  0.000000  0.482143 
+ 1.000000  0.000000  0.000000  0.000000 
+ 0.839286  0.000000  0.000000  0.160714 
+ 0.482143  0.428571  0.000000  0.089286 
+ 0.125000  0.000000  0.875000  0.000000 
+ 0.482143  0.250000  0.000000  0.267857 
+ 0.089286  0.285714  0.500000  0.125000 
+ 0.392857  0.071429  0.000000  0.535714 
+ 0.000000  0.642857  0.357143  0.000000 
+ 0.000000  0.839286  0.000000  0.160714 
+ 0.357143  0.000000  0.071429  0.571429 
+ 0.535714  0.071429  0.267857  0.125000 
+ 0.803571  0.000000  0.196429  0.000000 
+ 0.000000  0.000000  1.000000  0.000000 
+ 0.071429  0.285714  0.553571  0.089286 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif YTSTCYAAMGHSWSCWRAGS MEME-1 regular expression
+--------------------------------------------------------------------------------
+[CT]T[GC]TC[TC]AA[AC]G[ATC][GC][TA][CG]C[TA][AG]AG[GC]
+--------------------------------------------------------------------------------
+
+
+
+
+Time  9.22 secs.
+
+********************************************************************************
+
+
+********************************************************************************
+MOTIF CATYAATMCKYTAAABSAAG MEME-2	width =  20  sites =  52  llr = 793  E-value = 9.7e-145
+********************************************************************************
+--------------------------------------------------------------------------------
+	Motif CATYAATMCKYTAAABSAAG MEME-2 Description
+--------------------------------------------------------------------------------
+Simplified        A  :a:2893332::79a::89:
+pos.-specific     C  8::41::56:6221:352::
+probability       G  2::::1:::5:::::45::7
+matrix            T  ::a52:7214481::3::13
+
+         bits    2.3                     
+                 2.1                     
+                 1.9  *            *     
+                 1.6 ***           *     
+Relative         1.4 ***  *       ** *   
+Entropy          1.2 ***  *     * ** ****
+(22.0 bits)      0.9 ***  ** * ** ** ****
+                 0.7 *** *** * **********
+                 0.5 ********************
+                 0.2 ********************
+                 0.0 --------------------
+
+Multilevel           CATTAATCCGCTAAAGCAAG
+consensus            G  C  AAATT    CGC T
+sequence                    T       T    
+                                         
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif CATYAATMCKYTAAABSAAG MEME-2 sites sorted by position p-value
+--------------------------------------------------------------------------------
+Sequence name             Start   P-value                    Site      
+-------------             ----- ---------            --------------------
+FR197                        39  2.24e-11 GTGAGGTCAT CATTAATCCGTTAAAGGAAG ATGGCTCTCC
+FR196                        82  2.24e-11 GTGAGGTCAT CATTAATCCGTTAAAGGAAG           
+FR182                        20  2.24e-11 GTGAGGTCAT CATTAATCCGTTAAAGGAAG ATGGCTCTCC
+FR175                        41  2.24e-11 GTGAGGTCAT CATTAATCCGTTAAAGGAAG ATGGCTCTCC
+FR166                         8  2.24e-11    AGGTCAT CATTAATCCGTTAAAGGAAG ATGGCTCTCC
+FR147                        53  2.24e-11 GTGAGGTCAT CATTAATCCGTTAAAGGAAG ATGGCTCTCC
+FR133                        58  2.24e-11 GTGAGGTCAT CATTAATCCGTTAAAGGAAG ATGGCTCTCC
+FR130                        61  2.24e-11 GTGAGGTCAT CATTAATCCGTTAAAGGAAG ATGGCTCTCC
+FR123                        12  2.24e-11 GTGAGGTCAT CATTAATCCGTTAAAGGAAG ATGGCTCTCC
+FR111                        31  2.24e-11 GTGAGGTCAT CATTAATCCGTTAAAGGAAG ATGGCTCTCC
+FR80                         56  2.24e-11 GTGAGGTCAT CATTAATCCGTTAAAGGAAG ATGGCTCTCC
+FR77                         13  2.24e-11 GTGAGGTCAT CATTAATCCGTTAAAGGAAG ATGGCTCTCC
+FR72                         52  2.24e-11 GTGAGGTCAT CATTAATCCGTTAAAGGAAG ATGGCTCTCC
+FR66                         42  2.24e-11 GTGAGGTCAT CATTAATCCGTTAAAGGAAG ATGGCTCTCC
+FR61                         54  2.24e-11 GTGAGGTCAT CATTAATCCGTTAAAGGAAG ATGGCTCTCC
+FR51                         30  2.24e-11 GTGAGGTCAT CATTAATCCGTTAAAGGAAG ATGGCTCTCC
+FR36                         15  2.24e-11 GTGAGGTCAT CATTAATCCGTTAAAGGAAG ATGGCTCTCC
+FR2                          55  2.24e-11 GTGAGGTCAT CATTAATCCGTTAAAGGAAG ATGGCTCTCC
+FR152                        78  3.97e-08 TCCGCCATTT CATATATCCTCCAAACCAAG TCAA      
+FR146                        48  3.97e-08 TCCGCCATTT CATATATCCTCCAAACCAAG TCAATCAGAC
+FR132                        58  3.97e-08 TCCGCCATTT CATATATCCTCCAAACCAAG TCAATCAGAC
+FR128                        74  3.97e-08 TCCGCCATTT CATATATCCTCCAAACCAAG TCAATCAG  
+FR94                         55  3.97e-08 TCCGCCATTT CATATATCCTCCAAACCAAG TCAATCAGAC
+FR86                         49  3.97e-08 TCCGCCATTT CATATATCCTCCAAACCAAG TCAATCAGAC
+FR81                         46  3.97e-08 TCCGCCATTT CATATATCCTCCAAACCAAG TCAATCAGAC
+FR73                         54  3.97e-08 TCCGCCATTT CATATATCCTCCAAACCAAG TCAATCAGAC
+FR144                        20  2.86e-07 AGGCGTATAC CATCAAAAAACTCAACCAAT TGAGCTAGTT
+FR59                         16  2.86e-07 AGGCGTATAC CATCAAAAAACTCAACCAAT TGAGCTAGTT
+FR57                         81  2.86e-07 AGGCGTATAC CATCAAAAAACTCAACCAAT T         
+FR29                         80  2.86e-07 AGGCGTATAC CATCAAAAAACTCAACCAAT TG        
+FR19                         17  2.86e-07 AGGCGTATAC CATCAAAAAACTCAACCAAT TGAGCTAGTT
+FR7                          14  2.86e-07 AGGCGTATAC CATCAAAAAACTCAACCAAT TGAGCTAGTT
+FR6                          82  2.86e-07 AGGCGTATAC CATCAAAAAACTCAACCAAT           
+FR4                          23  2.86e-07 AGGCGTATAC CATCAAAAAACTCAACCAAT TGAGCTAGTT
+FR135                        50  4.07e-07 TTTAATGATT CATTAAAAAGCTTCATCAAG TGTTTAGTTT
+FR89                         51  4.07e-07 TTTAATGATT CATTAAAAAGCTTCATCAAG TGTTTAGTTT
+FR52                         55  4.07e-07 TTTAATGATT CATTAAAAAGCTTCATCAAG TGTTTAGTTT
+FR25                         54  4.07e-07 TTTAATGATT CATTAAAAAGCTTCATCAAG TGTTTAGTTT
+FR21                         56  4.07e-07 TTTAATGATT CATTAAAAAGCTTCATCAAG TGTTTAGTTT
+FR20                         52  4.07e-07 TTTAATGATT CATTAAAAAGCTTCATCAAG TGTTTAGTTT
+FR173                        65  5.59e-07 CATCCCTTTT GATCCATTTTTTAAAGCCAG TTCATCATAA
+FR157                        62  5.59e-07 CATCCCTTTT GATCCATTTTTTAAAGCCAG TTCATCATAA
+FR100                        71  5.59e-07 CATCCCTTTT GATCCATTTTTTAAAGCCAG TTCATCATAA
+FR37                         60  5.59e-07 CATCCCTTTT GATCCATTTTTTAAAGCCAG TTCATCATAA
+FR15                         61  5.59e-07 CATCCCTTTT GATCCATTTTTTAAAGCCAG TTCATCATAA
+FR193                        31  1.07e-06 AGATGGCTAC GATCAGTTCTCTAAATGCTT TATCTACATT
+FR164                        21  1.07e-06 AGATGGCTAC GATCAGTTCTCTAAATGCTT TATCTACATT
+FR108                        14  1.07e-06 AGATGGCTAC GATCAGTTCTCTAAATGCTT TATCTACATT
+FR97                         35  1.07e-06 AGATGGCTAC GATCAGTTCTCTAAATGCTT TATCTACATT
+FR56                         40  1.07e-06 AGATGGCTAC GATCAGTTCTCTAAATGCTT TATCTACATT
+FR13                         20  1.07e-06 AGATGGCTAC GATCAGTTCTCTAAATGCTT TATCTACATT
+FR11                         19  1.07e-06 AGATGGCTAC GATCAGTTCTCTAAATGCTT TATCTACATT
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif CATYAATMCKYTAAABSAAG MEME-2 block diagrams
+--------------------------------------------------------------------------------
+SEQUENCE NAME            POSITION P-VALUE  MOTIF DIAGRAM
+-------------            ----------------  -------------
+FR197                             2.2e-11  38_[+2]_43
+FR196                             2.2e-11  81_[+2]
+FR182                             2.2e-11  19_[+2]_62
+FR175                             2.2e-11  40_[+2]_41
+FR166                             2.2e-11  7_[+2]_74
+FR147                             2.2e-11  52_[+2]_29
+FR133                             2.2e-11  57_[+2]_24
+FR130                             2.2e-11  60_[+2]_21
+FR123                             2.2e-11  11_[+2]_70
+FR111                             2.2e-11  30_[+2]_51
+FR80                              2.2e-11  55_[+2]_26
+FR77                              2.2e-11  12_[+2]_69
+FR72                              2.2e-11  51_[+2]_30
+FR66                              2.2e-11  41_[+2]_40
+FR61                              2.2e-11  53_[+2]_28
+FR51                              2.2e-11  29_[+2]_52
+FR36                              2.2e-11  14_[+2]_67
+FR2                               2.2e-11  54_[+2]_27
+FR152                               4e-08  77_[+2]_4
+FR146                               4e-08  47_[+2]_34
+FR132                               4e-08  57_[+2]_24
+FR128                               4e-08  73_[+2]_8
+FR94                                4e-08  54_[+2]_27
+FR86                                4e-08  48_[+2]_33
+FR81                                4e-08  45_[+2]_36
+FR73                                4e-08  53_[+2]_28
+FR144                             2.9e-07  19_[+2]_62
+FR59                              2.9e-07  15_[+2]_66
+FR57                              2.9e-07  80_[+2]_1
+FR29                              2.9e-07  79_[+2]_2
+FR19                              2.9e-07  16_[+2]_65
+FR7                               2.9e-07  13_[+2]_68
+FR6                               2.9e-07  81_[+2]
+FR4                               2.9e-07  22_[+2]_59
+FR135                             4.1e-07  49_[+2]_32
+FR89                              4.1e-07  50_[+2]_31
+FR52                              4.1e-07  54_[+2]_27
+FR25                              4.1e-07  53_[+2]_28
+FR21                              4.1e-07  55_[+2]_26
+FR20                              4.1e-07  51_[+2]_30
+FR173                             5.6e-07  64_[+2]_17
+FR157                             5.6e-07  61_[+2]_20
+FR100                             5.6e-07  70_[+2]_11
+FR37                              5.6e-07  59_[+2]_22
+FR15                              5.6e-07  60_[+2]_21
+FR193                             1.1e-06  30_[+2]_51
+FR164                             1.1e-06  20_[+2]_61
+FR108                             1.1e-06  13_[+2]_68
+FR97                              1.1e-06  34_[+2]_47
+FR56                              1.1e-06  39_[+2]_42
+FR13                              1.1e-06  19_[+2]_62
+FR11                              1.1e-06  18_[+2]_63
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif CATYAATMCKYTAAABSAAG MEME-2 in BLOCKS format
+--------------------------------------------------------------------------------
+BL   MOTIF CATYAATMCKYTAAABSAAG width=20 seqs=52
+FR197                    (   39) CATTAATCCGTTAAAGGAAG  1 
+FR196                    (   82) CATTAATCCGTTAAAGGAAG  1 
+FR182                    (   20) CATTAATCCGTTAAAGGAAG  1 
+FR175                    (   41) CATTAATCCGTTAAAGGAAG  1 
+FR166                    (    8) CATTAATCCGTTAAAGGAAG  1 
+FR147                    (   53) CATTAATCCGTTAAAGGAAG  1 
+FR133                    (   58) CATTAATCCGTTAAAGGAAG  1 
+FR130                    (   61) CATTAATCCGTTAAAGGAAG  1 
+FR123                    (   12) CATTAATCCGTTAAAGGAAG  1 
+FR111                    (   31) CATTAATCCGTTAAAGGAAG  1 
+FR80                     (   56) CATTAATCCGTTAAAGGAAG  1 
+FR77                     (   13) CATTAATCCGTTAAAGGAAG  1 
+FR72                     (   52) CATTAATCCGTTAAAGGAAG  1 
+FR66                     (   42) CATTAATCCGTTAAAGGAAG  1 
+FR61                     (   54) CATTAATCCGTTAAAGGAAG  1 
+FR51                     (   30) CATTAATCCGTTAAAGGAAG  1 
+FR36                     (   15) CATTAATCCGTTAAAGGAAG  1 
+FR2                      (   55) CATTAATCCGTTAAAGGAAG  1 
+FR152                    (   78) CATATATCCTCCAAACCAAG  1 
+FR146                    (   48) CATATATCCTCCAAACCAAG  1 
+FR132                    (   58) CATATATCCTCCAAACCAAG  1 
+FR128                    (   74) CATATATCCTCCAAACCAAG  1 
+FR94                     (   55) CATATATCCTCCAAACCAAG  1 
+FR86                     (   49) CATATATCCTCCAAACCAAG  1 
+FR81                     (   46) CATATATCCTCCAAACCAAG  1 
+FR73                     (   54) CATATATCCTCCAAACCAAG  1 
+FR144                    (   20) CATCAAAAAACTCAACCAAT  1 
+FR59                     (   16) CATCAAAAAACTCAACCAAT  1 
+FR57                     (   81) CATCAAAAAACTCAACCAAT  1 
+FR29                     (   80) CATCAAAAAACTCAACCAAT  1 
+FR19                     (   17) CATCAAAAAACTCAACCAAT  1 
+FR7                      (   14) CATCAAAAAACTCAACCAAT  1 
+FR6                      (   82) CATCAAAAAACTCAACCAAT  1 
+FR4                      (   23) CATCAAAAAACTCAACCAAT  1 
+FR135                    (   50) CATTAAAAAGCTTCATCAAG  1 
+FR89                     (   51) CATTAAAAAGCTTCATCAAG  1 
+FR52                     (   55) CATTAAAAAGCTTCATCAAG  1 
+FR25                     (   54) CATTAAAAAGCTTCATCAAG  1 
+FR21                     (   56) CATTAAAAAGCTTCATCAAG  1 
+FR20                     (   52) CATTAAAAAGCTTCATCAAG  1 
+FR173                    (   65) GATCCATTTTTTAAAGCCAG  1 
+FR157                    (   62) GATCCATTTTTTAAAGCCAG  1 
+FR100                    (   71) GATCCATTTTTTAAAGCCAG  1 
+FR37                     (   60) GATCCATTTTTTAAAGCCAG  1 
+FR15                     (   61) GATCCATTTTTTAAAGCCAG  1 
+FR193                    (   31) GATCAGTTCTCTAAATGCTT  1 
+FR164                    (   21) GATCAGTTCTCTAAATGCTT  1 
+FR108                    (   14) GATCAGTTCTCTAAATGCTT  1 
+FR97                     (   35) GATCAGTTCTCTAAATGCTT  1 
+FR56                     (   40) GATCAGTTCTCTAAATGCTT  1 
+FR13                     (   20) GATCAGTTCTCTAAATGCTT  1 
+FR11                     (   19) GATCAGTTCTCTAAATGCTT  1 
+//
+
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif CATYAATMCKYTAAABSAAG MEME-2 position-specific scoring matrix
+--------------------------------------------------------------------------------
+log-odds matrix: alength= 4 w= 20 n= 16400 bayes= 8.82831 E= 9.7e-145 
+ -1234    192     22  -1234 
+   179  -1234  -1234  -1234 
+ -1234  -1234  -1234    169 
+   -91     92  -1234     58 
+   137   -108  -1234   -101 
+   158  -1234    -56  -1234 
+   -10  -1234  -1234    124 
+   -10    130  -1234    -42 
+   -10    164  -1234   -168 
+   -91  -1234    122     32 
+ -1234    146  -1234     52 
+ -1234    -40  -1234    145 
+   134    -40  -1234   -142 
+   161    -82  -1234  -1234 
+   179  -1234  -1234  -1234 
+ -1234     60    116    -31 
+ -1234    135    128  -1234 
+   141     18  -1234  -1234 
+   158  -1234  -1234   -120 
+ -1234  -1234    184    -10 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif CATYAATMCKYTAAABSAAG MEME-2 position-specific probability matrix
+--------------------------------------------------------------------------------
+letter-probability matrix: alength= 4 w= 20 nsites= 52 E= 9.7e-145 
+ 0.000000  0.769231  0.230769  0.000000 
+ 1.000000  0.000000  0.000000  0.000000 
+ 0.000000  0.000000  0.000000  1.000000 
+ 0.153846  0.384615  0.000000  0.461538 
+ 0.750000  0.096154  0.000000  0.153846 
+ 0.865385  0.000000  0.134615  0.000000 
+ 0.269231  0.000000  0.000000  0.730769 
+ 0.269231  0.500000  0.000000  0.230769 
+ 0.269231  0.634615  0.000000  0.096154 
+ 0.153846  0.000000  0.461538  0.384615 
+ 0.000000  0.557692  0.000000  0.442308 
+ 0.000000  0.153846  0.000000  0.846154 
+ 0.730769  0.153846  0.000000  0.115385 
+ 0.884615  0.115385  0.000000  0.000000 
+ 1.000000  0.000000  0.000000  0.000000 
+ 0.000000  0.307692  0.442308  0.250000 
+ 0.000000  0.519231  0.480769  0.000000 
+ 0.769231  0.230769  0.000000  0.000000 
+ 0.865385  0.000000  0.000000  0.134615 
+ 0.000000  0.000000  0.711538  0.288462 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif CATYAATMCKYTAAABSAAG MEME-2 regular expression
+--------------------------------------------------------------------------------
+[CG]AT[TC]AA[TA][CAT][CA][GT][CT]TAAA[GCT][CG][AC]A[GT]
+--------------------------------------------------------------------------------
+
+
+
+
+Time 17.35 secs.
+
+********************************************************************************
+
+
+********************************************************************************
+MOTIF ASWTKRSCYMAAGASTRSTG MEME-3	width =  20  sites =  30  llr = 589  E-value = 3.0e-118
+********************************************************************************
+--------------------------------------------------------------------------------
+	Motif ASWTKRSCYMAAGASTRSTG MEME-3 Description
+--------------------------------------------------------------------------------
+Simplified        A  a24::52::5aa:a::5:::
+pos.-specific     C  :4::::5a65::::6::4::
+probability       G  :5::654:::::a:4:55:8
+matrix            T  ::6a4:::4::::::a:2a2
+
+         bits    2.3        *    *       
+                 2.1        *    *       
+                 1.9 *      *  ****      
+                 1.6 *  *   *  **** *  **
+Relative         1.4 *  *   *  ******  **
+Entropy          1.2 *  *** *********  **
+(28.3 bits)      0.9 *  *** ********** **
+                 0.7 ********************
+                 0.5 ********************
+                 0.2 ********************
+                 0.0 --------------------
+
+Multilevel           AGTTGGCCCCAAGACTAGTG
+consensus             CA TAG TA    G GC  
+sequence                                 
+                                         
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif ASWTKRSCYMAAGASTRSTG MEME-3 sites sorted by position p-value
+--------------------------------------------------------------------------------
+Sequence name             Start   P-value                    Site      
+-------------             ----- ---------            --------------------
+FR197                        12  2.41e-11 ATTTGCCTCC AGTTGACCCAAAGACTGGTG AGGTCATCAT
+FR196                        55  2.41e-11 ATTTGCCTCC AGTTGACCCAAAGACTGGTG AGGTCATCAT
+FR175                        14  2.41e-11 ATTTGCCTCC AGTTGACCCAAAGACTGGTG AGGTCATCAT
+FR147                        26  2.41e-11 ATTTGCCTCC AGTTGACCCAAAGACTGGTG AGGTCATCAT
+FR133                        31  2.41e-11 ATTTGCCTCC AGTTGACCCAAAGACTGGTG AGGTCATCAT
+FR130                        34  2.41e-11 ATTTGCCTCC AGTTGACCCAAAGACTGGTG AGGTCATCAT
+FR111                         4  2.41e-11        TCC AGTTGACCCAAAGACTGGTG AGGTCATCAT
+FR80                         29  2.41e-11 ATTTGCCTCC AGTTGACCCAAAGACTGGTG AGGTCATCAT
+FR72                         25  2.41e-11 ATTTGCCTCC AGTTGACCCAAAGACTGGTG AGGTCATCAT
+FR66                         15  2.41e-11 ATTTGCCTCC AGTTGACCCAAAGACTGGTG AGGTCATCAT
+FR61                         27  2.41e-11 ATTTGCCTCC AGTTGACCCAAAGACTGGTG AGGTCATCAT
+FR51                          3  2.41e-11         CC AGTTGACCCAAAGACTGGTG AGGTCATCAT
+FR31                         72  2.41e-11 ATTTGCCTCC AGTTGACCCAAAGACTGGTG AGGTCATCAT
+FR2                          28  2.41e-11 ATTTGCCTCC AGTTGACCCAAAGACTGGTG AGGTCATCAT
+FR177                        53  1.72e-09 TCTAATGTGT ACATTGGCTCAAGAGTACTG TATAGTCTGT
+FR161                         1  1.72e-09          . ACATTGGCTCAAGAGTACTG TATAGTCTGT
+FR155                        12  1.72e-09 TCTAATGTGT ACATTGGCTCAAGAGTACTG TATAGTCTGT
+FR154                        52  1.72e-09 TCTAATGTGT ACATTGGCTCAAGAGTACTG TATAGTCTGT
+FR120                        54  1.72e-09 TCTAATGTGT ACATTGGCTCAAGAGTACTG TATAGTCTGT
+FR118                        50  1.72e-09 TCTAATGTGT ACATTGGCTCAAGAGTACTG TATAGTCTGT
+FR113                         5  1.72e-09       GTGT ACATTGGCTCAAGAGTACTG TATAGTCTGT
+FR96                         55  1.72e-09 TCTAATGTGT ACATTGGCTCAAGAGTACTG TATAGTCTGT
+FR87                         24  1.72e-09 TCTAATGTGT ACATTGGCTCAAGAGTACTG TATAGTCTGT
+FR64                         34  1.72e-09 TCTAATGTGT ACATTGGCTCAAGAGTACTG TATAGTCTGT
+FR39                         51  1.72e-09 TCTAATGTGT ACATTGGCTCAAGAGTACTG TATAGTCTGT
+FR124                         3  6.93e-09         GC AATTGGACCCAAGACTATTT GACCTTGGTC
+FR53                         57  6.93e-09 AGAAATACGC AATTGGACCCAAGACTATTT GACCTTGGTC
+FR40                         53  6.93e-09 AGAAATACGC AATTGGACCCAAGACTATTT GACCTTGGTC
+FR26                         51  6.93e-09 AGAAATACGC AATTGGACCCAAGACTATTT GACCTTGGTC
+FR3                          50  6.93e-09 AGAAATACGC AATTGGACCCAAGACTATTT GACCTTGGTC
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif ASWTKRSCYMAAGASTRSTG MEME-3 block diagrams
+--------------------------------------------------------------------------------
+SEQUENCE NAME            POSITION P-VALUE  MOTIF DIAGRAM
+-------------            ----------------  -------------
+FR197                             2.4e-11  11_[+3]_70
+FR196                             2.4e-11  54_[+3]_27
+FR175                             2.4e-11  13_[+3]_68
+FR147                             2.4e-11  25_[+3]_56
+FR133                             2.4e-11  30_[+3]_51
+FR130                             2.4e-11  33_[+3]_48
+FR111                             2.4e-11  3_[+3]_78
+FR80                              2.4e-11  28_[+3]_53
+FR72                              2.4e-11  24_[+3]_57
+FR66                              2.4e-11  14_[+3]_67
+FR61                              2.4e-11  26_[+3]_55
+FR51                              2.4e-11  2_[+3]_79
+FR31                              2.4e-11  71_[+3]_10
+FR2                               2.4e-11  27_[+3]_54
+FR177                             1.7e-09  52_[+3]_29
+FR161                             1.7e-09  [+3]_81
+FR155                             1.7e-09  11_[+3]_70
+FR154                             1.7e-09  51_[+3]_30
+FR120                             1.7e-09  53_[+3]_28
+FR118                             1.7e-09  49_[+3]_32
+FR113                             1.7e-09  4_[+3]_77
+FR96                              1.7e-09  54_[+3]_27
+FR87                              1.7e-09  23_[+3]_58
+FR64                              1.7e-09  33_[+3]_48
+FR39                              1.7e-09  50_[+3]_31
+FR124                             6.9e-09  2_[+3]_79
+FR53                              6.9e-09  56_[+3]_25
+FR40                              6.9e-09  52_[+3]_29
+FR26                              6.9e-09  50_[+3]_31
+FR3                               6.9e-09  49_[+3]_32
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif ASWTKRSCYMAAGASTRSTG MEME-3 in BLOCKS format
+--------------------------------------------------------------------------------
+BL   MOTIF ASWTKRSCYMAAGASTRSTG width=20 seqs=30
+FR197                    (   12) AGTTGACCCAAAGACTGGTG  1 
+FR196                    (   55) AGTTGACCCAAAGACTGGTG  1 
+FR175                    (   14) AGTTGACCCAAAGACTGGTG  1 
+FR147                    (   26) AGTTGACCCAAAGACTGGTG  1 
+FR133                    (   31) AGTTGACCCAAAGACTGGTG  1 
+FR130                    (   34) AGTTGACCCAAAGACTGGTG  1 
+FR111                    (    4) AGTTGACCCAAAGACTGGTG  1 
+FR80                     (   29) AGTTGACCCAAAGACTGGTG  1 
+FR72                     (   25) AGTTGACCCAAAGACTGGTG  1 
+FR66                     (   15) AGTTGACCCAAAGACTGGTG  1 
+FR61                     (   27) AGTTGACCCAAAGACTGGTG  1 
+FR51                     (    3) AGTTGACCCAAAGACTGGTG  1 
+FR31                     (   72) AGTTGACCCAAAGACTGGTG  1 
+FR2                      (   28) AGTTGACCCAAAGACTGGTG  1 
+FR177                    (   53) ACATTGGCTCAAGAGTACTG  1 
+FR161                    (    1) ACATTGGCTCAAGAGTACTG  1 
+FR155                    (   12) ACATTGGCTCAAGAGTACTG  1 
+FR154                    (   52) ACATTGGCTCAAGAGTACTG  1 
+FR120                    (   54) ACATTGGCTCAAGAGTACTG  1 
+FR118                    (   50) ACATTGGCTCAAGAGTACTG  1 
+FR113                    (    5) ACATTGGCTCAAGAGTACTG  1 
+FR96                     (   55) ACATTGGCTCAAGAGTACTG  1 
+FR87                     (   24) ACATTGGCTCAAGAGTACTG  1 
+FR64                     (   34) ACATTGGCTCAAGAGTACTG  1 
+FR39                     (   51) ACATTGGCTCAAGAGTACTG  1 
+FR124                    (    3) AATTGGACCCAAGACTATTT  1 
+FR53                     (   57) AATTGGACCCAAGACTATTT  1 
+FR40                     (   53) AATTGGACCCAAGACTATTT  1 
+FR26                     (   51) AATTGGACCCAAGACTATTT  1 
+FR3                      (   50) AATTGGACCCAAGACTATTT  1 
+//
+
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif ASWTKRSCYMAAGASTRSTG MEME-3 position-specific scoring matrix
+--------------------------------------------------------------------------------
+log-odds matrix: alength= 4 w= 20 n= 16400 bayes= 9.01677 E= 3.0e-118 
+   179  -1155  -1155  -1155 
+   -79     85    123  -1155 
+    34  -1155  -1155    103 
+ -1155  -1155  -1155    169 
+ -1155  -1155    167     25 
+    69  -1155    143  -1155 
+   -79    120     89  -1155 
+ -1155    230  -1155  -1155 
+ -1155    164  -1155     25 
+    69    139  -1155  -1155 
+   179  -1155  -1155  -1155 
+   179  -1155  -1155  -1155 
+ -1155  -1155    233  -1155 
+   179  -1155  -1155  -1155 
+ -1155    164     89  -1155 
+ -1155  -1155  -1155    169 
+    88  -1155    123  -1155 
+ -1155     85    123    -89 
+ -1155  -1155  -1155    169 
+ -1155  -1155    207    -89 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif ASWTKRSCYMAAGASTRSTG MEME-3 position-specific probability matrix
+--------------------------------------------------------------------------------
+letter-probability matrix: alength= 4 w= 20 nsites= 30 E= 3.0e-118 
+ 1.000000  0.000000  0.000000  0.000000 
+ 0.166667  0.366667  0.466667  0.000000 
+ 0.366667  0.000000  0.000000  0.633333 
+ 0.000000  0.000000  0.000000  1.000000 
+ 0.000000  0.000000  0.633333  0.366667 
+ 0.466667  0.000000  0.533333  0.000000 
+ 0.166667  0.466667  0.366667  0.000000 
+ 0.000000  1.000000  0.000000  0.000000 
+ 0.000000  0.633333  0.000000  0.366667 
+ 0.466667  0.533333  0.000000  0.000000 
+ 1.000000  0.000000  0.000000  0.000000 
+ 1.000000  0.000000  0.000000  0.000000 
+ 0.000000  0.000000  1.000000  0.000000 
+ 1.000000  0.000000  0.000000  0.000000 
+ 0.000000  0.633333  0.366667  0.000000 
+ 0.000000  0.000000  0.000000  1.000000 
+ 0.533333  0.000000  0.466667  0.000000 
+ 0.000000  0.366667  0.466667  0.166667 
+ 0.000000  0.000000  0.000000  1.000000 
+ 0.000000  0.000000  0.833333  0.166667 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif ASWTKRSCYMAAGASTRSTG MEME-3 regular expression
+--------------------------------------------------------------------------------
+A[GC][TA]T[GT][GA][CG]C[CT][CA]AAGA[CG]T[AG][GC]TG
+--------------------------------------------------------------------------------
+
+
+
+
+Time 24.97 secs.
+
+********************************************************************************
+
+
+********************************************************************************
+MOTIF TGGTGTTCCDWAHTTDBMTS MEME-4	width =  20  sites =  36  llr = 583  E-value = 2.1e-098
+********************************************************************************
+--------------------------------------------------------------------------------
+	Motif TGGTGTTCCDWAHTTDBMTS MEME-4 Description
+--------------------------------------------------------------------------------
+Simplified        A  ::3:::2:344a2::4:4::
+pos.-specific     C  3:2:3::85:::4:::46:5
+probability       G  :a5:8::322:::::32::4
+matrix            T  8::a:a8::46:4aa44:a2
+
+         bits    2.3  *                  
+                 2.1  *                  
+                 1.9  *         *        
+                 1.6  * * *     * **   * 
+Relative         1.4  * *** *   * **   * 
+Entropy          1.2  * *****   * **  ** 
+(23.4 bits)      0.9 ** *****   * **  ** 
+                 0.7 ********* ** **  ***
+                 0.5 ********* ***** ****
+                 0.2 ********************
+                 0.0 --------------------
+
+Multilevel           TGGTGTTCCTTATTTACCTC
+consensus            C A C  GAAA C  TTA G
+sequence               C     GG  A  GG   
+                                         
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif TGGTGTTCCDWAHTTDBMTS MEME-4 sites sorted by position p-value
+--------------------------------------------------------------------------------
+Sequence name             Start   P-value                    Site      
+-------------             ----- ---------            --------------------
+FR183                        65  2.66e-10 TGACCAGAGG TGGTGTTCCATACTTTTCTG TTCTATCTAC
+FR179                        44  2.66e-10 TGACCAGAGG TGGTGTTCCATACTTTTCTG TTCTATCTAC
+FR178                        41  2.66e-10 TGACCAGAGG TGGTGTTCCATACTTTTCTG TTCTATCTAC
+FR169                        24  2.66e-10 TGACCAGAGG TGGTGTTCCATACTTTTCTG TTCTATCTAC
+FR161                        77  2.66e-10 TGACCAGAGG TGGTGTTCCATACTTTTCTG TTCTA     
+FR151                        69  2.66e-10 TGACCAGAGG TGGTGTTCCATACTTTTCTG TTCTATCTAC
+FR117                        73  2.66e-10 TGACCAGAGG TGGTGTTCCATACTTTTCTG TTCTATCTA 
+FR113                        81  2.66e-10 TGACCAGAGG TGGTGTTCCATACTTTTCTG T         
+FR91                         43  2.66e-10 TGACCAGAGG TGGTGTTCCATACTTTTCTG TTCTATCTAC
+FR76                         60  2.66e-10 TGACCAGAGG TGGTGTTCCATACTTTTCTG TTCTATCTAC
+FR45                         27  2.66e-10 TGACCAGAGG TGGTGTTCCATACTTTTCTG TTCTATCTAC
+FR43                         28  2.66e-10 TGACCAGAGG TGGTGTTCCATACTTTTCTG TTCTATCTAC
+FR12                         39  2.66e-10 TGACCAGAGG TGGTGTTCCATACTTTTCTG TTCTATCTAC
+FR186                        43  4.29e-08 GTTAAGCTTC TGCTGTTCGGTAATTAGATC CTGTTCGGTC
+FR168                        80  4.29e-08 GTTAAGCTTC TGCTGTTCGGTAATTAGATC CT        
+FR153                        72  4.29e-08 GTTAAGCTTC TGCTGTTCGGTAATTAGATC CTGTTCGGTC
+FR127                        19  4.29e-08 GTTAAGCTTC TGCTGTTCGGTAATTAGATC CTGTTCGGTC
+FR119                        62  4.29e-08 GTTAAGCTTC TGCTGTTCGGTAATTAGATC CTGTTCGGTC
+FR46                         37  4.29e-08 GTTAAGCTTC TGCTGTTCGGTAATTAGATC CTGTTCGGTC
+FR38                         66  4.29e-08 GTTAAGCTTC TGCTGTTCGGTAATTAGATC CTGTTCGGTC
+FR35                         38  4.29e-08 GTTAAGCTTC TGCTGTTCGGTAATTAGATC CTGTTCGGTC
+FR135                        18  5.62e-08 GGTCACTCTT TGGTGTACCTAATTTACATT CTTTTAATGA
+FR89                         19  5.62e-08 GGTCACTCTT TGGTGTACCTAATTTACATT CTTTTAATGA
+FR52                         23  5.62e-08 GGTCACTCTT TGGTGTACCTAATTTACATT CTTTTAATGA
+FR25                         22  5.62e-08 GGTCACTCTT TGGTGTACCTAATTTACATT CTTTTAATGA
+FR21                         24  5.62e-08 GGTCACTCTT TGGTGTACCTAATTTACATT CTTTTAATGA
+FR20                         20  5.62e-08 GGTCACTCTT TGGTGTACCTAATTTACATT CTTTTAATGA
+FR196                        34  1.34e-07 TTAAAATGAG CGATCTTGATAATTTGCCTC CAGTTGACCC
+FR147                         5  1.34e-07       TGAG CGATCTTGATAATTTGCCTC CAGTTGACCC
+FR133                        10  1.34e-07  TAAAATGAG CGATCTTGATAATTTGCCTC CAGTTGACCC
+FR130                        13  1.34e-07 TTAAAATGAG CGATCTTGATAATTTGCCTC CAGTTGACCC
+FR80                          8  1.34e-07    AAATGAG CGATCTTGATAATTTGCCTC CAGTTGACCC
+FR72                          4  1.34e-07        GAG CGATCTTGATAATTTGCCTC CAGTTGACCC
+FR61                          6  1.34e-07      ATGAG CGATCTTGATAATTTGCCTC CAGTTGACCC
+FR31                         51  1.34e-07 TTAAAATGAG CGATCTTGATAATTTGCCTC CAGTTGACCC
+FR2                           7  1.34e-07     AATGAG CGATCTTGATAATTTGCCTC CAGTTGACCC
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif TGGTGTTCCDWAHTTDBMTS MEME-4 block diagrams
+--------------------------------------------------------------------------------
+SEQUENCE NAME            POSITION P-VALUE  MOTIF DIAGRAM
+-------------            ----------------  -------------
+FR183                             2.7e-10  64_[+4]_17
+FR179                             2.7e-10  43_[+4]_38
+FR178                             2.7e-10  40_[+4]_41
+FR169                             2.7e-10  23_[+4]_58
+FR161                             2.7e-10  76_[+4]_5
+FR151                             2.7e-10  68_[+4]_13
+FR117                             2.7e-10  72_[+4]_9
+FR113                             2.7e-10  80_[+4]_1
+FR91                              2.7e-10  42_[+4]_39
+FR76                              2.7e-10  59_[+4]_22
+FR45                              2.7e-10  26_[+4]_55
+FR43                              2.7e-10  27_[+4]_54
+FR12                              2.7e-10  38_[+4]_43
+FR186                             4.3e-08  42_[+4]_39
+FR168                             4.3e-08  79_[+4]_2
+FR153                             4.3e-08  71_[+4]_10
+FR127                             4.3e-08  18_[+4]_63
+FR119                             4.3e-08  61_[+4]_20
+FR46                              4.3e-08  36_[+4]_45
+FR38                              4.3e-08  65_[+4]_16
+FR35                              4.3e-08  37_[+4]_44
+FR135                             5.6e-08  17_[+4]_64
+FR89                              5.6e-08  18_[+4]_63
+FR52                              5.6e-08  22_[+4]_59
+FR25                              5.6e-08  21_[+4]_60
+FR21                              5.6e-08  23_[+4]_58
+FR20                              5.6e-08  19_[+4]_62
+FR196                             1.3e-07  33_[+4]_48
+FR147                             1.3e-07  4_[+4]_77
+FR133                             1.3e-07  9_[+4]_72
+FR130                             1.3e-07  12_[+4]_69
+FR80                              1.3e-07  7_[+4]_74
+FR72                              1.3e-07  3_[+4]_78
+FR61                              1.3e-07  5_[+4]_76
+FR31                              1.3e-07  50_[+4]_31
+FR2                               1.3e-07  6_[+4]_75
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif TGGTGTTCCDWAHTTDBMTS MEME-4 in BLOCKS format
+--------------------------------------------------------------------------------
+BL   MOTIF TGGTGTTCCDWAHTTDBMTS width=20 seqs=36
+FR183                    (   65) TGGTGTTCCATACTTTTCTG  1 
+FR179                    (   44) TGGTGTTCCATACTTTTCTG  1 
+FR178                    (   41) TGGTGTTCCATACTTTTCTG  1 
+FR169                    (   24) TGGTGTTCCATACTTTTCTG  1 
+FR161                    (   77) TGGTGTTCCATACTTTTCTG  1 
+FR151                    (   69) TGGTGTTCCATACTTTTCTG  1 
+FR117                    (   73) TGGTGTTCCATACTTTTCTG  1 
+FR113                    (   81) TGGTGTTCCATACTTTTCTG  1 
+FR91                     (   43) TGGTGTTCCATACTTTTCTG  1 
+FR76                     (   60) TGGTGTTCCATACTTTTCTG  1 
+FR45                     (   27) TGGTGTTCCATACTTTTCTG  1 
+FR43                     (   28) TGGTGTTCCATACTTTTCTG  1 
+FR12                     (   39) TGGTGTTCCATACTTTTCTG  1 
+FR186                    (   43) TGCTGTTCGGTAATTAGATC  1 
+FR168                    (   80) TGCTGTTCGGTAATTAGATC  1 
+FR153                    (   72) TGCTGTTCGGTAATTAGATC  1 
+FR127                    (   19) TGCTGTTCGGTAATTAGATC  1 
+FR119                    (   62) TGCTGTTCGGTAATTAGATC  1 
+FR46                     (   37) TGCTGTTCGGTAATTAGATC  1 
+FR38                     (   66) TGCTGTTCGGTAATTAGATC  1 
+FR35                     (   38) TGCTGTTCGGTAATTAGATC  1 
+FR135                    (   18) TGGTGTACCTAATTTACATT  1 
+FR89                     (   19) TGGTGTACCTAATTTACATT  1 
+FR52                     (   23) TGGTGTACCTAATTTACATT  1 
+FR25                     (   22) TGGTGTACCTAATTTACATT  1 
+FR21                     (   24) TGGTGTACCTAATTTACATT  1 
+FR20                     (   20) TGGTGTACCTAATTTACATT  1 
+FR196                    (   34) CGATCTTGATAATTTGCCTC  1 
+FR147                    (    5) CGATCTTGATAATTTGCCTC  1 
+FR133                    (   10) CGATCTTGATAATTTGCCTC  1 
+FR130                    (   13) CGATCTTGATAATTTGCCTC  1 
+FR80                     (    8) CGATCTTGATAATTTGCCTC  1 
+FR72                     (    4) CGATCTTGATAATTTGCCTC  1 
+FR61                     (    6) CGATCTTGATAATTTGCCTC  1 
+FR31                     (   51) CGATCTTGATAATTTGCCTC  1 
+FR2                      (    7) CGATCTTGATAATTTGCCTC  1 
+//
+
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif TGGTGTTCCDWAHTTDBMTS MEME-4 position-specific scoring matrix
+--------------------------------------------------------------------------------
+log-odds matrix: alength= 4 w= 20 n= 16400 bayes= 7.21563 E= 2.1e-098 
+ -1181     30  -1181    128 
+ -1181  -1181    233  -1181 
+   -21     13    141  -1181 
+ -1181  -1181  -1181    169 
+ -1181     30    192  -1181 
+ -1181  -1181  -1181    169 
+   -80  -1181  -1181    143 
+ -1181    188     33  -1181 
+   -21    138     16  -1181 
+    32  -1181     16     43 
+    53  -1181  -1181     92 
+   179  -1181  -1181  -1181 
+   -38     83  -1181     43 
+ -1181  -1181  -1181    169 
+ -1181  -1181  -1181    169 
+    43  -1181     33     22 
+ -1181    104     16     22 
+    43    159  -1181  -1181 
+ -1181  -1181  -1181    169 
+ -1181    122     86    -89 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif TGGTGTTCCDWAHTTDBMTS MEME-4 position-specific probability matrix
+--------------------------------------------------------------------------------
+letter-probability matrix: alength= 4 w= 20 nsites= 36 E= 2.1e-098 
+ 0.000000  0.250000  0.000000  0.750000 
+ 0.000000  0.000000  1.000000  0.000000 
+ 0.250000  0.222222  0.527778  0.000000 
+ 0.000000  0.000000  0.000000  1.000000 
+ 0.000000  0.250000  0.750000  0.000000 
+ 0.000000  0.000000  0.000000  1.000000 
+ 0.166667  0.000000  0.000000  0.833333 
+ 0.000000  0.750000  0.250000  0.000000 
+ 0.250000  0.527778  0.222222  0.000000 
+ 0.361111  0.000000  0.222222  0.416667 
+ 0.416667  0.000000  0.000000  0.583333 
+ 1.000000  0.000000  0.000000  0.000000 
+ 0.222222  0.361111  0.000000  0.416667 
+ 0.000000  0.000000  0.000000  1.000000 
+ 0.000000  0.000000  0.000000  1.000000 
+ 0.388889  0.000000  0.250000  0.361111 
+ 0.000000  0.416667  0.222222  0.361111 
+ 0.388889  0.611111  0.000000  0.000000 
+ 0.000000  0.000000  0.000000  1.000000 
+ 0.000000  0.472222  0.361111  0.166667 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif TGGTGTTCCDWAHTTDBMTS MEME-4 regular expression
+--------------------------------------------------------------------------------
+[TC]G[GAC]T[GC]TT[CG][CAG][TAG][TA]A[TCA]TT[ATG][CTG][CA]T[CG]
+--------------------------------------------------------------------------------
+
+
+
+
+Time 32.30 secs.
+
+********************************************************************************
+
+
+********************************************************************************
+MOTIF GSCYCMRCKGTRAACMSTAC MEME-5	width =  20  sites =  17  llr = 408  E-value = 7.7e-082
+********************************************************************************
+--------------------------------------------------------------------------------
+	Motif GSCYCMRCKGTRAACMSTAC MEME-5 Description
+--------------------------------------------------------------------------------
+Simplified        A  :::::44::::4aa:6::a:
+pos.-specific     C  :6a6a6:a::::::a46::a
+probability       G  a4::::6:6a:6::::4:::
+matrix            T  :::4::::4:a::::::a::
+
+         bits    2.3 * * *  * *    *    *
+                 2.1 * * *  * *    *    *
+                 1.9 * * *  * *  ***   **
+                 1.6 * * *  * ** ***  ***
+Relative         1.4 *** *  * ** *** ****
+Entropy          1.2 *************** ****
+(34.6 bits)      0.9 ********************
+                 0.7 ********************
+                 0.5 ********************
+                 0.2 ********************
+                 0.0 --------------------
+
+Multilevel           GCCCCCGCGGTGAACACTAC
+consensus             G T AA T  A   CG   
+sequence                                 
+                                         
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif GSCYCMRCKGTRAACMSTAC MEME-5 sites sorted by position p-value
+--------------------------------------------------------------------------------
+Sequence name             Start   P-value                    Site      
+-------------             ----- ---------            --------------------
+FR152                        40  1.19e-13 GACGAATACA GCCCCCGCGGTGAACACTAC AAAGAGTATC
+FR146                        10  1.19e-13  ACGAATACA GCCCCCGCGGTGAACACTAC AAAGAGTATC
+FR132                        20  1.19e-13 GACGAATACA GCCCCCGCGGTGAACACTAC AAAGAGTATC
+FR128                        36  1.19e-13 GACGAATACA GCCCCCGCGGTGAACACTAC AAAGAGTATC
+FR115                        60  1.19e-13 GACGAATACA GCCCCCGCGGTGAACACTAC AAAGAGTATC
+FR94                         17  1.19e-13 GACGAATACA GCCCCCGCGGTGAACACTAC AAAGAGTATC
+FR86                         11  1.19e-13 GACGAATACA GCCCCCGCGGTGAACACTAC AAAGAGTATC
+FR81                          8  1.19e-13    GAATACA GCCCCCGCGGTGAACACTAC AAAGAGTATC
+FR73                         16  1.19e-13 GACGAATACA GCCCCCGCGGTGAACACTAC AAAGAGTATC
+FR68                         73  1.19e-13 GACGAATACA GCCCCCGCGGTGAACACTAC AAAGAGTAT 
+FR54                         69  1.19e-13 GACGAATACA GCCCCCGCGGTGAACACTAC AAAGAGTATC
+FR194                        25  7.46e-11 CTCGGTGTAC GGCTCAACTGTAAACCGTAC TTCTCGTTCT
+FR109                        31  7.46e-11 CTCGGTGTAC GGCTCAACTGTAAACCGTAC TTCTCGTTCT
+FR98                         33  7.46e-11 CTCGGTGTAC GGCTCAACTGTAAACCGTAC TTCTCGTTCT
+FR95                         79  7.46e-11 CTCGGTGTAC GGCTCAACTGTAAACCGTAC TTC       
+FR79                         30  7.46e-11 CTCGGTGTAC GGCTCAACTGTAAACCGTAC TTCTCGTTCT
+FR17                         82  7.46e-11 CTCGGTGTAC GGCTCAACTGTAAACCGTAC           
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif GSCYCMRCKGTRAACMSTAC MEME-5 block diagrams
+--------------------------------------------------------------------------------
+SEQUENCE NAME            POSITION P-VALUE  MOTIF DIAGRAM
+-------------            ----------------  -------------
+FR152                             1.2e-13  39_[+5]_42
+FR146                             1.2e-13  9_[+5]_72
+FR132                             1.2e-13  19_[+5]_62
+FR128                             1.2e-13  35_[+5]_46
+FR115                             1.2e-13  59_[+5]_22
+FR94                              1.2e-13  16_[+5]_65
+FR86                              1.2e-13  10_[+5]_71
+FR81                              1.2e-13  7_[+5]_74
+FR73                              1.2e-13  15_[+5]_66
+FR68                              1.2e-13  72_[+5]_9
+FR54                              1.2e-13  68_[+5]_13
+FR194                             7.5e-11  24_[+5]_57
+FR109                             7.5e-11  30_[+5]_51
+FR98                              7.5e-11  32_[+5]_49
+FR95                              7.5e-11  78_[+5]_3
+FR79                              7.5e-11  29_[+5]_52
+FR17                              7.5e-11  81_[+5]
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif GSCYCMRCKGTRAACMSTAC MEME-5 in BLOCKS format
+--------------------------------------------------------------------------------
+BL   MOTIF GSCYCMRCKGTRAACMSTAC width=20 seqs=17
+FR152                    (   40) GCCCCCGCGGTGAACACTAC  1 
+FR146                    (   10) GCCCCCGCGGTGAACACTAC  1 
+FR132                    (   20) GCCCCCGCGGTGAACACTAC  1 
+FR128                    (   36) GCCCCCGCGGTGAACACTAC  1 
+FR115                    (   60) GCCCCCGCGGTGAACACTAC  1 
+FR94                     (   17) GCCCCCGCGGTGAACACTAC  1 
+FR86                     (   11) GCCCCCGCGGTGAACACTAC  1 
+FR81                     (    8) GCCCCCGCGGTGAACACTAC  1 
+FR73                     (   16) GCCCCCGCGGTGAACACTAC  1 
+FR68                     (   73) GCCCCCGCGGTGAACACTAC  1 
+FR54                     (   69) GCCCCCGCGGTGAACACTAC  1 
+FR194                    (   25) GGCTCAACTGTAAACCGTAC  1 
+FR109                    (   31) GGCTCAACTGTAAACCGTAC  1 
+FR98                     (   33) GGCTCAACTGTAAACCGTAC  1 
+FR95                     (   79) GGCTCAACTGTAAACCGTAC  1 
+FR79                     (   30) GGCTCAACTGTAAACCGTAC  1 
+FR17                     (   82) GGCTCAACTGTAAACCGTAC  1 
+//
+
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif GSCYCMRCKGTRAACMSTAC MEME-5 position-specific scoring matrix
+--------------------------------------------------------------------------------
+log-odds matrix: alength= 4 w= 20 n= 16400 bayes= 9.98206 E= 7.7e-082 
+ -1073  -1073    233  -1073 
+ -1073    167     83  -1073 
+ -1073    230  -1073  -1073 
+ -1073    167  -1073     19 
+ -1073    230  -1073  -1073 
+    29    167  -1073  -1073 
+    29  -1073    170  -1073 
+ -1073    230  -1073  -1073 
+ -1073  -1073    170     19 
+ -1073  -1073    233  -1073 
+ -1073  -1073  -1073    169 
+    29  -1073    170  -1073 
+   179  -1073  -1073  -1073 
+   179  -1073  -1073  -1073 
+ -1073    230  -1073  -1073 
+   116     80  -1073  -1073 
+ -1073    167     83  -1073 
+ -1073  -1073  -1073    169 
+   179  -1073  -1073  -1073 
+ -1073    230  -1073  -1073 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif GSCYCMRCKGTRAACMSTAC MEME-5 position-specific probability matrix
+--------------------------------------------------------------------------------
+letter-probability matrix: alength= 4 w= 20 nsites= 17 E= 7.7e-082 
+ 0.000000  0.000000  1.000000  0.000000 
+ 0.000000  0.647059  0.352941  0.000000 
+ 0.000000  1.000000  0.000000  0.000000 
+ 0.000000  0.647059  0.000000  0.352941 
+ 0.000000  1.000000  0.000000  0.000000 
+ 0.352941  0.647059  0.000000  0.000000 
+ 0.352941  0.000000  0.647059  0.000000 
+ 0.000000  1.000000  0.000000  0.000000 
+ 0.000000  0.000000  0.647059  0.352941 
+ 0.000000  0.000000  1.000000  0.000000 
+ 0.000000  0.000000  0.000000  1.000000 
+ 0.352941  0.000000  0.647059  0.000000 
+ 1.000000  0.000000  0.000000  0.000000 
+ 1.000000  0.000000  0.000000  0.000000 
+ 0.000000  1.000000  0.000000  0.000000 
+ 0.647059  0.352941  0.000000  0.000000 
+ 0.000000  0.647059  0.352941  0.000000 
+ 0.000000  0.000000  0.000000  1.000000 
+ 1.000000  0.000000  0.000000  0.000000 
+ 0.000000  1.000000  0.000000  0.000000 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif GSCYCMRCKGTRAACMSTAC MEME-5 regular expression
+--------------------------------------------------------------------------------
+G[CG]C[CT]C[CA][GA]C[GT]GT[GA]AAC[AC][CG]TAC
+--------------------------------------------------------------------------------
+
+
+
+
+Time 39.64 secs.
+
+********************************************************************************
+
+
+********************************************************************************
+MOTIF TMTWMAAAKARGARRWMGSS MEME-6	width =  20  sites =  41  llr = 567  E-value = 7.9e-077
+********************************************************************************
+--------------------------------------------------------------------------------
+	Motif TMTWMAAAKARGARRWMGSS MEME-6 Description
+--------------------------------------------------------------------------------
+Simplified        A  :425588a:a3:85343:::
+pos.-specific     C  :53:4::::::2::2:4:64
+probability       G  31::::2:5:68:3522a44
+matrix            T  7:6512::5:1:22:42::2
+
+         bits    2.3                  *  
+                 2.1                  *  
+                 1.9        * *       *  
+                 1.6        * * *     *  
+Relative         1.4        * * *     ** 
+Entropy          1.2      *** * **    ** 
+(20.0 bits)      0.9 *    ***** **    ** 
+                 0.7 ** ********** *  ***
+                 0.5 ***************  ***
+                 0.2 ********************
+                 0.0 --------------------
+
+Multilevel           TCTAAAAATAGGAAGACGCG
+consensus            GACTC   G A  GATA GC
+sequence                                 
+                                         
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif TMTWMAAAKARGARRWMGSS MEME-6 sites sorted by position p-value
+--------------------------------------------------------------------------------
+Sequence name             Start   P-value                    Site      
+-------------             ----- ---------            --------------------
+FR199                        43  1.53e-08 TTGCTAATCA TCCTCAAATAGGAAATTGCG AGATTTGCGG
+FR185                        39  1.53e-08 TTGCTAATCA TCCTCAAATAGGAAATTGCG AGATTTGCGG
+FR171                        13  1.53e-08 TTGCTAATCA TCCTCAAATAGGAAATTGCG AGATTTGCGG
+FR90                         55  1.53e-08 TTGCTAATCA TCCTCAAATAGGAAATTGCG AGATTTGCGG
+FR82                         14  1.53e-08 TTGCTAATCA TCCTCAAATAGGAAATTGCG AGATTTGCGG
+FR67                         54  1.53e-08 TTGCTAATCA TCCTCAAATAGGAAATTGCG AGATTTGCGG
+FR63                         36  1.53e-08 TTGCTAATCA TCCTCAAATAGGAAATTGCG AGATTTGCGG
+FR173                        10  6.03e-08  TGATCTTCC TCTAATAATAAGAGGAGGCG TTTTCATTTC
+FR162                        60  6.03e-08 GTGATCTTCC TCTAATAATAAGAGGAGGCG TTTTCATTTC
+FR157                         7  6.03e-08     TCTTCC TCTAATAATAAGAGGAGGCG TTTTCATTTC
+FR129                        75  6.03e-08 GTGATCTTCC TCTAATAATAAGAGGAGGCG TTTTCAT   
+FR100                        16  6.03e-08 GTGATCTTCC TCTAATAATAAGAGGAGGCG TTTTCATTTC
+FR37                          5  6.03e-08       TTCC TCTAATAATAAGAGGAGGCG TTTTCATTTC
+FR15                          6  6.03e-08      CTTCC TCTAATAATAAGAGGAGGCG TTTTCATTTC
+FR198                        79  6.91e-08 GGTTCGATAT TATTCAAAGAGGAACTCGGT GTA       
+FR194                         1  6.91e-08          . TATTCAAAGAGGAACTCGGT GTACGGCTCA
+FR190                        82  6.91e-08 GGTTCGATAT TATTCAAAGAGGAACTCGGT           
+FR109                         7  6.91e-08     CGATAT TATTCAAAGAGGAACTCGGT GTACGGCTCA
+FR98                          9  6.91e-08   TTCGATAT TATTCAAAGAGGAACTCGGT GTACGGCTCA
+FR95                         55  6.91e-08 GGTTCGATAT TATTCAAAGAGGAACTCGGT GTACGGCTCA
+FR79                          6  6.91e-08      GATAT TATTCAAAGAGGAACTCGGT GTACGGCTCA
+FR17                         58  6.91e-08 GGTTCGATAT TATTCAAAGAGGAACTCGGT GTACGGCTCA
+FR183                        18  2.27e-07 GTATAGTCTG TCTAAAAATAGCTTGGCGCC AAGGTTCTTG
+FR161                        30  2.27e-07 GTATAGTCTG TCTAAAAATAGCTTGGCGCC AAGGTTCTTG
+FR155                        41  2.27e-07 GTATAGTCTG TCTAAAAATAGCTTGGCGCC AAGGTTCTTG
+FR151                        22  2.27e-07 GTATAGTCTG TCTAAAAATAGCTTGGCGCC AAGGTTCTTG
+FR117                        26  2.27e-07 GTATAGTCTG TCTAAAAATAGCTTGGCGCC AAGGTTCTTG
+FR113                        34  2.27e-07 GTATAGTCTG TCTAAAAATAGCTTGGCGCC AAGGTTCTTG
+FR87                         53  2.27e-07 GTATAGTCTG TCTAAAAATAGCTTGGCGCC AAGGTTCTTG
+FR76                         13  2.27e-07 GTATAGTCTG TCTAAAAATAGCTTGGCGCC AAGGTTCTTG
+FR182                        69  1.01e-06 TAAGGAAATT GAAAAAGAGAAGAAAAAGGC TGAAAAACTG
+FR166                        57  1.01e-06 TAAGGAAATT GAAAAAGAGAAGAAAAAGGC TGAAAAACTG
+FR123                        61  1.01e-06 TAAGGAAATT GAAAAAGAGAAGAAAAAGGC TGAAAAACTG
+FR111                        80  1.01e-06 TAAGGAAATT GAAAAAGAGAAGAAAAAGGC TG        
+FR77                         62  1.01e-06 TAAGGAAATT GAAAAAGAGAAGAAAAAGGC TGAAAAACTG
+FR51                         79  1.01e-06 TAAGGAAATT GAAAAAGAGAAGAAAAAGGC TGA       
+FR36                         64  1.01e-06 TAAGGAAATT GAAAAAGAGAAGAAAAAGGC TGAAAAACTG
+FR141                        72  1.89e-06 TTCTTTGCCT GGCTTAAAGATGAGGAAGCG AAACGTTCAC
+FR101                        62  1.89e-06 TTCTTTGCCT GGCTTAAAGATGAGGAAGCG AAACGTTCAC
+FR84                         36  1.89e-06 TTCTTTGCCT GGCTTAAAGATGAGGAAGCG AAACGTTCAC
+FR50                         63  1.89e-06 TTCTTTGCCT GGCTTAAAGATGAGGAAGCG AAACGTTCAC
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif TMTWMAAAKARGARRWMGSS MEME-6 block diagrams
+--------------------------------------------------------------------------------
+SEQUENCE NAME            POSITION P-VALUE  MOTIF DIAGRAM
+-------------            ----------------  -------------
+FR199                             1.5e-08  42_[+6]_39
+FR185                             1.5e-08  38_[+6]_43
+FR171                             1.5e-08  12_[+6]_69
+FR90                              1.5e-08  54_[+6]_27
+FR82                              1.5e-08  13_[+6]_68
+FR67                              1.5e-08  53_[+6]_28
+FR63                              1.5e-08  35_[+6]_46
+FR173                               6e-08  9_[+6]_72
+FR162                               6e-08  59_[+6]_22
+FR157                               6e-08  6_[+6]_75
+FR129                               6e-08  74_[+6]_7
+FR100                               6e-08  15_[+6]_66
+FR37                                6e-08  4_[+6]_77
+FR15                                6e-08  5_[+6]_76
+FR198                             6.9e-08  78_[+6]_3
+FR194                             6.9e-08  [+6]_81
+FR190                             6.9e-08  81_[+6]
+FR109                             6.9e-08  6_[+6]_75
+FR98                              6.9e-08  8_[+6]_73
+FR95                              6.9e-08  54_[+6]_27
+FR79                              6.9e-08  5_[+6]_76
+FR17                              6.9e-08  57_[+6]_24
+FR183                             2.3e-07  17_[+6]_64
+FR161                             2.3e-07  29_[+6]_52
+FR155                             2.3e-07  40_[+6]_41
+FR151                             2.3e-07  21_[+6]_60
+FR117                             2.3e-07  25_[+6]_56
+FR113                             2.3e-07  33_[+6]_48
+FR87                              2.3e-07  52_[+6]_29
+FR76                              2.3e-07  12_[+6]_69
+FR182                               1e-06  68_[+6]_13
+FR166                               1e-06  56_[+6]_25
+FR123                               1e-06  60_[+6]_21
+FR111                               1e-06  79_[+6]_2
+FR77                                1e-06  61_[+6]_20
+FR51                                1e-06  78_[+6]_3
+FR36                                1e-06  63_[+6]_18
+FR141                             1.9e-06  71_[+6]_10
+FR101                             1.9e-06  61_[+6]_20
+FR84                              1.9e-06  35_[+6]_46
+FR50                              1.9e-06  62_[+6]_19
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif TMTWMAAAKARGARRWMGSS MEME-6 in BLOCKS format
+--------------------------------------------------------------------------------
+BL   MOTIF TMTWMAAAKARGARRWMGSS width=20 seqs=41
+FR199                    (   43) TCCTCAAATAGGAAATTGCG  1 
+FR185                    (   39) TCCTCAAATAGGAAATTGCG  1 
+FR171                    (   13) TCCTCAAATAGGAAATTGCG  1 
+FR90                     (   55) TCCTCAAATAGGAAATTGCG  1 
+FR82                     (   14) TCCTCAAATAGGAAATTGCG  1 
+FR67                     (   54) TCCTCAAATAGGAAATTGCG  1 
+FR63                     (   36) TCCTCAAATAGGAAATTGCG  1 
+FR173                    (   10) TCTAATAATAAGAGGAGGCG  1 
+FR162                    (   60) TCTAATAATAAGAGGAGGCG  1 
+FR157                    (    7) TCTAATAATAAGAGGAGGCG  1 
+FR129                    (   75) TCTAATAATAAGAGGAGGCG  1 
+FR100                    (   16) TCTAATAATAAGAGGAGGCG  1 
+FR37                     (    5) TCTAATAATAAGAGGAGGCG  1 
+FR15                     (    6) TCTAATAATAAGAGGAGGCG  1 
+FR198                    (   79) TATTCAAAGAGGAACTCGGT  1 
+FR194                    (    1) TATTCAAAGAGGAACTCGGT  1 
+FR190                    (   82) TATTCAAAGAGGAACTCGGT  1 
+FR109                    (    7) TATTCAAAGAGGAACTCGGT  1 
+FR98                     (    9) TATTCAAAGAGGAACTCGGT  1 
+FR95                     (   55) TATTCAAAGAGGAACTCGGT  1 
+FR79                     (    6) TATTCAAAGAGGAACTCGGT  1 
+FR17                     (   58) TATTCAAAGAGGAACTCGGT  1 
+FR183                    (   18) TCTAAAAATAGCTTGGCGCC  1 
+FR161                    (   30) TCTAAAAATAGCTTGGCGCC  1 
+FR155                    (   41) TCTAAAAATAGCTTGGCGCC  1 
+FR151                    (   22) TCTAAAAATAGCTTGGCGCC  1 
+FR117                    (   26) TCTAAAAATAGCTTGGCGCC  1 
+FR113                    (   34) TCTAAAAATAGCTTGGCGCC  1 
+FR87                     (   53) TCTAAAAATAGCTTGGCGCC  1 
+FR76                     (   13) TCTAAAAATAGCTTGGCGCC  1 
+FR182                    (   69) GAAAAAGAGAAGAAAAAGGC  1 
+FR166                    (   57) GAAAAAGAGAAGAAAAAGGC  1 
+FR123                    (   61) GAAAAAGAGAAGAAAAAGGC  1 
+FR111                    (   80) GAAAAAGAGAAGAAAAAGGC  1 
+FR77                     (   62) GAAAAAGAGAAGAAAAAGGC  1 
+FR51                     (   79) GAAAAAGAGAAGAAAAAGGC  1 
+FR36                     (   64) GAAAAAGAGAAGAAAAAGGC  1 
+FR141                    (   72) GGCTTAAAGATGAGGAAGCG  1 
+FR101                    (   62) GGCTTAAAGATGAGGAAGCG  1 
+FR84                     (   36) GGCTTAAAGATGAGGAAGCG  1 
+FR50                     (   63) GGCTTAAAGATGAGGAAGCG  1 
+//
+
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif TMTWMAAAKARGARRWMGSS MEME-6 position-specific scoring matrix
+--------------------------------------------------------------------------------
+log-odds matrix: alength= 4 w= 20 n= 16400 bayes= 8.10378 E= 7.9e-077 
+ -1200  -1200     43    124 
+    34    140   -102  -1200 
+   -76     40  -1200     86 
+    89  -1200  -1200     58 
+    89     85  -1200   -166 
+   152  -1200  -1200    -86 
+   152  -1200    -22  -1200 
+   179  -1200  -1200  -1200 
+ -1200  -1200    122     80 
+   179  -1200  -1200  -1200 
+    24  -1200    150   -166 
+ -1200     -6    202  -1200 
+   148  -1200  -1200    -66 
+    89  -1200     43    -66 
+    24     -6    122  -1200 
+    60  -1200     -2     24 
+   -11     94    -22    -86 
+ -1200  -1200    233  -1200 
+ -1200    164     88  -1200 
+ -1200     85    115    -66 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif TMTWMAAAKARGARRWMGSS MEME-6 position-specific probability matrix
+--------------------------------------------------------------------------------
+letter-probability matrix: alength= 4 w= 20 nsites= 41 E= 7.9e-077 
+ 0.000000  0.000000  0.268293  0.731707 
+ 0.365854  0.536585  0.097561  0.000000 
+ 0.170732  0.268293  0.000000  0.560976 
+ 0.536585  0.000000  0.000000  0.463415 
+ 0.536585  0.365854  0.000000  0.097561 
+ 0.829268  0.000000  0.000000  0.170732 
+ 0.829268  0.000000  0.170732  0.000000 
+ 1.000000  0.000000  0.000000  0.000000 
+ 0.000000  0.000000  0.463415  0.536585 
+ 1.000000  0.000000  0.000000  0.000000 
+ 0.341463  0.000000  0.560976  0.097561 
+ 0.000000  0.195122  0.804878  0.000000 
+ 0.804878  0.000000  0.000000  0.195122 
+ 0.536585  0.000000  0.268293  0.195122 
+ 0.341463  0.195122  0.463415  0.000000 
+ 0.439024  0.000000  0.195122  0.365854 
+ 0.268293  0.390244  0.170732  0.170732 
+ 0.000000  0.000000  1.000000  0.000000 
+ 0.000000  0.634146  0.365854  0.000000 
+ 0.000000  0.365854  0.439024  0.195122 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif TMTWMAAAKARGARRWMGSS MEME-6 regular expression
+--------------------------------------------------------------------------------
+[TG][CA][TC][AT][AC]AAA[TG]A[GA]GA[AG][GA][AT][CA]G[CG][GC]
+--------------------------------------------------------------------------------
+
+
+
+
+Time 47.05 secs.
+
+********************************************************************************
+
+
+********************************************************************************
+MOTIF GTTYDGWTYKKTGRCGTTCT MEME-7	width =  20  sites =  26  llr = 440  E-value = 2.5e-066
+********************************************************************************
+--------------------------------------------------------------------------------
+	Motif GTTYDGWTYKKTGRCGTTCT MEME-7 Description
+--------------------------------------------------------------------------------
+Simplified        A  ::::5:5:2::::52:::::
+pos.-specific     C  3::5::::3:2:2:8:2:a:
+probability       G  7:::38:::53:83:7:::3
+matrix            T  :aa5325a555a:2:38a:7
+
+         bits    2.3                   * 
+                 2.1                   * 
+                 1.9                   * 
+                 1.6  **    *   **    ** 
+Relative         1.4 ***  * *   ** ** ** 
+Entropy          1.2 ***  * *   ** ***** 
+(24.4 bits)      0.9 **** * * * ** ******
+                 0.7 **** *** * ** ******
+                 0.5 ********************
+                 0.2 ********************
+                 0.0 --------------------
+
+Multilevel           GTTCAGATTTTTGACGTTCT
+consensus            C  TGTT CGG CGATC  G
+sequence                 T   A C  T      
+                                         
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif GTTYDGWTYKKTGRCGTTCT MEME-7 sites sorted by position p-value
+--------------------------------------------------------------------------------
+Sequence name             Start   P-value                    Site      
+-------------             ----- ---------            --------------------
+FR179                        80  1.87e-09 CTACATCCGT GTTCGGATTTTTGGCTTTCT TA        
+FR178                        77  1.87e-09 CTACATCCGT GTTCGGATTTTTGGCTTTCT TAGAG     
+FR169                        60  1.87e-09 CTACATCCGT GTTCGGATTTTTGGCTTTCT TAGAGGTTTC
+FR91                         79  1.87e-09 CTACATCCGT GTTCGGATTTTTGGCTTTCT TAG       
+FR45                         63  1.87e-09 CTACATCCGT GTTCGGATTTTTGGCTTTCT TAGAGGTTTC
+FR43                         64  1.87e-09 CTACATCCGT GTTCGGATTTTTGGCTTTCT TAGAGGTTTC
+FR12                         75  1.87e-09 CTACATCCGT GTTCGGATTTTTGGCTTTCT TAGAGGT   
+FR148                        38  9.29e-09 CATGGCCAAA CTTTTGATCTGTGACGTTCG CAAAACGCAC
+FR137                        68  9.29e-09 CATGGCCAAA CTTTTGATCTGTGACGTTCG CAAAACGCAC
+FR92                         40  9.29e-09 CATGGCCAAA CTTTTGATCTGTGACGTTCG CAAAACGCAC
+FR71                         36  9.29e-09 CATGGCCAAA CTTTTGATCTGTGACGTTCG CAAAACGCAC
+FR62                         37  9.29e-09 CATGGCCAAA CTTTTGATCTGTGACGTTCG CAAAACGCAC
+FR30                         67  9.29e-09 CATGGCCAAA CTTTTGATCTGTGACGTTCG CAAAACGCAC
+FR1                          69  9.29e-09 CATGGCCAAA CTTTTGATCTGTGACGTTCG CAAAACGCAC
+FR135                        71  1.15e-08 TTCATCAAGT GTTTAGTTTGCTGAAGCTCT TTGTTACAGG
+FR89                         72  1.15e-08 TTCATCAAGT GTTTAGTTTGCTGAAGCTCT TTGTTACAGG
+FR52                         76  1.15e-08 TTCATCAAGT GTTTAGTTTGCTGAAGCTCT TTGTTA    
+FR25                         75  1.15e-08 TTCATCAAGT GTTTAGTTTGCTGAAGCTCT TTGTTAC   
+FR21                         77  1.15e-08 TTCATCAAGT GTTTAGTTTGCTGAAGCTCT TTGTT     
+FR20                         73  1.15e-08 TTCATCAAGT GTTTAGTTTGCTGAAGCTCT TTGTTACAG 
+FR168                        27  3.37e-08 TCGTTCAGCA GTTCATTTAGTTCTCGTTCT TTTTCAATTT
+FR153                        19  3.37e-08 TCGTTCAGCA GTTCATTTAGTTCTCGTTCT TTTTCAATTT
+FR145                        30  3.37e-08 TCGTTCAGCA GTTCATTTAGTTCTCGTTCT TTTTCAATTT
+FR119                         9  3.37e-08   GTTCAGCA GTTCATTTAGTTCTCGTTCT TTTTCAATTT
+FR49                         36  3.37e-08 TCGTTCAGCA GTTCATTTAGTTCTCGTTCT TTTTCAATTT
+FR38                         13  3.37e-08 TCGTTCAGCA GTTCATTTAGTTCTCGTTCT TTTTCAATTT
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif GTTYDGWTYKKTGRCGTTCT MEME-7 block diagrams
+--------------------------------------------------------------------------------
+SEQUENCE NAME            POSITION P-VALUE  MOTIF DIAGRAM
+-------------            ----------------  -------------
+FR179                             1.9e-09  79_[+7]_2
+FR178                             1.9e-09  76_[+7]_5
+FR169                             1.9e-09  59_[+7]_22
+FR91                              1.9e-09  78_[+7]_3
+FR45                              1.9e-09  62_[+7]_19
+FR43                              1.9e-09  63_[+7]_18
+FR12                              1.9e-09  74_[+7]_7
+FR148                             9.3e-09  37_[+7]_44
+FR137                             9.3e-09  67_[+7]_14
+FR92                              9.3e-09  39_[+7]_42
+FR71                              9.3e-09  35_[+7]_46
+FR62                              9.3e-09  36_[+7]_45
+FR30                              9.3e-09  66_[+7]_15
+FR1                               9.3e-09  68_[+7]_13
+FR135                             1.2e-08  70_[+7]_11
+FR89                              1.2e-08  71_[+7]_10
+FR52                              1.2e-08  75_[+7]_6
+FR25                              1.2e-08  74_[+7]_7
+FR21                              1.2e-08  76_[+7]_5
+FR20                              1.2e-08  72_[+7]_9
+FR168                             3.4e-08  26_[+7]_55
+FR153                             3.4e-08  18_[+7]_63
+FR145                             3.4e-08  29_[+7]_52
+FR119                             3.4e-08  8_[+7]_73
+FR49                              3.4e-08  35_[+7]_46
+FR38                              3.4e-08  12_[+7]_69
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif GTTYDGWTYKKTGRCGTTCT MEME-7 in BLOCKS format
+--------------------------------------------------------------------------------
+BL   MOTIF GTTYDGWTYKKTGRCGTTCT width=20 seqs=26
+FR179                    (   80) GTTCGGATTTTTGGCTTTCT  1 
+FR178                    (   77) GTTCGGATTTTTGGCTTTCT  1 
+FR169                    (   60) GTTCGGATTTTTGGCTTTCT  1 
+FR91                     (   79) GTTCGGATTTTTGGCTTTCT  1 
+FR45                     (   63) GTTCGGATTTTTGGCTTTCT  1 
+FR43                     (   64) GTTCGGATTTTTGGCTTTCT  1 
+FR12                     (   75) GTTCGGATTTTTGGCTTTCT  1 
+FR148                    (   38) CTTTTGATCTGTGACGTTCG  1 
+FR137                    (   68) CTTTTGATCTGTGACGTTCG  1 
+FR92                     (   40) CTTTTGATCTGTGACGTTCG  1 
+FR71                     (   36) CTTTTGATCTGTGACGTTCG  1 
+FR62                     (   37) CTTTTGATCTGTGACGTTCG  1 
+FR30                     (   67) CTTTTGATCTGTGACGTTCG  1 
+FR1                      (   69) CTTTTGATCTGTGACGTTCG  1 
+FR135                    (   71) GTTTAGTTTGCTGAAGCTCT  1 
+FR89                     (   72) GTTTAGTTTGCTGAAGCTCT  1 
+FR52                     (   76) GTTTAGTTTGCTGAAGCTCT  1 
+FR25                     (   75) GTTTAGTTTGCTGAAGCTCT  1 
+FR21                     (   77) GTTTAGTTTGCTGAAGCTCT  1 
+FR20                     (   73) GTTTAGTTTGCTGAAGCTCT  1 
+FR168                    (   27) GTTCATTTAGTTCTCGTTCT  1 
+FR153                    (   19) GTTCATTTAGTTCTCGTTCT  1 
+FR145                    (   30) GTTCATTTAGTTCTCGTTCT  1 
+FR119                    (    9) GTTCATTTAGTTCTCGTTCT  1 
+FR49                     (   36) GTTCATTTAGTTCTCGTTCT  1 
+FR38                     (   13) GTTCATTTAGTTCTCGTTCT  1 
+//
+
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif GTTYDGWTYKKTGRCGTTCT MEME-7 position-specific scoring matrix
+--------------------------------------------------------------------------------
+log-odds matrix: alength= 4 w= 20 n= 16400 bayes= 8.17881 E= 2.5e-066 
+ -1134     41    188  -1134 
+ -1134  -1134  -1134    169 
+ -1134  -1134  -1134    169 
+ -1134    130  -1134     69 
+    67  -1134     44    -20 
+ -1134  -1134    195    -42 
+    90  -1134  -1134     58 
+ -1134  -1134  -1134    169 
+   -33     41  -1134     69 
+ -1134  -1134    122     80 
+ -1134     18     44     69 
+ -1134  -1134  -1134    169 
+ -1134     18    195  -1134 
+    79  -1134     44    -42 
+   -33    192  -1134  -1134 
+ -1134  -1134    188    -20 
+ -1134     18  -1134    131 
+ -1134  -1134  -1134    169 
+ -1134    230  -1134  -1134 
+ -1134  -1134     44    124 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif GTTYDGWTYKKTGRCGTTCT MEME-7 position-specific probability matrix
+--------------------------------------------------------------------------------
+letter-probability matrix: alength= 4 w= 20 nsites= 26 E= 2.5e-066 
+ 0.000000  0.269231  0.730769  0.000000 
+ 0.000000  0.000000  0.000000  1.000000 
+ 0.000000  0.000000  0.000000  1.000000 
+ 0.000000  0.500000  0.000000  0.500000 
+ 0.461538  0.000000  0.269231  0.269231 
+ 0.000000  0.000000  0.769231  0.230769 
+ 0.538462  0.000000  0.000000  0.461538 
+ 0.000000  0.000000  0.000000  1.000000 
+ 0.230769  0.269231  0.000000  0.500000 
+ 0.000000  0.000000  0.461538  0.538462 
+ 0.000000  0.230769  0.269231  0.500000 
+ 0.000000  0.000000  0.000000  1.000000 
+ 0.000000  0.230769  0.769231  0.000000 
+ 0.500000  0.000000  0.269231  0.230769 
+ 0.230769  0.769231  0.000000  0.000000 
+ 0.000000  0.000000  0.730769  0.269231 
+ 0.000000  0.230769  0.000000  0.769231 
+ 0.000000  0.000000  0.000000  1.000000 
+ 0.000000  1.000000  0.000000  0.000000 
+ 0.000000  0.000000  0.269231  0.730769 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif GTTYDGWTYKKTGRCGTTCT MEME-7 regular expression
+--------------------------------------------------------------------------------
+[GC]TT[CT][AGT][GT][AT]T[TCA][TG][TGC]T[GC][AGT][CA][GT][TC]TC[TG]
+--------------------------------------------------------------------------------
+
+
+
+
+Time 53.77 secs.
+
+********************************************************************************
+
+
+********************************************************************************
+MOTIF CYGCWKSTGMYTCYAATGTS MEME-8	width =  20  sites =  26  llr = 428  E-value = 3.3e-060
+********************************************************************************
+--------------------------------------------------------------------------------
+	Motif CYGCWKSTGMYTCYAATGTS MEME-8 Description
+--------------------------------------------------------------------------------
+Simplified        A  2::2722235::::87:::2
+pos.-specific     C  85:7::3::35:a5:2::33
+probability       G  ::a::55:7::2:::2:a:5
+matrix            T  :5:233:8:258:52:a:7:
+
+         bits    2.3   *         *    *  
+                 2.1   *         *    *  
+                 1.9   *         *    *  
+                 1.6   *         *   **  
+Relative         1.4 * *         *   **  
+Entropy          1.2 * *     *  ** * **  
+(23.8 bits)      0.9 *****  ** ***** *** 
+                 0.7 ***** *** **********
+                 0.5 ********************
+                 0.2 ********************
+                 0.0 --------------------
+
+Multilevel           CCGCAGGTGATTCCAATGTG
+consensus             T  TTC ACC  T    CC
+sequence                                 
+                                         
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif CYGCWKSTGMYTCYAATGTS MEME-8 sites sorted by position p-value
+--------------------------------------------------------------------------------
+Sequence name             Start   P-value                    Site      
+-------------             ----- ---------            --------------------
+FR177                        32  1.16e-10 ACCATTCTTT CCGCAGGTAACTCTAATGTG TACATTGGCT
+FR154                        31  1.16e-10 ACCATTCTTT CCGCAGGTAACTCTAATGTG TACATTGGCT
+FR120                        33  1.16e-10 ACCATTCTTT CCGCAGGTAACTCTAATGTG TACATTGGCT
+FR118                        29  1.16e-10 ACCATTCTTT CCGCAGGTAACTCTAATGTG TACATTGGCT
+FR96                         34  1.16e-10 ACCATTCTTT CCGCAGGTAACTCTAATGTG TACATTGGCT
+FR87                          3  1.16e-10         TT CCGCAGGTAACTCTAATGTG TACATTGGCT
+FR64                         13  1.16e-10 ACCATTCTTT CCGCAGGTAACTCTAATGTG TACATTGGCT
+FR39                         30  1.16e-10 ACCATTCTTT CCGCAGGTAACTCTAATGTG TACATTGGCT
+FR152                         8  3.02e-09    GCTACTG CTGCTGCTGCTGCCACTGTG GAGACGAATA
+FR128                         4  3.02e-09        CTG CTGCTGCTGCTGCCACTGTG GAGACGAATA
+FR115                        28  3.02e-09 GGTGCTACTG CTGCTGCTGCTGCCACTGTG GAGACGAATA
+FR68                         41  3.02e-09 GGTGCTACTG CTGCTGCTGCTGCCACTGTG GAGACGAATA
+FR54                         37  3.02e-09 GGTGCTACTG CTGCTGCTGCTGCCACTGTG GAGACGAATA
+FR144                        61  2.92e-08 CACTTTCTGT ACGCATGAGTTTCCAATGTC TCACATGGCA
+FR59                         57  2.92e-08 CACTTTCTGT ACGCATGAGTTTCCAATGTC TCACATGGCA
+FR19                         58  2.92e-08 CACTTTCTGT ACGCATGAGTTTCCAATGTC TCACATGGCA
+FR7                          55  2.92e-08 CACTTTCTGT ACGCATGAGTTTCCAATGTC TCACATGGCA
+FR4                          64  2.92e-08 CACTTTCTGT ACGCATGAGTTTCCAATGTC TCACATGGCA
+FR139                        18  1.42e-07 CTAAGAGCTG CTGAAAATGCTTCCAATGCA CTGGCAGAAA
+FR93                          5  1.42e-07       GCTG CTGAAAATGCTTCCAATGCA CTGGCAGAAA
+FR70                          6  1.42e-07      AGCTG CTGAAAATGCTTCCAATGCA CTGGCAGAAA
+FR33                          8  1.42e-07    AGAGCTG CTGAAAATGCTTCCAATGCA CTGGCAGAAA
+FR194                        67  2.14e-07 GTTCACTGCC CTGTTTCTGACTCTTGTGCC GTGAGCTTTT
+FR109                        73  2.14e-07 GTTCACTGCC CTGTTTCTGACTCTTGTGCC GTGAGCTTT 
+FR98                         75  2.14e-07 GTTCACTGCC CTGTTTCTGACTCTTGTGCC GTGAGCT   
+FR79                         72  2.14e-07 GTTCACTGCC CTGTTTCTGACTCTTGTGCC GTGAGCTTTT
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif CYGCWKSTGMYTCYAATGTS MEME-8 block diagrams
+--------------------------------------------------------------------------------
+SEQUENCE NAME            POSITION P-VALUE  MOTIF DIAGRAM
+-------------            ----------------  -------------
+FR177                             1.2e-10  31_[+8]_50
+FR154                             1.2e-10  30_[+8]_51
+FR120                             1.2e-10  32_[+8]_49
+FR118                             1.2e-10  28_[+8]_53
+FR96                              1.2e-10  33_[+8]_48
+FR87                              1.2e-10  2_[+8]_79
+FR64                              1.2e-10  12_[+8]_69
+FR39                              1.2e-10  29_[+8]_52
+FR152                               3e-09  7_[+8]_74
+FR128                               3e-09  3_[+8]_78
+FR115                               3e-09  27_[+8]_54
+FR68                                3e-09  40_[+8]_41
+FR54                                3e-09  36_[+8]_45
+FR144                             2.9e-08  60_[+8]_21
+FR59                              2.9e-08  56_[+8]_25
+FR19                              2.9e-08  57_[+8]_24
+FR7                               2.9e-08  54_[+8]_27
+FR4                               2.9e-08  63_[+8]_18
+FR139                             1.4e-07  17_[+8]_64
+FR93                              1.4e-07  4_[+8]_77
+FR70                              1.4e-07  5_[+8]_76
+FR33                              1.4e-07  7_[+8]_74
+FR194                             2.1e-07  66_[+8]_15
+FR109                             2.1e-07  72_[+8]_9
+FR98                              2.1e-07  74_[+8]_7
+FR79                              2.1e-07  71_[+8]_10
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif CYGCWKSTGMYTCYAATGTS MEME-8 in BLOCKS format
+--------------------------------------------------------------------------------
+BL   MOTIF CYGCWKSTGMYTCYAATGTS width=20 seqs=26
+FR177                    (   32) CCGCAGGTAACTCTAATGTG  1 
+FR154                    (   31) CCGCAGGTAACTCTAATGTG  1 
+FR120                    (   33) CCGCAGGTAACTCTAATGTG  1 
+FR118                    (   29) CCGCAGGTAACTCTAATGTG  1 
+FR96                     (   34) CCGCAGGTAACTCTAATGTG  1 
+FR87                     (    3) CCGCAGGTAACTCTAATGTG  1 
+FR64                     (   13) CCGCAGGTAACTCTAATGTG  1 
+FR39                     (   30) CCGCAGGTAACTCTAATGTG  1 
+FR152                    (    8) CTGCTGCTGCTGCCACTGTG  1 
+FR128                    (    4) CTGCTGCTGCTGCCACTGTG  1 
+FR115                    (   28) CTGCTGCTGCTGCCACTGTG  1 
+FR68                     (   41) CTGCTGCTGCTGCCACTGTG  1 
+FR54                     (   37) CTGCTGCTGCTGCCACTGTG  1 
+FR144                    (   61) ACGCATGAGTTTCCAATGTC  1 
+FR59                     (   57) ACGCATGAGTTTCCAATGTC  1 
+FR19                     (   58) ACGCATGAGTTTCCAATGTC  1 
+FR7                      (   55) ACGCATGAGTTTCCAATGTC  1 
+FR4                      (   64) ACGCATGAGTTTCCAATGTC  1 
+FR139                    (   18) CTGAAAATGCTTCCAATGCA  1 
+FR93                     (    5) CTGAAAATGCTTCCAATGCA  1 
+FR70                     (    6) CTGAAAATGCTTCCAATGCA  1 
+FR33                     (    8) CTGAAAATGCTTCCAATGCA  1 
+FR194                    (   67) CTGTTTCTGACTCTTGTGCC  1 
+FR109                    (   73) CTGTTTCTGACTCTTGTGCC  1 
+FR98                     (   75) CTGTTTCTGACTCTTGTGCC  1 
+FR79                     (   72) CTGTTTCTGACTCTTGTGCC  1 
+//
+
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif CYGCWKSTGMYTCYAATGTS MEME-8 position-specific scoring matrix
+--------------------------------------------------------------------------------
+log-odds matrix: alength= 4 w= 20 n= 16400 bayes= 10.4643 E= 3.3e-060 
+   -59    199  -1134  -1134 
+ -1134    130  -1134     69 
+ -1134  -1134    233  -1134 
+   -91    177  -1134   -101 
+   118  -1134  -1134     16 
+   -91  -1134    133     16 
+   -91     77    133  -1134 
+   -59  -1134  -1134    139 
+     9  -1134    180  -1134 
+    67     77  -1134    -68 
+ -1134    118  -1134     80 
+ -1134  -1134     -5    139 
+ -1134    230  -1134  -1134 
+ -1134    141  -1134     58 
+   155  -1134  -1134   -101 
+   118     -8    -37  -1134 
+ -1134  -1134  -1134    169 
+ -1134  -1134    233  -1134 
+ -1134     60  -1134    116 
+   -91     77    133  -1134 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif CYGCWKSTGMYTCYAATGTS MEME-8 position-specific probability matrix
+--------------------------------------------------------------------------------
+letter-probability matrix: alength= 4 w= 20 nsites= 26 E= 3.3e-060 
+ 0.192308  0.807692  0.000000  0.000000 
+ 0.000000  0.500000  0.000000  0.500000 
+ 0.000000  0.000000  1.000000  0.000000 
+ 0.153846  0.692308  0.000000  0.153846 
+ 0.653846  0.000000  0.000000  0.346154 
+ 0.153846  0.000000  0.500000  0.346154 
+ 0.153846  0.346154  0.500000  0.000000 
+ 0.192308  0.000000  0.000000  0.807692 
+ 0.307692  0.000000  0.692308  0.000000 
+ 0.461538  0.346154  0.000000  0.192308 
+ 0.000000  0.461538  0.000000  0.538462 
+ 0.000000  0.000000  0.192308  0.807692 
+ 0.000000  1.000000  0.000000  0.000000 
+ 0.000000  0.538462  0.000000  0.461538 
+ 0.846154  0.000000  0.000000  0.153846 
+ 0.653846  0.192308  0.153846  0.000000 
+ 0.000000  0.000000  0.000000  1.000000 
+ 0.000000  0.000000  1.000000  0.000000 
+ 0.000000  0.307692  0.000000  0.692308 
+ 0.153846  0.346154  0.500000  0.000000 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif CYGCWKSTGMYTCYAATGTS MEME-8 regular expression
+--------------------------------------------------------------------------------
+C[CT]GC[AT][GT][GC]T[GA][AC][TC]TC[CT]AATG[TC][GC]
+--------------------------------------------------------------------------------
+
+
+
+
+Time 60.25 secs.
+
+********************************************************************************
+
+
+********************************************************************************
+MOTIF AAAAMAAKWGTSWCARTRMA MEME-9	width =  20  sites =  24  llr = 378  E-value = 1.8e-044
+********************************************************************************
+--------------------------------------------------------------------------------
+	Motif AAAAMAAKWGTSWCARTRMA MEME-9 Description
+--------------------------------------------------------------------------------
+Simplified        A  89a74a7253::52a5:55a
+pos.-specific     C  ::::5:3:::24:6::2:4:
+probability       G  21:32::5:7:6:3:5252:
+matrix            T  :::::::35:8:5:::7:::
+
+         bits    2.3                     
+                 2.1                     
+                 1.9   *  *        *    *
+                 1.6   *  *        *    *
+Relative         1.4  **  *   * *  *    *
+Entropy          1.2 **** **  ***  **   *
+(22.7 bits)      0.9 **** **  *** *** * *
+                 0.7 ********************
+                 0.5 ********************
+                 0.2 ********************
+                 0.0 --------------------
+
+Multilevel           AAAACAAGTGTGACAGTAAA
+consensus               GA CTAA CTG A GC 
+sequence                                 
+                                         
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif AAAAMAAKWGTSWCARTRMA MEME-9 sites sorted by position p-value
+--------------------------------------------------------------------------------
+Sequence name             Start   P-value                    Site      
+-------------             ----- ---------            --------------------
+FR148                        10  3.49e-09  GTATGTAAG AAAAAAAGAATGACAATGCA TGGCCAAACT
+FR137                        40  3.49e-09 TGTATGTAAG AAAAAAAGAATGACAATGCA TGGCCAAACT
+FR92                         12  3.49e-09 TGTATGTAAG AAAAAAAGAATGACAATGCA TGGCCAAACT
+FR71                          8  3.49e-09    ATGTAAG AAAAAAAGAATGACAATGCA TGGCCAAACT
+FR62                          9  3.49e-09   TATGTAAG AAAAAAAGAATGACAATGCA TGGCCAAACT
+FR30                         39  3.49e-09 TGTATGTAAG AAAAAAAGAATGACAATGCA TGGCCAAACT
+FR1                          41  3.49e-09 TGTATGTAAG AAAAAAAGAATGACAATGCA TGGCCAAACT
+FR193                        71  1.44e-08 ATCACTATTT AAAGCACTTGTCTCAGTAAA TAACATTTGG
+FR164                        61  1.44e-08 ATCACTATTT AAAGCACTTGTCTCAGTAAA TAACATTTGG
+FR108                        54  1.44e-08 ATCACTATTT AAAGCACTTGTCTCAGTAAA TAACATTTGG
+FR97                         75  1.44e-08 ATCACTATTT AAAGCACTTGTCTCAGTAAA TAACATT   
+FR56                         80  1.44e-08 ATCACTATTT AAAGCACTTGTCTCAGTAAA TA        
+FR13                         60  1.44e-08 ATCACTATTT AAAGCACTTGTCTCAGTAAA TAACATTTGG
+FR11                         59  1.44e-08 ATCACTATTT AAAGCACTTGTCTCAGTAAA TAACATTTGG
+FR142                        29  4.30e-08 ATGATTGTCA AGAAAAAGTGTCAGAGTACA CTGAAAAAGT
+FR114                        34  4.30e-08 ATGATTGTCA AGAAAAAGTGTCAGAGTACA CTGAAAAAGT
+FR139                        44  1.07e-07 TGCACTGGCA GAAACAAGAGCGAAAGCGAA ACAATTTGAT
+FR93                         31  1.07e-07 TGCACTGGCA GAAACAAGAGCGAAAGCGAA ACAATTTGAT
+FR70                         32  1.07e-07 TGCACTGGCA GAAACAAGAGCGAAAGCGAA ACAATTTGAT
+FR33                         34  1.07e-07 TGCACTGGCA GAAACAAGAGCGAAAGCGAA ACAATTTGAT
+FR191                         3  1.97e-07         GT AAAAGAAATGTGTGAAGAGA ATGTTCATGT
+FR184                        72  1.97e-07 GAGTATTAGT AAAAGAAATGTGTGAAGAGA ATGTTCATGT
+FR107                        79  1.97e-07 GAGTATTAGT AAAAGAAATGTGTGAAGAGA ATG       
+FR88                         76  1.97e-07 GAGTATTAGT AAAAGAAATGTGTGAAGAGA ATGTTC    
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif AAAAMAAKWGTSWCARTRMA MEME-9 block diagrams
+--------------------------------------------------------------------------------
+SEQUENCE NAME            POSITION P-VALUE  MOTIF DIAGRAM
+-------------            ----------------  -------------
+FR148                             3.5e-09  9_[+9]_72
+FR137                             3.5e-09  39_[+9]_42
+FR92                              3.5e-09  11_[+9]_70
+FR71                              3.5e-09  7_[+9]_74
+FR62                              3.5e-09  8_[+9]_73
+FR30                              3.5e-09  38_[+9]_43
+FR1                               3.5e-09  40_[+9]_41
+FR193                             1.4e-08  70_[+9]_11
+FR164                             1.4e-08  60_[+9]_21
+FR108                             1.4e-08  53_[+9]_28
+FR97                              1.4e-08  74_[+9]_7
+FR56                              1.4e-08  79_[+9]_2
+FR13                              1.4e-08  59_[+9]_22
+FR11                              1.4e-08  58_[+9]_23
+FR142                             4.3e-08  28_[+9]_53
+FR114                             4.3e-08  33_[+9]_48
+FR139                             1.1e-07  43_[+9]_38
+FR93                              1.1e-07  30_[+9]_51
+FR70                              1.1e-07  31_[+9]_50
+FR33                              1.1e-07  33_[+9]_48
+FR191                               2e-07  2_[+9]_79
+FR184                               2e-07  71_[+9]_10
+FR107                               2e-07  78_[+9]_3
+FR88                                2e-07  75_[+9]_6
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif AAAAMAAKWGTSWCARTRMA MEME-9 in BLOCKS format
+--------------------------------------------------------------------------------
+BL   MOTIF AAAAMAAKWGTSWCARTRMA width=20 seqs=24
+FR148                    (   10) AAAAAAAGAATGACAATGCA  1 
+FR137                    (   40) AAAAAAAGAATGACAATGCA  1 
+FR92                     (   12) AAAAAAAGAATGACAATGCA  1 
+FR71                     (    8) AAAAAAAGAATGACAATGCA  1 
+FR62                     (    9) AAAAAAAGAATGACAATGCA  1 
+FR30                     (   39) AAAAAAAGAATGACAATGCA  1 
+FR1                      (   41) AAAAAAAGAATGACAATGCA  1 
+FR193                    (   71) AAAGCACTTGTCTCAGTAAA  1 
+FR164                    (   61) AAAGCACTTGTCTCAGTAAA  1 
+FR108                    (   54) AAAGCACTTGTCTCAGTAAA  1 
+FR97                     (   75) AAAGCACTTGTCTCAGTAAA  1 
+FR56                     (   80) AAAGCACTTGTCTCAGTAAA  1 
+FR13                     (   60) AAAGCACTTGTCTCAGTAAA  1 
+FR11                     (   59) AAAGCACTTGTCTCAGTAAA  1 
+FR142                    (   29) AGAAAAAGTGTCAGAGTACA  1 
+FR114                    (   34) AGAAAAAGTGTCAGAGTACA  1 
+FR139                    (   44) GAAACAAGAGCGAAAGCGAA  1 
+FR93                     (   31) GAAACAAGAGCGAAAGCGAA  1 
+FR70                     (   32) GAAACAAGAGCGAAAGCGAA  1 
+FR33                     (   34) GAAACAAGAGCGAAAGCGAA  1 
+FR191                    (    3) AAAAGAAATGTGTGAAGAGA  1 
+FR184                    (   72) AAAAGAAATGTGTGAAGAGA  1 
+FR107                    (   79) AAAAGAAATGTGTGAAGAGA  1 
+FR88                     (   76) AAAAGAAATGTGTGAAGAGA  1 
+//
+
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif AAAAMAAKWGTSWCARTRMA MEME-9 position-specific scoring matrix
+--------------------------------------------------------------------------------
+log-odds matrix: alength= 4 w= 20 n= 16400 bayes= 9.07273 E= 1.8e-044 
+   153  -1123    -25  -1123 
+   166  -1123   -125  -1123 
+   179  -1123  -1123  -1123 
+   129  -1123     56  -1123 
+    37    117    -25  -1123 
+   179  -1123  -1123  -1123 
+   129     52  -1123  -1123 
+   -79  -1123    145     -8 
+    66  -1123  -1123     81 
+     1  -1123    184  -1123 
+ -1123    -29  -1123    143 
+ -1123     88    165  -1123 
+    90  -1123  -1123     57 
+   -79    152     33  -1123 
+   179  -1123  -1123  -1123 
+    66  -1123    145  -1123 
+ -1123    -29    -25    111 
+    90  -1123    121  -1123 
+    66     88    -25  -1123 
+   179  -1123  -1123  -1123 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif AAAAMAAKWGTSWCARTRMA MEME-9 position-specific probability matrix
+--------------------------------------------------------------------------------
+letter-probability matrix: alength= 4 w= 20 nsites= 24 E= 1.8e-044 
+ 0.833333  0.000000  0.166667  0.000000 
+ 0.916667  0.000000  0.083333  0.000000 
+ 1.000000  0.000000  0.000000  0.000000 
+ 0.708333  0.000000  0.291667  0.000000 
+ 0.375000  0.458333  0.166667  0.000000 
+ 1.000000  0.000000  0.000000  0.000000 
+ 0.708333  0.291667  0.000000  0.000000 
+ 0.166667  0.000000  0.541667  0.291667 
+ 0.458333  0.000000  0.000000  0.541667 
+ 0.291667  0.000000  0.708333  0.000000 
+ 0.000000  0.166667  0.000000  0.833333 
+ 0.000000  0.375000  0.625000  0.000000 
+ 0.541667  0.000000  0.000000  0.458333 
+ 0.166667  0.583333  0.250000  0.000000 
+ 1.000000  0.000000  0.000000  0.000000 
+ 0.458333  0.000000  0.541667  0.000000 
+ 0.000000  0.166667  0.166667  0.666667 
+ 0.541667  0.000000  0.458333  0.000000 
+ 0.458333  0.375000  0.166667  0.000000 
+ 1.000000  0.000000  0.000000  0.000000 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif AAAAMAAKWGTSWCARTRMA MEME-9 regular expression
+--------------------------------------------------------------------------------
+AAA[AG][CA]A[AC][GT][TA][GA]T[GC][AT][CG]A[GA]T[AG][AC]A
+--------------------------------------------------------------------------------
+
+
+
+
+Time 66.61 secs.
+
+********************************************************************************
+
+
+********************************************************************************
+MOTIF YNYCTWCATTWTTDCTATTY MEME-10	width =  20  sites =  28  llr = 416  E-value = 1.2e-049
+********************************************************************************
+--------------------------------------------------------------------------------
+	Motif YNYCTWCATTWTTDCTATTY MEME-10 Description
+--------------------------------------------------------------------------------
+Simplified        A  :4:3:5:7::4::3::82:1
+pos.-specific     C  6356::7:3::13:a:2::4
+probability       G  :2:1:2:::::::5:::1::
+matrix            T  425:a3337a6983:a:7a5
+
+         bits    2.3               *     
+                 2.1               *     
+                 1.9               *     
+                 1.6     *    *    **  * 
+Relative         1.4     *    *    **  * 
+Entropy          1.2 *   * *  * *  *** * 
+(21.4 bits)      0.9 * *** **** ** *** * 
+                 0.7 * *** ******* *** * 
+                 0.5 * ******************
+                 0.2 * ******************
+                 0.0 --------------------
+
+Multilevel           CATCTACATTTTTGCTATTT
+consensus            TCCA TTTC A CT     C
+sequence                          A      
+                                         
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif YNYCTWCATTWTTDCTATTY MEME-10 sites sorted by position p-value
+--------------------------------------------------------------------------------
+Sequence name             Start   P-value                    Site      
+-------------             ----- ---------            --------------------
+FR186                        74  1.34e-08 TGTTCGGTCT CCCATACTTTTTTTCTATTT TTCATAAG  
+FR127                        50  1.34e-08 TGTTCGGTCT CCCATACTTTTTTTCTATTT TTCATAAGCT
+FR46                         68  1.34e-08 TGTTCGGTCT CCCATACTTTTTTTCTATTT TTCATAAGCT
+FR35                         69  1.34e-08 TGTTCGGTCT CCCATACTTTTTTTCTATTT TTCATAAGCT
+FR193                        51  3.64e-08 CTAAATGCTT TATCTACATTATCACTATTT AAAGCACTTG
+FR164                        41  3.64e-08 CTAAATGCTT TATCTACATTATCACTATTT AAAGCACTTG
+FR122                        48  3.64e-08 TCTTAAATTT CTTCTTCTTTTTTGCTCTTC GTTTTATTTC
+FR108                        34  3.64e-08 CTAAATGCTT TATCTACATTATCACTATTT AAAGCACTTG
+FR104                        17  3.64e-08 TCTTAAATTT CTTCTTCTTTTTTGCTCTTC GTTTTATTTC
+FR97                         55  3.64e-08 CTAAATGCTT TATCTACATTATCACTATTT AAAGCACTTG
+FR57                         15  3.64e-08 TCTTAAATTT CTTCTTCTTTTTTGCTCTTC GTTTTATTTC
+FR56                         60  3.64e-08 CTAAATGCTT TATCTACATTATCACTATTT AAAGCACTTG
+FR29                         14  3.64e-08 TCTTAAATTT CTTCTTCTTTTTTGCTCTTC GTTTTATTTC
+FR13                         40  3.64e-08 CTAAATGCTT TATCTACATTATCACTATTT AAAGCACTTG
+FR11                         39  3.64e-08 CTAAATGCTT TATCTACATTATCACTATTT AAAGCACTTG
+FR6                          16  3.64e-08 TCTTAAATTT CTTCTTCTTTTTTGCTCTTC GTTTTATTTC
+FR199                        22  6.73e-08 ACATTTGCCC CGCCTGTACTTTTGCTAATC ATCCTCAAAT
+FR185                        18  6.73e-08 ACATTTGCCC CGCCTGTACTTTTGCTAATC ATCCTCAAAT
+FR90                         34  6.73e-08 ACATTTGCCC CGCCTGTACTTTTGCTAATC ATCCTCAAAT
+FR67                         33  6.73e-08 ACATTTGCCC CGCCTGTACTTTTGCTAATC ATCCTCAAAT
+FR63                         15  6.73e-08 ACATTTGCCC CGCCTGTACTTTTGCTAATC ATCCTCAAAT
+FR176                        55  3.24e-07 TTAGATGTCT CCCATTCACTACTTCTAGTT TATTGCTCTC
+FR138                        75  3.24e-07 TTAGATGTCT CCCATTCACTACTTCTAGTT TATTGCT   
+FR47                         76  3.24e-07 TTAGATGTCT CCCATTCACTACTTCTAGTT TATTGC    
+FR24                         63  3.24e-07 TTAGATGTCT CCCATTCACTACTTCTAGTT TATTGCTCTC
+FR140                        44  4.25e-07 TCAGTTTGGC TATGTATATTTTTGCTATTA ATTCCATTCT
+FR126                        47  4.25e-07 TCAGTTTGGC TATGTATATTTTTGCTATTA ATTCCATTCT
+FR10                         49  4.25e-07 TCAGTTTGGC TATGTATATTTTTGCTATTA ATTCCATTCT
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif YNYCTWCATTWTTDCTATTY MEME-10 block diagrams
+--------------------------------------------------------------------------------
+SEQUENCE NAME            POSITION P-VALUE  MOTIF DIAGRAM
+-------------            ----------------  -------------
+FR186                             1.3e-08  73_[+10]_8
+FR127                             1.3e-08  49_[+10]_32
+FR46                              1.3e-08  67_[+10]_14
+FR35                              1.3e-08  68_[+10]_13
+FR193                             3.6e-08  50_[+10]_31
+FR164                             3.6e-08  40_[+10]_41
+FR122                             3.6e-08  47_[+10]_34
+FR108                             3.6e-08  33_[+10]_48
+FR104                             3.6e-08  16_[+10]_65
+FR97                              3.6e-08  54_[+10]_27
+FR57                              3.6e-08  14_[+10]_67
+FR56                              3.6e-08  59_[+10]_22
+FR29                              3.6e-08  13_[+10]_68
+FR13                              3.6e-08  39_[+10]_42
+FR11                              3.6e-08  38_[+10]_43
+FR6                               3.6e-08  15_[+10]_66
+FR199                             6.7e-08  21_[+10]_60
+FR185                             6.7e-08  17_[+10]_64
+FR90                              6.7e-08  33_[+10]_48
+FR67                              6.7e-08  32_[+10]_49
+FR63                              6.7e-08  14_[+10]_67
+FR176                             3.2e-07  54_[+10]_27
+FR138                             3.2e-07  74_[+10]_7
+FR47                              3.2e-07  75_[+10]_6
+FR24                              3.2e-07  62_[+10]_19
+FR140                             4.2e-07  43_[+10]_38
+FR126                             4.2e-07  46_[+10]_35
+FR10                              4.2e-07  48_[+10]_33
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif YNYCTWCATTWTTDCTATTY MEME-10 in BLOCKS format
+--------------------------------------------------------------------------------
+BL   MOTIF YNYCTWCATTWTTDCTATTY width=20 seqs=28
+FR186                    (   74) CCCATACTTTTTTTCTATTT  1 
+FR127                    (   50) CCCATACTTTTTTTCTATTT  1 
+FR46                     (   68) CCCATACTTTTTTTCTATTT  1 
+FR35                     (   69) CCCATACTTTTTTTCTATTT  1 
+FR193                    (   51) TATCTACATTATCACTATTT  1 
+FR164                    (   41) TATCTACATTATCACTATTT  1 
+FR122                    (   48) CTTCTTCTTTTTTGCTCTTC  1 
+FR108                    (   34) TATCTACATTATCACTATTT  1 
+FR104                    (   17) CTTCTTCTTTTTTGCTCTTC  1 
+FR97                     (   55) TATCTACATTATCACTATTT  1 
+FR57                     (   15) CTTCTTCTTTTTTGCTCTTC  1 
+FR56                     (   60) TATCTACATTATCACTATTT  1 
+FR29                     (   14) CTTCTTCTTTTTTGCTCTTC  1 
+FR13                     (   40) TATCTACATTATCACTATTT  1 
+FR11                     (   39) TATCTACATTATCACTATTT  1 
+FR6                      (   16) CTTCTTCTTTTTTGCTCTTC  1 
+FR199                    (   22) CGCCTGTACTTTTGCTAATC  1 
+FR185                    (   18) CGCCTGTACTTTTGCTAATC  1 
+FR90                     (   34) CGCCTGTACTTTTGCTAATC  1 
+FR67                     (   33) CGCCTGTACTTTTGCTAATC  1 
+FR63                     (   15) CGCCTGTACTTTTGCTAATC  1 
+FR176                    (   55) CCCATTCACTACTTCTAGTT  1 
+FR138                    (   75) CCCATTCACTACTTCTAGTT  1 
+FR47                     (   76) CCCATTCACTACTTCTAGTT  1 
+FR24                     (   63) CCCATTCACTACTTCTAGTT  1 
+FR140                    (   44) TATGTATATTTTTGCTATTA  1 
+FR126                    (   47) TATGTATATTTTTGCTATTA  1 
+FR10                     (   49) TATGTATATTTTTGCTATTA  1 
+//
+
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif YNYCTWCATTWTTDCTATTY MEME-10 position-specific scoring matrix
+--------------------------------------------------------------------------------
+log-odds matrix: alength= 4 w= 20 n= 16400 bayes= 9.03519 E= 1.2e-049 
+ -1145    166  -1145     21 
+    30     49    -15    -79 
+ -1145    119  -1145     79 
+    -2    158    -89  -1145 
+ -1145  -1145  -1145    169 
+    79  -1145    -15      6 
+ -1145    181  -1145    -11 
+   123  -1145  -1145      6 
+ -1145     66  -1145    113 
+ -1145  -1145  -1145    169 
+    44  -1145  -1145     97 
+ -1145    -51  -1145    147 
+ -1145     30  -1145    128 
+   -21  -1145    123    -11 
+ -1145    230  -1145  -1145 
+ -1145  -1145  -1145    169 
+   151    -19  -1145  -1145 
+   -70  -1145    -47    113 
+ -1145  -1145  -1145    169 
+  -143     81  -1145     79 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif YNYCTWCATTWTTDCTATTY MEME-10 position-specific probability matrix
+--------------------------------------------------------------------------------
+letter-probability matrix: alength= 4 w= 20 nsites= 28 E= 1.2e-049 
+ 0.000000  0.642857  0.000000  0.357143 
+ 0.357143  0.285714  0.178571  0.178571 
+ 0.000000  0.464286  0.000000  0.535714 
+ 0.285714  0.607143  0.107143  0.000000 
+ 0.000000  0.000000  0.000000  1.000000 
+ 0.500000  0.000000  0.178571  0.321429 
+ 0.000000  0.714286  0.000000  0.285714 
+ 0.678571  0.000000  0.000000  0.321429 
+ 0.000000  0.321429  0.000000  0.678571 
+ 0.000000  0.000000  0.000000  1.000000 
+ 0.392857  0.000000  0.000000  0.607143 
+ 0.000000  0.142857  0.000000  0.857143 
+ 0.000000  0.250000  0.000000  0.750000 
+ 0.250000  0.000000  0.464286  0.285714 
+ 0.000000  1.000000  0.000000  0.000000 
+ 0.000000  0.000000  0.000000  1.000000 
+ 0.821429  0.178571  0.000000  0.000000 
+ 0.178571  0.000000  0.142857  0.678571 
+ 0.000000  0.000000  0.000000  1.000000 
+ 0.107143  0.357143  0.000000  0.535714 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif YNYCTWCATTWTTDCTATTY MEME-10 regular expression
+--------------------------------------------------------------------------------
+[CT][AC][TC][CA]T[AT][CT][AT][TC]T[TA]T[TC][GTA]CTATT[TC]
+--------------------------------------------------------------------------------
+
+
+
+
+Time 72.66 secs.
+
+********************************************************************************
+
+
+********************************************************************************
+MOTIF GRTCDTGCTAATCACCATBM MEME-11	width =  20  sites =  13  llr = 258  E-value = 1.8e-031
+********************************************************************************
+--------------------------------------------------------------------------------
+	Motif GRTCDTGCTAATCACCATBM MEME-11 Description
+--------------------------------------------------------------------------------
+Simplified        A  :52:3::::a8::7::8::5
+pos.-specific     C  :::a:::83:::737a::25
+probability       G  a5::5:a:::2:3:3:2:3:
+matrix            T  ::8:2a:27::a:::::a5:
+
+         bits    2.3 *  *  *        *    
+                 2.1 *  *  *        *    
+                 1.9 *  *  *  *     *    
+                 1.6 *  * **  * *   * *  
+Relative         1.4 *  * *** * ** ** *  
+Entropy          1.2 *  * *** *********  
+(28.7 bits)      0.9 **** ************* *
+                 0.7 **** ************* *
+                 0.5 ********************
+                 0.2 ********************
+                 0.0 --------------------
+
+Multilevel           GATCGTGCTAATCACCATTA
+consensus             GA A  TC G GCG G GC
+sequence                 T             C 
+                                         
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif GRTCDTGCTAATCACCATBM MEME-11 sites sorted by position p-value
+--------------------------------------------------------------------------------
+Sequence name             Start   P-value                    Site      
+-------------             ----- ---------            --------------------
+FR177                         9  1.07e-12   TTTAACGC GGTCGTGCTAATCACCATTC TTTCCGCAGG
+FR154                         8  1.07e-12    TTAACGC GGTCGTGCTAATCACCATTC TTTCCGCAGG
+FR120                        10  1.07e-12  ATTTAACGC GGTCGTGCTAATCACCATTC TTTCCGCAGG
+FR118                         6  1.07e-12      AACGC GGTCGTGCTAATCACCATTC TTTCCGCAGG
+FR96                         11  1.07e-12 TATTTAACGC GGTCGTGCTAATCACCATTC TTTCCGCAGG
+FR39                          7  1.07e-12     TAACGC GGTCGTGCTAATCACCATTC TTTCCGCAGG
+FR139                        74  1.61e-09 ACAATTTGAT GATCATGCCAATGCGCATGA GGAAGAAG  
+FR93                         61  1.61e-09 ACAATTTGAT GATCATGCCAATGCGCATGA GGAAGAAGAG
+FR70                         62  1.61e-09 ACAATTTGAT GATCATGCCAATGCGCATGA GGAAGAAGAG
+FR33                         64  1.61e-09 ACAATTTGAT GATCATGCCAATGCGCATGA GGAAGAAGAG
+FR105                        76  5.00e-09 AATTGACGAC GAACTTGTTAGTCACCGTCA TTAAAA    
+FR65                         69  5.00e-09 AATTGACGAC GAACTTGTTAGTCACCGTCA TTAAAATAGA
+FR22                         72  5.00e-09 AATTGACGAC GAACTTGTTAGTCACCGTCA TTAAAATAGA
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif GRTCDTGCTAATCACCATBM MEME-11 block diagrams
+--------------------------------------------------------------------------------
+SEQUENCE NAME            POSITION P-VALUE  MOTIF DIAGRAM
+-------------            ----------------  -------------
+FR177                             1.1e-12  8_[+11]_73
+FR154                             1.1e-12  7_[+11]_74
+FR120                             1.1e-12  9_[+11]_72
+FR118                             1.1e-12  5_[+11]_76
+FR96                              1.1e-12  10_[+11]_71
+FR39                              1.1e-12  6_[+11]_75
+FR139                             1.6e-09  73_[+11]_8
+FR93                              1.6e-09  60_[+11]_21
+FR70                              1.6e-09  61_[+11]_20
+FR33                              1.6e-09  63_[+11]_18
+FR105                               5e-09  75_[+11]_6
+FR65                                5e-09  68_[+11]_13
+FR22                                5e-09  71_[+11]_10
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif GRTCDTGCTAATCACCATBM MEME-11 in BLOCKS format
+--------------------------------------------------------------------------------
+BL   MOTIF GRTCDTGCTAATCACCATBM width=20 seqs=13
+FR177                    (    9) GGTCGTGCTAATCACCATTC  1 
+FR154                    (    8) GGTCGTGCTAATCACCATTC  1 
+FR120                    (   10) GGTCGTGCTAATCACCATTC  1 
+FR118                    (    6) GGTCGTGCTAATCACCATTC  1 
+FR96                     (   11) GGTCGTGCTAATCACCATTC  1 
+FR39                     (    7) GGTCGTGCTAATCACCATTC  1 
+FR139                    (   74) GATCATGCCAATGCGCATGA  1 
+FR93                     (   61) GATCATGCCAATGCGCATGA  1 
+FR70                     (   62) GATCATGCCAATGCGCATGA  1 
+FR33                     (   64) GATCATGCCAATGCGCATGA  1 
+FR105                    (   76) GAACTTGTTAGTCACCGTCA  1 
+FR65                     (   69) GAACTTGTTAGTCACCGTCA  1 
+FR22                     (   72) GAACTTGTTAGTCACCGTCA  1 
+//
+
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif GRTCDTGCTAATCACCATBM MEME-11 position-specific scoring matrix
+--------------------------------------------------------------------------------
+log-odds matrix: alength= 4 w= 20 n= 16400 bayes= 10.0552 E= 1.8e-031 
+ -1035  -1035    233  -1035 
+    90  -1035    122  -1035 
+   -33  -1035  -1035    131 
+ -1035    230  -1035  -1035 
+     9  -1035    122    -42 
+ -1035  -1035  -1035    169 
+ -1035  -1035    233  -1035 
+ -1035    192  -1035    -42 
+ -1035     60  -1035    116 
+   179  -1035  -1035  -1035 
+   141  -1035     22  -1035 
+ -1035  -1035  -1035    169 
+ -1035    177     63  -1035 
+   126     60  -1035  -1035 
+ -1035    177     63  -1035 
+ -1035    230  -1035  -1035 
+   141  -1035     22  -1035 
+ -1035  -1035  -1035    169 
+ -1035     18     63     58 
+    90    118  -1035  -1035 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif GRTCDTGCTAATCACCATBM MEME-11 position-specific probability matrix
+--------------------------------------------------------------------------------
+letter-probability matrix: alength= 4 w= 20 nsites= 13 E= 1.8e-031 
+ 0.000000  0.000000  1.000000  0.000000 
+ 0.538462  0.000000  0.461538  0.000000 
+ 0.230769  0.000000  0.000000  0.769231 
+ 0.000000  1.000000  0.000000  0.000000 
+ 0.307692  0.000000  0.461538  0.230769 
+ 0.000000  0.000000  0.000000  1.000000 
+ 0.000000  0.000000  1.000000  0.000000 
+ 0.000000  0.769231  0.000000  0.230769 
+ 0.000000  0.307692  0.000000  0.692308 
+ 1.000000  0.000000  0.000000  0.000000 
+ 0.769231  0.000000  0.230769  0.000000 
+ 0.000000  0.000000  0.000000  1.000000 
+ 0.000000  0.692308  0.307692  0.000000 
+ 0.692308  0.307692  0.000000  0.000000 
+ 0.000000  0.692308  0.307692  0.000000 
+ 0.000000  1.000000  0.000000  0.000000 
+ 0.769231  0.000000  0.230769  0.000000 
+ 0.000000  0.000000  0.000000  1.000000 
+ 0.000000  0.230769  0.307692  0.461538 
+ 0.538462  0.461538  0.000000  0.000000 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif GRTCDTGCTAATCACCATBM MEME-11 regular expression
+--------------------------------------------------------------------------------
+G[AG][TA]C[GAT]TG[CT][TC]A[AG]T[CG][AC][CG]C[AG]T[TGC][AC]
+--------------------------------------------------------------------------------
+
+
+
+
+Time 78.49 secs.
+
+********************************************************************************
+
+
+********************************************************************************
+MOTIF AAARARYATCCGCCR MEME-12	width =  15  sites =  20  llr = 298  E-value = 5.4e-034
+********************************************************************************
+--------------------------------------------------------------------------------
+	Motif AAARARYATCCGCCR MEME-12 Description
+--------------------------------------------------------------------------------
+Simplified        A  aaa4a5:7:23:::7
+pos.-specific     C  ::::::5::87:87:
+probability       G  :::7:6:::::a3:4
+matrix            T  ::::::63a:1::3:
+
+         bits    2.3            *   
+                 2.1            *   
+                 1.9 *** *      *   
+                 1.6 *** *   *  *   
+Relative         1.4 *** *   ** **  
+Entropy          1.2 ******  ** *** 
+(21.5 bits)      0.9 ***************
+                 0.7 ***************
+                 0.5 ***************
+                 0.2 ***************
+                 0.0 ---------------
+
+Multilevel           AAAGAGTATCCGCCA
+consensus               A ACT AA GTG
+sequence                            
+                                    
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif AAARARYATCCGCCR MEME-12 sites sorted by position p-value
+--------------------------------------------------------------------------------
+Sequence name             Start   P-value                 Site    
+-------------             ----- ---------            ---------------
+FR152                        60  1.55e-09 TGAACACTAC AAAGAGTATCCGCCA TTTCATATAT
+FR146                        30  1.55e-09 TGAACACTAC AAAGAGTATCCGCCA TTTCATATAT
+FR132                        40  1.55e-09 TGAACACTAC AAAGAGTATCCGCCA TTTCATATAT
+FR128                        56  1.55e-09 TGAACACTAC AAAGAGTATCCGCCA TTTCATATAT
+FR115                        80  1.55e-09 TGAACACTAC AAAGAGTATCCGCCA TTTCATA   
+FR94                         37  1.55e-09 TGAACACTAC AAAGAGTATCCGCCA TTTCATATAT
+FR86                         31  1.55e-09 TGAACACTAC AAAGAGTATCCGCCA TTTCATATAT
+FR81                         28  1.55e-09 TGAACACTAC AAAGAGTATCCGCCA TTTCATATAT
+FR73                         36  1.55e-09 TGAACACTAC AAAGAGTATCCGCCA TTTCATATAT
+FR104                        63  3.21e-07 CTGTTGTCGA AAAAAACATCAGGCG TATACCATCA
+FR57                         61  3.21e-07 CTGTTGTCGA AAAAAACATCAGGCG TATACCATCA
+FR29                         60  3.21e-07 CTGTTGTCGA AAAAAACATCAGGCG TATACCATCA
+FR6                          62  3.21e-07 CTGTTGTCGA AAAAAACATCAGGCG TATACCATCA
+FR4                           3  3.21e-07         GA AAAAAACATCAGGCG TATACCATCA
+FR184                        24  4.28e-07 GTTCAACATA AAAGAACTTACGCTA CAGCATTCCA
+FR107                        31  4.28e-07 GTTCAACATA AAAGAACTTACGCTA CAGCATTCCA
+FR88                         28  4.28e-07 GTTCAACATA AAAGAACTTACGCTA CAGCATTCCA
+FR83                         40  4.28e-07 GTTCAACATA AAAGAACTTACGCTA CAGCATTCCA
+FR136                        41  7.45e-07 CAAAAGGTCA AAAAAGTTTCTGCTG AGAAAGAAGC
+FR28                         38  7.45e-07 CAAAAGGTCA AAAAAGTTTCTGCTG AGAAAGAAGC
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif AAARARYATCCGCCR MEME-12 block diagrams
+--------------------------------------------------------------------------------
+SEQUENCE NAME            POSITION P-VALUE  MOTIF DIAGRAM
+-------------            ----------------  -------------
+FR152                             1.5e-09  59_[+12]_27
+FR146                             1.5e-09  29_[+12]_57
+FR132                             1.5e-09  39_[+12]_47
+FR128                             1.5e-09  55_[+12]_31
+FR115                             1.5e-09  79_[+12]_7
+FR94                              1.5e-09  36_[+12]_50
+FR86                              1.5e-09  30_[+12]_56
+FR81                              1.5e-09  27_[+12]_59
+FR73                              1.5e-09  35_[+12]_51
+FR104                             3.2e-07  62_[+12]_24
+FR57                              3.2e-07  60_[+12]_26
+FR29                              3.2e-07  59_[+12]_27
+FR6                               3.2e-07  61_[+12]_25
+FR4                               3.2e-07  2_[+12]_84
+FR184                             4.3e-07  23_[+12]_63
+FR107                             4.3e-07  30_[+12]_56
+FR88                              4.3e-07  27_[+12]_59
+FR83                              4.3e-07  39_[+12]_47
+FR136                             7.5e-07  40_[+12]_46
+FR28                              7.5e-07  37_[+12]_49
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif AAARARYATCCGCCR MEME-12 in BLOCKS format
+--------------------------------------------------------------------------------
+BL   MOTIF AAARARYATCCGCCR width=15 seqs=20
+FR152                    (   60) AAAGAGTATCCGCCA  1 
+FR146                    (   30) AAAGAGTATCCGCCA  1 
+FR132                    (   40) AAAGAGTATCCGCCA  1 
+FR128                    (   56) AAAGAGTATCCGCCA  1 
+FR115                    (   80) AAAGAGTATCCGCCA  1 
+FR94                     (   37) AAAGAGTATCCGCCA  1 
+FR86                     (   31) AAAGAGTATCCGCCA  1 
+FR81                     (   28) AAAGAGTATCCGCCA  1 
+FR73                     (   36) AAAGAGTATCCGCCA  1 
+FR104                    (   63) AAAAAACATCAGGCG  1 
+FR57                     (   61) AAAAAACATCAGGCG  1 
+FR29                     (   60) AAAAAACATCAGGCG  1 
+FR6                      (   62) AAAAAACATCAGGCG  1 
+FR4                      (    3) AAAAAACATCAGGCG  1 
+FR184                    (   24) AAAGAACTTACGCTA  1 
+FR107                    (   31) AAAGAACTTACGCTA  1 
+FR88                     (   28) AAAGAACTTACGCTA  1 
+FR83                     (   40) AAAGAACTTACGCTA  1 
+FR136                    (   41) AAAAAGTTTCTGCTG  1 
+FR28                     (   38) AAAAAGTTTCTGCTG  1 
+//
+
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif AAARARYATCCGCCR MEME-12 position-specific scoring matrix
+--------------------------------------------------------------------------------
+log-odds matrix: alength= 4 w= 15 n= 17400 bayes= 10.015 E= 5.4e-034 
+   179  -1097  -1097  -1097 
+   179  -1097  -1097  -1097 
+   179  -1097  -1097  -1097 
+    27  -1097    171  -1097 
+   179  -1097  -1097  -1097 
+    64  -1097    147  -1097 
+ -1097    115  -1097     83 
+   127  -1097  -1097     -4 
+ -1097  -1097  -1097    169 
+   -53    198  -1097  -1097 
+   -21    168  -1097   -163 
+ -1097  -1097    233  -1097 
+ -1097    188     33  -1097 
+ -1097    178  -1097     -4 
+   117  -1097     82  -1097 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif AAARARYATCCGCCR MEME-12 position-specific probability matrix
+--------------------------------------------------------------------------------
+letter-probability matrix: alength= 4 w= 15 nsites= 20 E= 5.4e-034 
+ 1.000000  0.000000  0.000000  0.000000 
+ 1.000000  0.000000  0.000000  0.000000 
+ 1.000000  0.000000  0.000000  0.000000 
+ 0.350000  0.000000  0.650000  0.000000 
+ 1.000000  0.000000  0.000000  0.000000 
+ 0.450000  0.000000  0.550000  0.000000 
+ 0.000000  0.450000  0.000000  0.550000 
+ 0.700000  0.000000  0.000000  0.300000 
+ 0.000000  0.000000  0.000000  1.000000 
+ 0.200000  0.800000  0.000000  0.000000 
+ 0.250000  0.650000  0.000000  0.100000 
+ 0.000000  0.000000  1.000000  0.000000 
+ 0.000000  0.750000  0.250000  0.000000 
+ 0.000000  0.700000  0.000000  0.300000 
+ 0.650000  0.000000  0.350000  0.000000 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif AAARARYATCCGCCR MEME-12 regular expression
+--------------------------------------------------------------------------------
+AAA[GA]A[GA][TC][AT]T[CA][CA]G[CG][CT][AG]
+--------------------------------------------------------------------------------
+
+
+
+
+Time 84.12 secs.
+
+********************************************************************************
+
+
+********************************************************************************
+MOTIF TTKMMTWTDYTCAAMMAAHC MEME-13	width =  20  sites =  21  llr = 316  E-value = 5.0e-028
+********************************************************************************
+--------------------------------------------------------------------------------
+	Motif TTKMMTWTDYTCAAMMAAHC MEME-13 Description
+--------------------------------------------------------------------------------
+Simplified        A  :::6525:4:2:8a337842
+pos.-specific     C  :::43::::4:a::753:27
+probability       G  ::5:2:::3:2:2::2::::
+matrix            T  aa5::85a366::::::241
+
+         bits    2.3            *        
+                 2.1            *        
+                 1.9            * *      
+                 1.6 **     *   * *      
+Relative         1.4 **     *   * *      
+Entropy          1.2 **     *   **** *   
+(21.7 bits)      0.9 **** * * * **** ** *
+                 0.7 **** *** * ******* *
+                 0.5 ****************** *
+                 0.2 ********************
+                 0.0 --------------------
+
+Multilevel           TTGAATATATTCAACCAAAC
+consensus              TCCAT GCA   AACTT 
+sequence                     T         C 
+                                         
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif TTKMMTWTDYTCAAMMAAHC MEME-13 sites sorted by position p-value
+--------------------------------------------------------------------------------
+Sequence name             Start   P-value                    Site      
+-------------             ----- ---------            --------------------
+FR187                        72  7.10e-09 GAACGTGAAA TTTAATATTTTCAACCCATC AACTAATTAT
+FR174                        55  7.10e-09 GAACGTGAAA TTTAATATTTTCAACCCATC AACTAATTAT
+FR134                         2  7.10e-09          A TTTAATATTTTCAACCCATC AACTAATTAT
+FR99                         47  7.10e-09 GAACGTGAAA TTTAATATTTTCAACCCATC AACTAATTAT
+FR41                         71  7.10e-09 GAACGTGAAA TTTAATATTTTCAACCCATC AACTAATTAT
+FR27                         70  7.10e-09 GAACGTGAAA TTTAATATTTTCAACCCATC AACTAATTAT
+FR53                         21  6.17e-08 TAACGGCGAA TTGCGTTTGCTCAACGAAAA ATTGCAAGAA
+FR40                         17  6.17e-08 TAACGGCGAA TTGCGTTTGCTCAACGAAAA ATTGCAAGAA
+FR26                         15  6.17e-08 TAACGGCGAA TTGCGTTTGCTCAACGAAAA ATTGCAAGAA
+FR3                          14  6.17e-08 TAACGGCGAA TTGCGTTTGCTCAACGAAAA ATTGCAAGAA
+FR116                        26  1.02e-07 ATTATTAAAA TTTACTTTATGCGACAAAAC ACCCTGTTGG
+FR103                        12  1.02e-07 ATTATTAAAA TTTACTTTATGCGACAAAAC ACCCTGTTGG
+FR42                         23  1.02e-07 ATTATTAAAA TTTACTTTATGCGACAAAAC ACCCTGTTGG
+FR9                          22  1.02e-07 ATTATTAAAA TTTACTTTATGCGACAAAAC ACCCTGTTGG
+FR173                        40  1.45e-07 TTTTCATTTC TTGCAAATACACAAACATCC CTTTTGATCC
+FR157                        37  1.45e-07 TTTTCATTTC TTGCAAATACACAAACATCC CTTTTGATCC
+FR100                        46  1.45e-07 TTTTCATTTC TTGCAAATACACAAACATCC CTTTTGATCC
+FR37                         35  1.45e-07 TTTTCATTTC TTGCAAATACACAAACATCC CTTTTGATCC
+FR15                         36  1.45e-07 TTTTCATTTC TTGCAAATACACAAACATCC CTTTTGATCC
+FR149                        31  2.99e-07 CCAGAAATTA TTGACTTTGTTCAAAAAATT ATTGATAATG
+FR143                        28  2.99e-07 CCAGAAATTA TTGACTTTGTTCAAAAAATT ATTGATAATG
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif TTKMMTWTDYTCAAMMAAHC MEME-13 block diagrams
+--------------------------------------------------------------------------------
+SEQUENCE NAME            POSITION P-VALUE  MOTIF DIAGRAM
+-------------            ----------------  -------------
+FR187                             7.1e-09  71_[+13]_10
+FR174                             7.1e-09  54_[+13]_27
+FR134                             7.1e-09  1_[+13]_80
+FR99                              7.1e-09  46_[+13]_35
+FR41                              7.1e-09  70_[+13]_11
+FR27                              7.1e-09  69_[+13]_12
+FR53                              6.2e-08  20_[+13]_61
+FR40                              6.2e-08  16_[+13]_65
+FR26                              6.2e-08  14_[+13]_67
+FR3                               6.2e-08  13_[+13]_68
+FR116                               1e-07  25_[+13]_56
+FR103                               1e-07  11_[+13]_70
+FR42                                1e-07  22_[+13]_59
+FR9                                 1e-07  21_[+13]_60
+FR173                             1.5e-07  39_[+13]_42
+FR157                             1.5e-07  36_[+13]_45
+FR100                             1.5e-07  45_[+13]_36
+FR37                              1.5e-07  34_[+13]_47
+FR15                              1.5e-07  35_[+13]_46
+FR149                               3e-07  30_[+13]_51
+FR143                               3e-07  27_[+13]_54
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif TTKMMTWTDYTCAAMMAAHC MEME-13 in BLOCKS format
+--------------------------------------------------------------------------------
+BL   MOTIF TTKMMTWTDYTCAAMMAAHC width=20 seqs=21
+FR187                    (   72) TTTAATATTTTCAACCCATC  1 
+FR174                    (   55) TTTAATATTTTCAACCCATC  1 
+FR134                    (    2) TTTAATATTTTCAACCCATC  1 
+FR99                     (   47) TTTAATATTTTCAACCCATC  1 
+FR41                     (   71) TTTAATATTTTCAACCCATC  1 
+FR27                     (   70) TTTAATATTTTCAACCCATC  1 
+FR53                     (   21) TTGCGTTTGCTCAACGAAAA  1 
+FR40                     (   17) TTGCGTTTGCTCAACGAAAA  1 
+FR26                     (   15) TTGCGTTTGCTCAACGAAAA  1 
+FR3                      (   14) TTGCGTTTGCTCAACGAAAA  1 
+FR116                    (   26) TTTACTTTATGCGACAAAAC  1 
+FR103                    (   12) TTTACTTTATGCGACAAAAC  1 
+FR42                     (   23) TTTACTTTATGCGACAAAAC  1 
+FR9                      (   22) TTTACTTTATGCGACAAAAC  1 
+FR173                    (   40) TTGCAAATACACAAACATCC  1 
+FR157                    (   37) TTGCAAATACACAAACATCC  1 
+FR100                    (   46) TTGCAAATACACAAACATCC  1 
+FR37                     (   35) TTGCAAATACACAAACATCC  1 
+FR15                     (   36) TTGCAAATACACAAACATCC  1 
+FR149                    (   31) TTGACTTTGTTCAAAAAATT  1 
+FR143                    (   28) TTGACTTTGTTCAAAAAATT  1 
+//
+
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif TTKMMTWTDYTCAAMMAAHC MEME-13 position-specific scoring matrix
+--------------------------------------------------------------------------------
+log-odds matrix: alength= 4 w= 20 n= 16400 bayes= 8.20471 E= 5.0e-028 
+ -1104  -1104  -1104    169 
+ -1104  -1104  -1104    169 
+ -1104  -1104    140     62 
+    98    108  -1104  -1104 
+    86     49     -6  -1104 
+   -28  -1104  -1104    130 
+    86  -1104  -1104     62 
+ -1104  -1104  -1104    169 
+    57  -1104     53    -11 
+ -1104    108  -1104     89 
+   -28  -1104     -6     89 
+ -1104    230  -1104  -1104 
+   148  -1104     -6  -1104 
+   179  -1104  -1104  -1104 
+    20    171  -1104  -1104 
+    -2    137     -6  -1104 
+   130     49  -1104  -1104 
+   140  -1104  -1104    -38 
+    40     23  -1104     30 
+   -60    181  -1104   -170 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif TTKMMTWTDYTCAAMMAAHC MEME-13 position-specific probability matrix
+--------------------------------------------------------------------------------
+letter-probability matrix: alength= 4 w= 20 nsites= 21 E= 5.0e-028 
+ 0.000000  0.000000  0.000000  1.000000 
+ 0.000000  0.000000  0.000000  1.000000 
+ 0.000000  0.000000  0.523810  0.476190 
+ 0.571429  0.428571  0.000000  0.000000 
+ 0.523810  0.285714  0.190476  0.000000 
+ 0.238095  0.000000  0.000000  0.761905 
+ 0.523810  0.000000  0.000000  0.476190 
+ 0.000000  0.000000  0.000000  1.000000 
+ 0.428571  0.000000  0.285714  0.285714 
+ 0.000000  0.428571  0.000000  0.571429 
+ 0.238095  0.000000  0.190476  0.571429 
+ 0.000000  1.000000  0.000000  0.000000 
+ 0.809524  0.000000  0.190476  0.000000 
+ 1.000000  0.000000  0.000000  0.000000 
+ 0.333333  0.666667  0.000000  0.000000 
+ 0.285714  0.523810  0.190476  0.000000 
+ 0.714286  0.285714  0.000000  0.000000 
+ 0.761905  0.000000  0.000000  0.238095 
+ 0.380952  0.238095  0.000000  0.380952 
+ 0.190476  0.714286  0.000000  0.095238 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif TTKMMTWTDYTCAAMMAAHC MEME-13 regular expression
+--------------------------------------------------------------------------------
+TT[GT][AC][AC][TA][AT]T[AGT][TC][TA]CAA[CA][CA][AC][AT][ATC]C
+--------------------------------------------------------------------------------
+
+
+
+
+Time 89.87 secs.
+
+********************************************************************************
+
+
+********************************************************************************
+MOTIF TTATYTMAMTYAMCWGKTGW MEME-14	width =  20  sites =  12  llr = 241  E-value = 2.1e-027
+********************************************************************************
+--------------------------------------------------------------------------------
+	Motif TTATYTMAMTYAMCWGKTGW MEME-14 Description
+--------------------------------------------------------------------------------
+Simplified        A  ::a:::6a33:a6:3::::3
+pos.-specific     C  ::::3:4:7:4:4a::::::
+probability       G  :::::3:::::::::a6:a:
+matrix            T  aa:a78:::86:::7:4a:7
+
+         bits    2.3              * *  * 
+                 2.1              * *  * 
+                 1.9   *    *   * * *  * 
+                 1.6 ****   *   * * * ** 
+Relative         1.4 ****   *   * * * ** 
+Entropy          1.2 ****   **  * * **** 
+(29.0 bits)      0.9 ************** **** 
+                 0.7 ********************
+                 0.5 ********************
+                 0.2 ********************
+                 0.0 --------------------
+
+Multilevel           TTATTTAACTTAACTGGTGT
+consensus                CGC AAC C A T  A
+sequence                                 
+                                         
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif TTATYTMAMTYAMCWGKTGW MEME-14 sites sorted by position p-value
+--------------------------------------------------------------------------------
+Sequence name             Start   P-value                    Site      
+-------------             ----- ---------            --------------------
+FR122                        71  8.54e-11 GCTCTTCGTT TTATTTCACTCACCTGTTGT CGAAAAAAAC
+FR104                        40  8.54e-11 GCTCTTCGTT TTATTTCACTCACCTGTTGT CGAAAAAAAC
+FR57                         38  8.54e-11 GCTCTTCGTT TTATTTCACTCACCTGTTGT CGAAAAAAAC
+FR29                         37  8.54e-11 GCTCTTCGTT TTATTTCACTCACCTGTTGT CGAAAAAAAC
+FR6                          39  8.54e-11 GCTCTTCGTT TTATTTCACTCACCTGTTGT CGAAAAAAAC
+FR141                        35  7.99e-10 CTTTAACTGG TTATTGAACATAACTGGTGT GGCCGGTTTC
+FR101                        25  7.99e-10 CTTTAACTGG TTATTGAACATAACTGGTGT GGCCGGTTTC
+FR50                         26  7.99e-10 CTTTAACTGG TTATTGAACATAACTGGTGT GGCCGGTTTC
+FR134                        47  1.64e-09 GTGCTTATTT TTATCTAAATTAACAGGTGA ACCCTCGTTG
+FR60                         37  1.64e-09 GTGCTTATTT TTATCTAAATTAACAGGTGA ACCCTCGTTG
+FR16                         34  1.64e-09 GTGCTTATTT TTATCTAAATTAACAGGTGA ACCCTCGTTG
+FR5                          35  1.64e-09 GTGCTTATTT TTATCTAAATTAACAGGTGA ACCCTCGTTG
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif TTATYTMAMTYAMCWGKTGW MEME-14 block diagrams
+--------------------------------------------------------------------------------
+SEQUENCE NAME            POSITION P-VALUE  MOTIF DIAGRAM
+-------------            ----------------  -------------
+FR122                             8.5e-11  70_[+14]_11
+FR104                             8.5e-11  39_[+14]_42
+FR57                              8.5e-11  37_[+14]_44
+FR29                              8.5e-11  36_[+14]_45
+FR6                               8.5e-11  38_[+14]_43
+FR141                               8e-10  34_[+14]_47
+FR101                               8e-10  24_[+14]_57
+FR50                                8e-10  25_[+14]_56
+FR134                             1.6e-09  46_[+14]_35
+FR60                              1.6e-09  36_[+14]_45
+FR16                              1.6e-09  33_[+14]_48
+FR5                               1.6e-09  34_[+14]_47
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif TTATYTMAMTYAMCWGKTGW MEME-14 in BLOCKS format
+--------------------------------------------------------------------------------
+BL   MOTIF TTATYTMAMTYAMCWGKTGW width=20 seqs=12
+FR122                    (   71) TTATTTCACTCACCTGTTGT  1 
+FR104                    (   40) TTATTTCACTCACCTGTTGT  1 
+FR57                     (   38) TTATTTCACTCACCTGTTGT  1 
+FR29                     (   37) TTATTTCACTCACCTGTTGT  1 
+FR6                      (   39) TTATTTCACTCACCTGTTGT  1 
+FR141                    (   35) TTATTGAACATAACTGGTGT  1 
+FR101                    (   25) TTATTGAACATAACTGGTGT  1 
+FR50                     (   26) TTATTGAACATAACTGGTGT  1 
+FR134                    (   47) TTATCTAAATTAACAGGTGA  1 
+FR60                     (   37) TTATCTAAATTAACAGGTGA  1 
+FR16                     (   34) TTATCTAAATTAACAGGTGA  1 
+FR5                      (   35) TTATCTAAATTAACAGGTGA  1 
+//
+
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif TTATYTMAMTYAMCWGKTGW MEME-14 position-specific scoring matrix
+--------------------------------------------------------------------------------
+log-odds matrix: alength= 4 w= 20 n= 16400 bayes= 10.0741 E= 2.1e-027 
+ -1023  -1023  -1023    169 
+ -1023  -1023  -1023    169 
+   179  -1023  -1023  -1023 
+ -1023  -1023  -1023    169 
+ -1023     71  -1023    111 
+ -1023  -1023     33    128 
+   101    104  -1023  -1023 
+   179  -1023  -1023  -1023 
+    20    171  -1023  -1023 
+   -21  -1023  -1023    128 
+ -1023    104  -1023     92 
+   179  -1023  -1023  -1023 
+   101    104  -1023  -1023 
+ -1023    230  -1023  -1023 
+    20  -1023  -1023    111 
+ -1023  -1023    233  -1023 
+ -1023  -1023    155     43 
+ -1023  -1023  -1023    169 
+ -1023  -1023    233  -1023 
+    20  -1023  -1023    111 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif TTATYTMAMTYAMCWGKTGW MEME-14 position-specific probability matrix
+--------------------------------------------------------------------------------
+letter-probability matrix: alength= 4 w= 20 nsites= 12 E= 2.1e-027 
+ 0.000000  0.000000  0.000000  1.000000 
+ 0.000000  0.000000  0.000000  1.000000 
+ 1.000000  0.000000  0.000000  0.000000 
+ 0.000000  0.000000  0.000000  1.000000 
+ 0.000000  0.333333  0.000000  0.666667 
+ 0.000000  0.000000  0.250000  0.750000 
+ 0.583333  0.416667  0.000000  0.000000 
+ 1.000000  0.000000  0.000000  0.000000 
+ 0.333333  0.666667  0.000000  0.000000 
+ 0.250000  0.000000  0.000000  0.750000 
+ 0.000000  0.416667  0.000000  0.583333 
+ 1.000000  0.000000  0.000000  0.000000 
+ 0.583333  0.416667  0.000000  0.000000 
+ 0.000000  1.000000  0.000000  0.000000 
+ 0.333333  0.000000  0.000000  0.666667 
+ 0.000000  0.000000  1.000000  0.000000 
+ 0.000000  0.000000  0.583333  0.416667 
+ 0.000000  0.000000  0.000000  1.000000 
+ 0.000000  0.000000  1.000000  0.000000 
+ 0.333333  0.000000  0.000000  0.666667 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif TTATYTMAMTYAMCWGKTGW MEME-14 regular expression
+--------------------------------------------------------------------------------
+TTAT[TC][TG][AC]A[CA][TA][TC]A[AC]C[TA]G[GT]TG[TA]
+--------------------------------------------------------------------------------
+
+
+
+
+Time 95.06 secs.
+
+********************************************************************************
+
+
+********************************************************************************
+MOTIF CAATSASRYGGASWTWKCMM MEME-15	width =  20  sites =  13  llr = 247  E-value = 5.3e-027
+********************************************************************************
+--------------------------------------------------------------------------------
+	Motif CAATSASRYGGASWTWKCMM MEME-15 Description
+--------------------------------------------------------------------------------
+Simplified        A  :aa::a:5:2:8:4:4::64
+pos.-specific     C  8:::5:425:::5::::a46
+probability       G  ::::5:6428a252::5:::
+matrix            T  2::a::::4::::5a65:::
+
+         bits    2.3           *      *  
+                 2.1           *      *  
+                 1.9  **  *    *      *  
+                 1.6 **** *   **   *  *  
+Relative         1.4 *******  ** * *  *  
+Entropy          1.2 *******  **** *  * *
+(27.4 bits)      0.9 *******  **** * ****
+                 0.7 ************* ******
+                 0.5 ********************
+                 0.2 ********************
+                 0.0 --------------------
+
+Multilevel           CAATGAGACGGACTTTGCAC
+consensus                C CGT   GA AT CA
+sequence                                 
+                                         
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif CAATSASRYGGASWTWKCMM MEME-15 sites sorted by position p-value
+--------------------------------------------------------------------------------
+Sequence name             Start   P-value                    Site      
+-------------             ----- ---------            --------------------
+FR146                        69  1.07e-10 CAAACCAAGT CAATCAGACGGAGTTTTCAC TTGATATACA
+FR132                        79  1.07e-10 CAAACCAAGT CAATCAGACGGAGTTTTCAC TTG       
+FR94                         76  1.07e-10 CAAACCAAGT CAATCAGACGGAGTTTTCAC TTGATA    
+FR86                         70  1.07e-10 CAAACCAAGT CAATCAGACGGAGTTTTCAC TTGATATACA
+FR81                         67  1.07e-10 CAAACCAAGT CAATCAGACGGAGTTTTCAC TTGATATACA
+FR73                         75  1.07e-10 CAAACCAAGT CAATCAGACGGAGTTTTCAC TTGATAT   
+FR187                        32  9.51e-10 CGAATTACAA CAATGACGTGGACATAGCCA ATAAACTGAA
+FR174                        15  9.51e-10 CGAATTACAA CAATGACGTGGACATAGCCA ATAAACTGAA
+FR99                          7  9.51e-10     TTACAA CAATGACGTGGACATAGCCA ATAAACTGAA
+FR41                         31  9.51e-10 CGAATTACAA CAATGACGTGGACATAGCCA ATAAACTGAA
+FR27                         30  9.51e-10 CGAATTACAA CAATGACGTGGACATAGCCA ATAAACTGAA
+FR180                        22  1.93e-08 CGTGAATTCA TAATGAGCGAGGCGTTGCAC AGTATTGGAA
+FR34                         21  1.93e-08 CGTGAATTCA TAATGAGCGAGGCGTTGCAC AGTATTGGAA
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif CAATSASRYGGASWTWKCMM MEME-15 block diagrams
+--------------------------------------------------------------------------------
+SEQUENCE NAME            POSITION P-VALUE  MOTIF DIAGRAM
+-------------            ----------------  -------------
+FR146                             1.1e-10  68_[+15]_13
+FR132                             1.1e-10  78_[+15]_3
+FR94                              1.1e-10  75_[+15]_6
+FR86                              1.1e-10  69_[+15]_12
+FR81                              1.1e-10  66_[+15]_15
+FR73                              1.1e-10  74_[+15]_7
+FR187                             9.5e-10  31_[+15]_50
+FR174                             9.5e-10  14_[+15]_67
+FR99                              9.5e-10  6_[+15]_75
+FR41                              9.5e-10  30_[+15]_51
+FR27                              9.5e-10  29_[+15]_52
+FR180                             1.9e-08  21_[+15]_60
+FR34                              1.9e-08  20_[+15]_61
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif CAATSASRYGGASWTWKCMM MEME-15 in BLOCKS format
+--------------------------------------------------------------------------------
+BL   MOTIF CAATSASRYGGASWTWKCMM width=20 seqs=13
+FR146                    (   69) CAATCAGACGGAGTTTTCAC  1 
+FR132                    (   79) CAATCAGACGGAGTTTTCAC  1 
+FR94                     (   76) CAATCAGACGGAGTTTTCAC  1 
+FR86                     (   70) CAATCAGACGGAGTTTTCAC  1 
+FR81                     (   67) CAATCAGACGGAGTTTTCAC  1 
+FR73                     (   75) CAATCAGACGGAGTTTTCAC  1 
+FR187                    (   32) CAATGACGTGGACATAGCCA  1 
+FR174                    (   15) CAATGACGTGGACATAGCCA  1 
+FR99                     (    7) CAATGACGTGGACATAGCCA  1 
+FR41                     (   31) CAATGACGTGGACATAGCCA  1 
+FR27                     (   30) CAATGACGTGGACATAGCCA  1 
+FR180                    (   22) TAATGAGCGAGGCGTTGCAC  1 
+FR34                     (   21) TAATGAGCGAGGCGTTGCAC  1 
+//
+
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif CAATSASRYGGASWTWKCMM MEME-15 position-specific scoring matrix
+--------------------------------------------------------------------------------
+log-odds matrix: alength= 4 w= 20 n= 16400 bayes= 8.24713 E= 5.3e-027 
+ -1035    206  -1035   -101 
+   179  -1035  -1035  -1035 
+   179  -1035  -1035  -1035 
+ -1035  -1035  -1035    169 
+ -1035    118    144  -1035 
+   179  -1035  -1035  -1035 
+ -1035     92    163  -1035 
+    67    -40     95  -1035 
+ -1035    118    -37     31 
+   -91  -1035    209  -1035 
+ -1035  -1035    233  -1035 
+   155  -1035    -37  -1035 
+ -1035    141    122  -1035 
+    41  -1035    -37     58 
+ -1035  -1035  -1035    169 
+    41  -1035  -1035     99 
+ -1035  -1035    144     58 
+ -1035    230  -1035  -1035 
+   109     92  -1035  -1035 
+    41    160  -1035  -1035 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif CAATSASRYGGASWTWKCMM MEME-15 position-specific probability matrix
+--------------------------------------------------------------------------------
+letter-probability matrix: alength= 4 w= 20 nsites= 13 E= 5.3e-027 
+ 0.000000  0.846154  0.000000  0.153846 
+ 1.000000  0.000000  0.000000  0.000000 
+ 1.000000  0.000000  0.000000  0.000000 
+ 0.000000  0.000000  0.000000  1.000000 
+ 0.000000  0.461538  0.538462  0.000000 
+ 1.000000  0.000000  0.000000  0.000000 
+ 0.000000  0.384615  0.615385  0.000000 
+ 0.461538  0.153846  0.384615  0.000000 
+ 0.000000  0.461538  0.153846  0.384615 
+ 0.153846  0.000000  0.846154  0.000000 
+ 0.000000  0.000000  1.000000  0.000000 
+ 0.846154  0.000000  0.153846  0.000000 
+ 0.000000  0.538462  0.461538  0.000000 
+ 0.384615  0.000000  0.153846  0.461538 
+ 0.000000  0.000000  0.000000  1.000000 
+ 0.384615  0.000000  0.000000  0.615385 
+ 0.000000  0.000000  0.538462  0.461538 
+ 0.000000  1.000000  0.000000  0.000000 
+ 0.615385  0.384615  0.000000  0.000000 
+ 0.384615  0.615385  0.000000  0.000000 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+	Motif CAATSASRYGGASWTWKCMM MEME-15 regular expression
+--------------------------------------------------------------------------------
+CAAT[GC]A[GC][AG][CT]GGA[CG][TA]T[TA][GT]C[AC][CA]
+--------------------------------------------------------------------------------
+
+
+
+
+Time 100.40 secs.
+
+********************************************************************************
+
+
+********************************************************************************
+SUMMARY OF MOTIFS
+********************************************************************************
+
+--------------------------------------------------------------------------------
+	Combined block diagrams: non-overlapping sites with p-value < 0.0001
+--------------------------------------------------------------------------------
+SEQUENCE NAME            COMBINED P-VALUE  MOTIF DIAGRAM
+-------------            ----------------  -------------
+FR1                              1.72e-06  40_[+9(3.49e-09)]_8_[+7(9.29e-09)]_\
+    13
+FR2                              1.28e-20  6_[+4(1.34e-07)]_1_[+3(2.41e-11)]_7_\
+    [+2(2.24e-11)]_4_[+1(7.72e-11)]_3
+FR3                              1.16e-05  13_[+13(6.17e-08)]_16_\
+    [+3(6.93e-09)]_32
+FR4                              4.42e-08  2_[+12(3.21e-07)]_5_[+2(2.86e-07)]_\
+    21_[+8(2.92e-08)]_18
+FR5                              4.29e-04  34_[+14(1.64e-09)]_47
+FR6                              1.66e-15  15_[+10(3.64e-08)]_3_\
+    [+14(8.54e-11)]_3_[+12(3.21e-07)]_5_[+2(2.86e-07)]
+FR7                              9.66e-06  13_[+2(2.86e-07)]_21_[+8(2.92e-08)]_\
+    27
+FR8                              3.52e-01  101
+FR9                              1.67e-01  21_[+13(1.02e-07)]_60
+FR10                             2.87e-02  48_[+10(4.25e-07)]_33
+FR11                             3.51e-10  18_[+2(1.07e-06)]_[+10(3.64e-08)]_\
+    [+9(1.44e-08)]_23
+FR12                             9.00e-14  18_[+1(1.48e-09)]_[+4(2.66e-10)]_16_\
+    [+7(1.87e-09)]_7
+FR13                             3.51e-10  19_[+2(1.07e-06)]_[+10(3.64e-08)]_\
+    [+9(1.44e-08)]_22
+FR14                             6.07e-02  15_[+6(9.55e-05)]_66
+FR15                             8.66e-08  5_[+6(6.03e-08)]_10_[+13(1.45e-07)]_\
+    5_[+2(5.59e-07)]_21
+FR16                             4.81e-04  33_[+14(1.64e-09)]_48
+FR17                             2.42e-06  57_[+6(6.91e-08)]_4_[+5(7.46e-11)]
+FR18                             7.31e-01  101
+FR19                             1.52e-05  16_[+2(2.86e-07)]_21_[+8(2.92e-08)]_\
+    24
+FR20                             1.37e-09  19_[+4(5.62e-08)]_12_[+2(4.07e-07)]_\
+    1_[+7(1.15e-08)]_9
+FR21                             1.37e-09  23_[+4(5.62e-08)]_12_[+2(4.07e-07)]_\
+    1_[+7(1.15e-08)]_5
+FR22                             3.79e-04  71_[+11(5.00e-09)]_10
+FR23                             4.42e-01  101
+FR24                             3.30e-06  15_[+1(2.75e-06)]_27_\
+    [+10(3.24e-07)]_19
+FR25                             1.37e-09  21_[+4(5.62e-08)]_12_[+2(4.07e-07)]_\
+    1_[+7(1.15e-08)]_7
+FR26                             1.16e-05  14_[+13(6.17e-08)]_16_\
+    [+3(6.93e-09)]_31
+FR27                             4.77e-08  29_[+15(9.51e-10)]_20_\
+    [+13(7.10e-09)]_12
+FR28                             1.53e-02  37_[+12(7.45e-07)]_49
+FR29                             3.30e-16  13_[+10(3.64e-08)]_3_\
+    [+14(8.54e-11)]_3_[+12(3.21e-07)]_5_[+2(2.86e-07)]_2
+FR30                             1.72e-06  38_[+9(3.49e-09)]_8_[+7(9.29e-09)]_\
+    15
+FR31                             1.00e-08  50_[+4(1.34e-07)]_1_[+3(2.41e-11)]_\
+    10
+FR32                             9.91e-01  101
+FR33                             2.14e-09  7_[+8(1.42e-07)]_6_[+9(1.07e-07)]_\
+    10_[+11(1.61e-09)]_18
+FR34                             4.77e-03  20_[+15(1.93e-08)]_61
+FR35                             4.25e-09  14_[+1(4.76e-07)]_3_[+4(4.29e-08)]_\
+    11_[+10(1.34e-08)]_13
+FR36                             1.31e-11  14_[+2(2.24e-11)]_4_[+1(7.72e-11)]_\
+    5_[+6(1.01e-06)]_18
+FR37                             4.05e-08  4_[+6(6.03e-08)]_10_[+13(1.45e-07)]_\
+    5_[+2(5.59e-07)]_22
+FR38                             1.32e-08  12_[+7(3.37e-08)]_10_[+1(4.76e-07)]_\
+    3_[+4(4.29e-08)]_16
+FR39                             3.35e-21  6_[+11(1.07e-12)]_3_[+8(1.16e-10)]_\
+    1_[+3(1.72e-09)]_9_[+6(2.27e-07)]_2
+FR40                             2.10e-05  16_[+13(6.17e-08)]_16_\
+    [+3(6.93e-09)]_29
+FR41                             4.77e-08  30_[+15(9.51e-10)]_20_\
+    [+13(7.10e-09)]_11
+FR42                             1.67e-01  22_[+13(1.02e-07)]_59
+FR43                             3.42e-13  7_[+1(1.48e-09)]_[+4(2.66e-10)]_16_\
+    [+7(1.87e-09)]_18
+FR44                             3.19e-01  101
+FR45                             4.31e-13  6_[+1(1.48e-09)]_[+4(2.66e-10)]_16_\
+    [+7(1.87e-09)]_19
+FR46                             4.25e-09  13_[+1(4.76e-07)]_3_[+4(4.29e-08)]_\
+    11_[+10(1.34e-08)]_14
+FR47                             9.62e-06  28_[+1(2.75e-06)]_27_\
+    [+10(3.24e-07)]_6
+FR48                             4.20e-01  101
+FR49                             4.07e-05  35_[+7(3.37e-08)]_10_[+1(4.76e-07)]_\
+    16
+FR50                             2.05e-04  25_[+14(7.99e-10)]_17_\
+    [+6(1.89e-06)]_19
+FR51                             2.16e-17  2_[+3(2.41e-11)]_7_[+2(2.24e-11)]_4_\
+    [+1(7.72e-11)]_5_[+6(1.01e-06)]_3
+FR52                             1.37e-09  22_[+4(5.62e-08)]_12_[+2(4.07e-07)]_\
+    1_[+7(1.15e-08)]_6
+FR53                             2.10e-05  20_[+13(6.17e-08)]_16_\
+    [+3(6.93e-09)]_25
+FR54                             1.08e-08  36_[+8(3.02e-09)]_12_[+5(1.19e-13)]_\
+    13
+FR55                             9.11e-03  101
+FR56                             1.67e-08  39_[+2(1.07e-06)]_[+10(3.64e-08)]_\
+    [+9(1.44e-08)]_2
+FR57                             3.30e-16  14_[+10(3.64e-08)]_3_\
+    [+14(8.54e-11)]_3_[+12(3.21e-07)]_5_[+2(2.86e-07)]_1
+FR58                             9.94e-01  101
+FR59                             1.52e-05  15_[+2(2.86e-07)]_21_[+8(2.92e-08)]_\
+    25
+FR60                             4.29e-04  36_[+14(1.64e-09)]_45
+FR61                             1.28e-20  5_[+4(1.34e-07)]_1_[+3(2.41e-11)]_7_\
+    [+2(2.24e-11)]_4_[+1(7.72e-11)]_4
+FR62                             3.62e-07  8_[+9(3.49e-09)]_8_[+7(9.29e-09)]_\
+    45
+FR63                             1.03e-09  14_[+10(6.73e-08)]_1_[+6(1.53e-08)]_\
+    17_[+1(1.44e-06)]_9
+FR64                             1.24e-12  12_[+8(1.16e-10)]_1_[+3(1.72e-09)]_\
+    9_[+6(2.27e-07)]_19
+FR65                             3.79e-04  68_[+11(5.00e-09)]_13
+FR66                             4.09e-15  14_[+3(2.41e-11)]_7_[+2(2.24e-11)]_\
+    4_[+1(7.72e-11)]_16
+FR67                             3.04e-06  32_[+10(6.73e-08)]_1_[+6(1.53e-08)]_\
+    28
+FR68                             1.35e-08  40_[+8(3.02e-09)]_12_[+5(1.19e-13)]_\
+    9
+FR69                             8.42e-01  101
+FR70                             3.64e-09  5_[+8(1.42e-07)]_6_[+9(1.07e-07)]_\
+    10_[+11(1.61e-09)]_20
+FR71                             3.62e-07  7_[+9(3.49e-09)]_8_[+7(9.29e-09)]_\
+    46
+FR72                             1.28e-20  3_[+4(1.34e-07)]_1_[+3(2.41e-11)]_7_\
+    [+2(2.24e-11)]_4_[+1(7.72e-11)]_6
+FR73                             2.96e-20  15_[+5(1.19e-13)]_[+12(1.55e-09)]_3_\
+    [+2(3.97e-08)]_1_[+15(1.07e-10)]_7
+FR74                             1.62e-01  52_[+6(9.05e-05)]_29
+FR75                             1.64e-01  101
+FR76                             1.59e-12  12_[+6(2.27e-07)]_7_[+1(1.48e-09)]_\
+    [+4(2.66e-10)]_22
+FR77                             1.31e-11  12_[+2(2.24e-11)]_4_[+1(7.72e-11)]_\
+    5_[+6(1.01e-06)]_20
+FR78                             7.64e-01  101
+FR79                             3.56e-10  5_[+6(6.91e-08)]_4_[+5(7.46e-11)]_\
+    22_[+8(2.14e-07)]_10
+FR80                             1.28e-20  7_[+4(1.34e-07)]_1_[+3(2.41e-11)]_7_\
+    [+2(2.24e-11)]_4_[+1(7.72e-11)]_2
+FR81                             3.05e-20  7_[+5(1.19e-13)]_[+12(1.55e-09)]_3_\
+    [+2(3.97e-08)]_1_[+15(1.07e-10)]_15
+FR82                             9.39e-05  13_[+6(1.53e-08)]_17_[+1(1.44e-06)]_\
+    31
+FR83                             1.24e-02  39_[+12(4.28e-07)]_47
+FR84                             5.32e-02  35_[+6(1.89e-06)]_46
+FR85                             7.72e-01  101
+FR86                             2.96e-20  10_[+5(1.19e-13)]_[+12(1.55e-09)]_3_\
+    [+2(3.97e-08)]_1_[+15(1.07e-10)]_12
+FR87                             1.22e-14  2_[+8(1.16e-10)]_1_[+3(1.72e-09)]_9_\
+    [+6(2.27e-07)]_7_[+1(1.48e-09)]_2
+FR88                             2.48e-04  27_[+12(4.28e-07)]_33_\
+    [+9(1.97e-07)]_6
+FR89                             1.37e-09  18_[+4(5.62e-08)]_12_[+2(4.07e-07)]_\
+    1_[+7(1.15e-08)]_10
+FR90                             3.04e-06  33_[+10(6.73e-08)]_1_[+6(1.53e-08)]_\
+    27
+FR91                             7.28e-14  22_[+1(1.48e-09)]_[+4(2.66e-10)]_16_\
+    [+7(1.87e-09)]_3
+FR92                             5.49e-07  11_[+9(3.49e-09)]_8_[+7(9.29e-09)]_\
+    42
+FR93                             3.64e-09  4_[+8(1.42e-07)]_6_[+9(1.07e-07)]_\
+    10_[+11(1.61e-09)]_21
+FR94                             2.96e-20  16_[+5(1.19e-13)]_[+12(1.55e-09)]_3_\
+    [+2(3.97e-08)]_1_[+15(1.07e-10)]_6
+FR95                             2.42e-06  54_[+6(6.91e-08)]_4_[+5(7.46e-11)]_\
+    3
+FR96                             1.48e-17  10_[+11(1.07e-12)]_3_[+8(1.16e-10)]_\
+    1_[+3(1.72e-09)]_6_[+1(7.02e-07)]_1
+FR97                             1.86e-08  34_[+2(1.07e-06)]_[+10(3.64e-08)]_\
+    [+9(1.44e-08)]_7
+FR98                             1.29e-10  8_[+6(6.91e-08)]_4_[+5(7.46e-11)]_\
+    22_[+8(2.14e-07)]_7
+FR99                             1.18e-08  6_[+15(9.51e-10)]_20_\
+    [+13(7.10e-09)]_35
+FR100                            9.14e-08  15_[+6(6.03e-08)]_10_\
+    [+13(1.45e-07)]_5_[+2(5.59e-07)]_11
+FR101                            2.05e-04  24_[+14(7.99e-10)]_17_\
+    [+6(1.89e-06)]_20
+FR102                            3.54e-01  101
+FR103                            1.43e-01  11_[+13(1.02e-07)]_70
+FR104                            4.79e-12  16_[+10(3.64e-08)]_3_\
+    [+14(8.54e-11)]_3_[+12(3.21e-07)]_24
+FR105                            3.79e-04  75_[+11(5.00e-09)]_6
+FR106                            7.69e-01  101
+FR107                            2.44e-04  30_[+12(4.28e-07)]_33_\
+    [+9(1.97e-07)]_3
+FR108                            3.51e-10  13_[+2(1.07e-06)]_[+10(3.64e-08)]_\
+    [+9(1.44e-08)]_28
+FR109                            3.56e-10  6_[+6(6.91e-08)]_4_[+5(7.46e-11)]_\
+    22_[+8(2.14e-07)]_9
+FR110                            8.31e-02  101
+FR111                            2.16e-17  3_[+3(2.41e-11)]_7_[+2(2.24e-11)]_4_\
+    [+1(7.72e-11)]_5_[+6(1.01e-06)]_2
+FR112                            4.69e-01  101
+FR113                            3.75e-15  4_[+3(1.72e-09)]_9_[+6(2.27e-07)]_7_\
+    [+1(1.48e-09)]_[+4(2.66e-10)]_1
+FR114                            7.07e-04  33_[+9(4.30e-08)]_25_[+6(9.55e-05)]_\
+    3
+FR115                            2.60e-13  27_[+8(3.02e-09)]_12_[+5(1.19e-13)]_\
+    [+12(1.55e-09)]_7
+FR116                            2.37e-01  25_[+13(1.02e-07)]_56
+FR117                            1.90e-12  25_[+6(2.27e-07)]_7_[+1(1.48e-09)]_\
+    [+4(2.66e-10)]_9
+FR118                            3.35e-21  5_[+11(1.07e-12)]_3_[+8(1.16e-10)]_\
+    1_[+3(1.72e-09)]_9_[+6(2.27e-07)]_3
+FR119                            8.36e-09  8_[+7(3.37e-08)]_10_[+1(4.76e-07)]_\
+    3_[+4(4.29e-08)]_20
+FR120                            1.48e-17  9_[+11(1.07e-12)]_3_[+8(1.16e-10)]_\
+    1_[+3(1.72e-09)]_6_[+1(7.02e-07)]_2
+FR121                            5.38e-01  101
+FR122                            3.08e-07  18_[+10(9.39e-05)]_9_\
+    [+10(3.64e-08)]_3_[+14(8.54e-11)]_11
+FR123                            1.31e-11  11_[+2(2.24e-11)]_4_[+1(7.72e-11)]_\
+    5_[+6(1.01e-06)]_21
+FR124                            2.99e-02  2_[+3(6.93e-09)]_79
+FR125                            6.00e-01  101
+FR126                            2.87e-02  46_[+10(4.25e-07)]_35
+FR127                            1.36e-05  18_[+4(4.29e-08)]_11_\
+    [+10(1.34e-08)]_32
+FR128                            3.60e-19  3_[+8(3.02e-09)]_12_[+5(1.19e-13)]_\
+    [+12(1.55e-09)]_3_[+2(3.97e-08)]_8
+FR129                            2.54e-02  74_[+6(6.03e-08)]_7
+FR130                            1.31e-14  12_[+4(1.34e-07)]_1_[+3(2.41e-11)]_\
+    7_[+2(2.24e-11)]_21
+FR131                            3.79e-01  101
+FR132                            3.46e-20  19_[+5(1.19e-13)]_[+12(1.55e-09)]_3_\
+    [+2(3.97e-08)]_1_[+15(1.07e-10)]_3
+FR133                            1.52e-20  9_[+4(1.34e-07)]_1_[+3(2.41e-11)]_7_\
+    [+2(2.24e-11)]_4_[+1(7.72e-11)]
+FR134                            5.02e-08  1_[+13(7.10e-09)]_25_\
+    [+14(1.64e-09)]_35
+FR135                            1.37e-09  17_[+4(5.62e-08)]_12_[+2(4.07e-07)]_\
+    1_[+7(1.15e-08)]_11
+FR136                            4.38e-02  40_[+12(7.45e-07)]_46
+FR137                            1.72e-06  39_[+9(3.49e-09)]_8_[+7(9.29e-09)]_\
+    14
+FR138                            9.62e-06  27_[+1(2.75e-06)]_27_\
+    [+10(3.24e-07)]_7
+FR139                            1.45e-09  17_[+8(1.42e-07)]_6_[+9(1.07e-07)]_\
+    10_[+11(1.61e-09)]_8
+FR140                            2.87e-02  43_[+10(4.25e-07)]_38
+FR141                            9.22e-05  34_[+14(7.99e-10)]_17_\
+    [+6(1.89e-06)]_10
+FR142                            3.50e-04  28_[+9(4.30e-08)]_25_[+6(9.55e-05)]_\
+    8
+FR143                            1.88e-03  27_[+13(2.99e-07)]_54
+FR144                            1.52e-05  19_[+2(2.86e-07)]_21_[+8(2.92e-08)]_\
+    21
+FR145                            4.07e-05  29_[+7(3.37e-08)]_10_[+1(4.76e-07)]_\
+    22
+FR146                            2.96e-20  9_[+5(1.19e-13)]_[+12(1.55e-09)]_3_\
+    [+2(3.97e-08)]_1_[+15(1.07e-10)]_13
+FR147                            1.28e-20  4_[+4(1.34e-07)]_1_[+3(2.41e-11)]_7_\
+    [+2(2.24e-11)]_4_[+1(7.72e-11)]_5
+FR148                            3.52e-07  9_[+9(3.49e-09)]_8_[+7(9.29e-09)]_\
+    44
+FR149                            2.15e-03  30_[+13(2.99e-07)]_51
+FR150                            2.93e-01  101
+FR151                            2.15e-12  21_[+6(2.27e-07)]_7_[+1(1.48e-09)]_\
+    [+4(2.66e-10)]_13
+FR152                            3.60e-19  7_[+8(3.02e-09)]_12_[+5(1.19e-13)]_\
+    [+12(1.55e-09)]_3_[+2(3.97e-08)]_4
+FR153                            5.55e-09  18_[+7(3.37e-08)]_10_[+1(4.76e-07)]_\
+    3_[+4(4.29e-08)]_10
+FR154                            3.35e-21  7_[+11(1.07e-12)]_3_[+8(1.16e-10)]_\
+    1_[+3(1.72e-09)]_9_[+6(2.27e-07)]_1
+FR155                            2.81e-09  11_[+3(1.72e-09)]_9_[+6(2.27e-07)]_\
+    7_[+1(1.48e-09)]_14
+FR156                            7.89e-01  101
+FR157                            8.66e-08  6_[+6(6.03e-08)]_10_[+13(1.45e-07)]_\
+    5_[+2(5.59e-07)]_20
+FR158                            9.25e-02  101
+FR159                            4.42e-01  101
+FR160                            7.80e-01  101
+FR161                            2.89e-15  [+3(1.72e-09)]_9_[+6(2.27e-07)]_7_\
+    [+1(1.48e-09)]_[+4(2.66e-10)]_5
+FR162                            1.25e-02  59_[+6(6.03e-08)]_22
+FR163                            5.98e-01  101
+FR164                            5.98e-10  20_[+2(1.07e-06)]_[+10(3.64e-08)]_\
+    [+9(1.44e-08)]_21
+FR165                            8.43e-01  101
+FR166                            1.31e-11  7_[+2(2.24e-11)]_4_[+1(7.72e-11)]_5_\
+    [+6(1.01e-06)]_25
+FR167                            9.87e-01  101
+FR168                            1.11e-08  26_[+7(3.37e-08)]_10_[+1(4.76e-07)]_\
+    3_[+4(4.29e-08)]_2
+FR169                            4.31e-13  3_[+1(1.48e-09)]_[+4(2.66e-10)]_16_\
+    [+7(1.87e-09)]_22
+FR170                            3.06e-01  101
+FR171                            9.39e-05  12_[+6(1.53e-08)]_17_[+1(1.44e-06)]_\
+    32
+FR172                            7.51e-01  101
+FR173                            8.66e-08  9_[+6(6.03e-08)]_10_[+13(1.45e-07)]_\
+    5_[+2(5.59e-07)]_17
+FR174                            1.90e-08  14_[+15(9.51e-10)]_20_\
+    [+13(7.10e-09)]_27
+FR175                            4.76e-15  13_[+3(2.41e-11)]_7_[+2(2.24e-11)]_\
+    4_[+1(7.72e-11)]_17
+FR176                            1.37e-05  7_[+1(2.75e-06)]_27_[+10(3.24e-07)]_\
+    27
+FR177                            3.35e-21  8_[+11(1.07e-12)]_3_[+8(1.16e-10)]_\
+    1_[+3(1.72e-09)]_9_[+6(2.27e-07)]
+FR178                            9.00e-14  20_[+1(1.48e-09)]_[+4(2.66e-10)]_16_\
+    [+7(1.87e-09)]_5
+FR179                            7.28e-14  23_[+1(1.48e-09)]_[+4(2.66e-10)]_16_\
+    [+7(1.87e-09)]_2
+FR180                            3.15e-03  21_[+15(1.93e-08)]_60
+FR181                            4.65e-01  101
+FR182                            1.31e-11  19_[+2(2.24e-11)]_4_[+1(7.72e-11)]_\
+    5_[+6(1.01e-06)]_13
+FR183                            1.59e-12  17_[+6(2.27e-07)]_7_[+1(1.48e-09)]_\
+    [+4(2.66e-10)]_17
+FR184                            5.53e-05  23_[+12(4.28e-07)]_33_\
+    [+9(1.97e-07)]_10
+FR185                            8.86e-10  17_[+10(6.73e-08)]_1_[+6(1.53e-08)]_\
+    17_[+1(1.44e-06)]_6
+FR186                            2.00e-09  19_[+1(4.76e-07)]_3_[+4(4.29e-08)]_\
+    11_[+10(1.34e-08)]_8
+FR187                            4.77e-08  31_[+15(9.51e-10)]_20_\
+    [+13(7.10e-09)]_10
+FR188                            1.71e-01  101
+FR189                            1.16e-01  53_[+6(9.05e-05)]_28
+FR190                            4.47e-02  81_[+6(6.91e-08)]
+FR191                            1.61e-03  2_[+9(1.97e-07)]_79
+FR192                            4.91e-01  101
+FR193                            1.81e-08  30_[+2(1.07e-06)]_[+10(3.64e-08)]_\
+    [+9(1.44e-08)]_11
+FR194                            7.27e-10  [+6(6.91e-08)]_4_[+5(7.46e-11)]_22_\
+    [+8(2.14e-07)]_15
+FR195                            6.60e-01  101
+FR196                            1.17e-14  33_[+4(1.34e-07)]_1_[+3(2.41e-11)]_\
+    7_[+2(2.24e-11)]
+FR197                            4.07e-15  11_[+3(2.41e-11)]_7_[+2(2.24e-11)]_\
+    4_[+1(7.72e-11)]_19
+FR198                            5.60e-02  78_[+6(6.91e-08)]_3
+FR199                            8.86e-10  21_[+10(6.73e-08)]_1_[+6(1.53e-08)]_\
+    17_[+1(1.44e-06)]_2
+FR200                            8.83e-01  101
+--------------------------------------------------------------------------------
+
+********************************************************************************
+
+
+********************************************************************************
+Stopped because requested number of motifs (15) found.
+********************************************************************************
+
+CPU: cbb408e85861
+
+********************************************************************************

@@ -154,6 +154,11 @@ div[data-testid="stVerticalBlock"] > div:has(> .stSubheader) { margin-top: 0; }
     background: #ede9fe; padding: 1px 6px; border-radius: 4px;
     font-size: .78rem; color: #5b21b6;
 }
+
+/* Hide file_uploader dropzone subtext (includes per-file size limit + extensions; limit is in .streamlit/config.toml). */
+[data-testid="stFileUploader"] [data-testid="stFileUploaderDropzoneInstructions"] {
+    display: none !important;
+}
 </style>
 """
 

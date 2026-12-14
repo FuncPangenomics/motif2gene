@@ -82,6 +82,53 @@ Final CSV: `TF_Closest_Genes_Report.csv`
 
 All outputs (SAM, BED, MEME, TOMTOM, reports) are downloadable as individual files or as a ZIP.
 
+### Output Folder Contents (Example: `YPETHANOL_top200_FR`)
+
+Each run creates one folder under your output root (for example: `dis_spring_pipeline-output-backup/YPETHANOL_top200_FR/`).
+
+Typical contents:
+
+```text
+YPETHANOL_top200_FR/
+├── run_summary.json
+├── TF_Closest_Genes_Report.csv
+├── integrated_report.txt
+├── tf_gene_mapping.txt
+├── _input_regions_count.txt
+├── aligned.sam
+├── aligned.bed
+├── nearest_genes.bed
+├── reference.bed
+├── meme_output/
+│   ├── meme.txt
+│   ├── meme.xml
+│   ├── meme.html
+│   ├── logo*.eps
+│   └── meme_stderr.log
+└── tomtom_output/
+    ├── tomtom.tsv
+    ├── tomtom.xml
+    ├── tomtom.html
+    └── tomtom_stderr.log
+```
+
+What these files represent:
+
+- `run_summary.json` — quick metrics for the run (for YPETHANOL: 200 input regions, 194 aligned, 15 motifs, 28 TF matches).
+- `TF_Closest_Genes_Report.csv` — final, analysis-ready TF-to-gene table (`TF_ID`, `TF_Name`, `Gene`, `Region_Count`).
+- `integrated_report.txt` — merged intermediate report combining motif hits, TF matches, and gene context.
+- `tf_gene_mapping.txt` — detailed text mapping from TFs to associated genes before final CSV formatting.
+- `_input_regions_count.txt` — number of input regions detected from the uploaded FASTA.
+- `aligned.sam` / `aligned.bed` — region alignment outputs (raw SAM and BED-converted intervals).
+- `reference.bed` — gene feature intervals extracted from the reference GFF/GFF3.
+- `nearest_genes.bed` — each aligned interval annotated with nearest/overlapping gene info.
+- `meme_output/` — motif discovery outputs from MEME (`meme.txt/xml/html`, motif logos).
+- `tomtom_output/` — motif-to-TF matching outputs from TOMTOM (`tomtom.tsv/xml/html`).
+
+Optional files:
+
+- `literature_report_curated.md` (or `literature_report.md`) may appear if you run the optional literature/citation workflow.
+
 ## Data Persistence
 
 All data is stored in Docker volumes and survives container restarts:

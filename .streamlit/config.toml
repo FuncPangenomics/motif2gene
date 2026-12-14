@@ -1,0 +1,4 @@
+# Streamlit defaults to maxUploadSize = 200 (MB), which appears under every file uploader.
+# Raise for large reference FASTA/GFF uploads. Value is megabytes.
+[server]
+maxUploadSize = 10240

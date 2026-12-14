@@ -33,8 +33,8 @@ def _load_summary_json(run_path: str) -> Optional[dict]:
         return json.load(f)
 
 
-def _load_results_csv(run_path: str) -> Optional[pd.DataFrame]:
-    p = os.path.join(run_path, "TF_Closest_Genes_Report.csv")
+def _load_results_csv(run_path: str, csv_name: str = "TF_Closest_Genes_Report.csv") -> Optional[pd.DataFrame]:
+    p = os.path.join(run_path, csv_name)
     if not os.path.isfile(p):
         return None
     df = pd.read_csv(p)
@@ -70,10 +70,17 @@ def _build_prompt(run_name: str, summary: Optional[dict], df: Optional[pd.DataFr
             lines.append(f"- top_genes: {', '.join(summary['top_genes'])}")
 
     if df is not None:
-        # Limit to top 20 rows by Region_Count to keep the prompt manageable.
+        # Limit to top 20 rows to keep the prompt manageable.
         lines.append("")
-        lines.append("Top TF–gene associations by Region_Count (CSV snippet):")
-        head = df.sort_values("Region_Count", ascending=False).head(20)
+        if "Region_Count" in df.columns:
+            lines.append("Top TF–gene associations by Region_Count (CSV snippet):")
+            head = df.sort_values("Region_Count", ascending=False).head(20)
+        elif "Hit_Count" in df.columns:
+            lines.append("Top associations by Hit_Count (CSV snippet):")
+            head = df.sort_values("Hit_Count", ascending=False).head(20)
+        else:
+            lines.append("Top associations (first 20 rows of CSV snippet):")
+            head = df.head(20)
         lines.append(head.to_csv(index=False))
 
     lines.append("")
@@ -500,7 +507,7 @@ def generate_literature_report(
     Returns (markdown_text, path_to_literature_report_md).
     """
     summary = _load_summary_json(run_path)
-    df = _load_results_csv(run_path)
+    df = _load_results_csv(run_path, "TF_Closest_Genes_Report.csv")
     prompt = _build_prompt(run_name, summary, df)
     text = call_llm(
         prompt,
@@ -588,6 +595,75 @@ def generate_literature_report(
         _save_citation_verification(run_path, verify_report_final)
 
     out_path = os.path.join(run_path, "literature_report.md")
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(text)
+    return text, out_path
+
+
+def generate_literature_report_for_csv(
+    run_path: str,
+    *,
+    run_name: str,
+    csv_name: str,
+    out_name: str,
+    endpoint: Optional[str] = None,
+    provider: str = "auto",
+    api_key: Optional[str] = None,
+    model: Optional[str] = None,
+    max_tokens: int = 2048,
+    temperature: float = 0.2,
+    verify_citations: bool = True,
+    hard_fail: bool = True,
+) -> Tuple[str, str]:
+    """
+    Generate literature report using a specified CSV file in the run directory.
+    """
+    summary = _load_summary_json(run_path)
+    df = _load_results_csv(run_path, csv_name)
+    prompt = _build_prompt(run_name, summary, df)
+    text = call_llm(
+        prompt,
+        provider=provider,
+        endpoint=endpoint,
+        model=model,
+        api_key=api_key,
+        max_tokens=max_tokens,
+        temperature=temperature,
+    )
+    # Keep parity with main literature path when requested.
+    if verify_citations and not _has_citations(text):
+        strict_prompt = (
+            prompt
+            + "\n\nIMPORTANT RETRY INSTRUCTION:\n"
+            + "Your previous answer lacked proper citations. Regenerate the full report and "
+            + "include inline [n] citations for claims plus a final '## References' section."
+        )
+        text_retry = call_llm(
+            strict_prompt,
+            provider=provider,
+            endpoint=endpoint,
+            model=model,
+            api_key=api_key,
+            max_tokens=max_tokens,
+            temperature=temperature,
+        )
+        if _has_citations(text_retry):
+            text = text_retry
+        elif hard_fail:
+            raise RuntimeError("Citation guardrail failed: missing inline citations/references.")
+
+    if verify_citations:
+        valid, verify_report = _run_citation_guardrail(text)
+        verify_name = out_name.replace(".md", "_citation_verification.md")
+        verify_path = os.path.join(run_path, verify_name)
+        with open(verify_path, "w", encoding="utf-8") as f:
+            f.write(verify_report)
+        if (not valid) and hard_fail:
+            raise RuntimeError(
+                f"Citation verification failed for {out_name}. See {verify_name}."
+            )
+
+    out_path = os.path.join(run_path, out_name)
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(text)
     return text, out_path

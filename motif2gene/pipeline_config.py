@@ -126,6 +126,26 @@ class PipelineConfig:
         return self.tomtom_tsv or os.path.join(self.tomtom_output_dir, "tomtom.tsv")
 
     @property
+    def fimo_output_dir(self) -> str:
+        return self.out("fimo_output")
+
+    @property
+    def fimo_tsv_path(self) -> str:
+        return os.path.join(self.fimo_output_dir, "fimo.tsv")
+
+    @property
+    def fimo_hits_bed_path(self) -> str:
+        return self.out("fimo_hits.bed")
+
+    @property
+    def fimo_nearest_genes_bed_path(self) -> str:
+        return self.out("fimo_nearest_genes.bed")
+
+    @property
+    def fimo_final_csv(self) -> str:
+        return self.out("FIMO_Closest_Genes_Report.csv")
+
+    @property
     def integrated_report(self) -> str:
         return self.out("integrated_report.txt")
 

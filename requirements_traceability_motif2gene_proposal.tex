@@ -1,0 +1,161 @@
+% Research proposal: RE-driven traceability for AI-assisted pipelines (Motif2Gene case study)
+% Compile: pdflatex (twice if cross-refs needed)
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+
+\title{\textbf{Requirements-Driven Traceability and Explainability for AI-Assisted Interpretation Pipelines: A Case Study Using Motif2Gene}}
+\author{ }
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Modern analytical pipelines combine many tools, data sources, and thresholds before producing conclusions. When generative AI is used to narrate results, outputs can appear authoritative yet lack clear provenance. This proposal reframes trustworthy interpretation as a \emph{Requirements Engineering} problem: specifying, modeling, and validating traceability and explainability requirements across artifacts and AI-generated text. We use the Motif2Gene genomics interpretation pipeline as a realistic case study while targeting a general class of multi-stage, AI-assisted systems. The work is scoped in minimum viable (backward traceability, run manifests, evidence bundles) versus stretch goals (forward impact analysis, rich visual analytics). Evaluation emphasizes trace coverage, reproducibility checks, and expert assessment of grounding for natural-language explanations.
+\end{abstract}
+
+\noindent\textbf{Keywords:} requirements engineering; requirements traceability; provenance; explainability; generative AI; scientific software; Motif2Gene.
+
+\section{Introduction and Motivation}
+
+Modern analytical pipelines often derive final conclusions through long chains of intermediate processing stages, external tools, and evolving databases. Users and reviewers need to know \emph{how} outputs were produced, \emph{which} intermediate artifacts support each claim, and \emph{how} changes at one stage propagate downstream. These needs intensify when generative AI is added as an interpretation layer: natural-language explanations can introduce unsupported assertions, obscure provenance, and complicate reproducibility unless explicit requirements constrain generation and link every statement to evidence~\cite{ji2023survey}.
+
+\textbf{Motif2Gene} serves as a concrete case study. It connects model-highlighted genomic regions to sequence motifs, transcription factor (TF) database matches, gene associations, and higher-level interpretive summaries; an optional open-source LLM module can produce human-readable narratives. The pipeline already emits structured outputs (e.g., merged tables and reports), but stronger end-to-end \emph{requirements} for traceability, provenance, and evidence grounding are needed so that trust, auditability, and reproducibility do not depend on informal reviewer judgment alone.
+
+This research proposes a \textbf{Requirements Engineering (RE) framework} for specifying, modeling, and validating traceability and explainability requirements in such multi-stage AI-assisted pipelines. Motif2Gene grounds the framework in real artifacts and stakeholders without making domain biology the primary research claim.
+
+\paragraph{Scope of ``explainability.''}
+We adopt \textbf{trace-based explainability}: an output is ``explained'' to the degree that required trace links exist from claims and narrative segments to identifiable pipeline artifacts, parameters, versions, and rules~\cite{gotel1994traceability}. This is distinct from \emph{model-internal} explainability (e.g., attribution maps inside a neural network), which Motif2Gene consumes as inputs but does not redefine here.
+
+\section{Problem Statement}
+
+Pipelines evolve as tools, motif databases, annotation releases, thresholds, and mapping rules change. Without explicit requirements for traceability and provenance, stakeholders struggle to answer:
+\begin{itemize}[noitemsep]
+  \item Which upstream artifacts support a given final claim?
+  \item Which intermediate results grounded a particular generated explanation?
+  \item How do final outputs change when databases, parameters, or prompts are updated?
+  \item Can a prior result be reproduced exactly from recorded configurations and artifacts?
+\end{itemize}
+
+Large language models amplify the risk: fluent text can mask weak or missing evidence~\cite{ji2023survey}. Prior informal requirements for this setting include evidence-backed generation, provenance linking, citation or retrieval discipline, explicit uncertainty, and reproducibility under fixed inputs and configuration.
+
+The \textbf{core research problem} is therefore twofold: (1)~how to \emph{define} requirements that mandate trustworthy traceability and trace-based explainability across all artifacts and AI outputs; and (2)~how to \emph{operationalize} them for change impact analysis and validation.
+
+\section{Research Objectives}
+
+This study aims to:
+\begin{enumerate}[noitemsep]
+  \item Elicit and define traceability, provenance, trace-based explainability, and reproducibility requirements for AI-assisted interpretation pipelines.
+  \item Develop a requirements model relating source inputs, intermediate artifacts, derived claims, version metadata, and LLM-generated explanations.
+  \item Design a traceability framework that supports evidence-grounded interpretation and, where feasible, change impact analysis.
+  \item Evaluate whether explicit, RE-driven traceability improves auditability, reproducibility, and stakeholder trust in pipeline and LLM outputs.
+\end{enumerate}
+
+\section{Research Questions}
+
+\begin{description}[style=unboxed, leftmargin=0cm, font=\normalfont\bfseries]
+  \item[RQ1] What requirements are necessary to support end-to-end traceability in AI-assisted interpretation pipelines?
+  \item[RQ2] How can requirements models represent relationships among source artifacts, intermediate outputs, final claims, and natural-language explanations?
+  \item[RQ3] How does requirements-driven traceability support change impact analysis when tools, parameters, annotations, or prompts are modified?
+  \item[RQ4] To what extent does explicit traceability improve the trustworthiness and reproducibility of LLM-assisted explanations?
+\end{description}
+
+\section{Related Work}
+
+\textbf{Requirements traceability} links requirements and development artifacts to support verification, maintenance, and impact analysis~\cite{gotel1994traceability,winkler2010traceability}. Scientific workflows add \textbf{provenance} models (e.g., lineage of data products)~\cite{freire2008provenance}; our focus combines RE-style trace links with run-level manifests suitable for computational reproducibility. \textbf{Grounding and safety} for LLM outputs in high-stakes settings motivate retrieval, citation, and structured evidence constraints~\cite{ji2023survey}; we treat those as \emph{requirements} on the interpretation layer rather than as ad hoc implementation choices.
+
+\section{Proposed Approach}
+
+The framework treats Motif2Gene as an \textbf{instantiating case study} for RE analysis: identify pipeline artifacts, specify traceability requirements between them, and define explainability constraints for AI-generated outputs. Work is staged so that a defensible core can be completed before optional extensions.
+
+\subsection{Minimum viable scope (MVP)}
+\begin{itemize}[noitemsep]
+  \item \textbf{Backward traceability:} every user-visible claim and each LLM segment (or sentence) is linked to an \emph{evidence bundle} referencing regions, alignments, motif outputs, TF matches, gene mapping decisions, and scores or thresholds.
+  \item \textbf{Run manifest:} tool names and versions, parameter sets, input checksums, database releases (e.g., motif library, annotation), and LLM model identifier and prompt template version.
+  \item \textbf{Requirements model:} typed artifacts and allowed trace link types; consistency rules (e.g., no orphan explanations).
+\end{itemize}
+
+\subsection{Stretch goals}
+\begin{itemize}[noitemsep]
+  \item \textbf{Forward impact analysis:} given a change event (new JASPAR release, GFF update, threshold change), identify affected downstream artifacts and explanations.
+  \item \textbf{Visual analytics for RE:} dashboards for trace coverage, missing links, and impact paths (artifact graphs, claim-to-source maps).
+\end{itemize}
+
+\subsection{Requirements elicitation}
+Stakeholders include pipeline developers and maintainers, primary researchers interpreting results, and secondary reviewers validating or reproducing findings. Elicitation targets traceability expectations, uncertainty reporting, provenance visibility, and constraints on generative outputs. Representative use cases include: retrieving the full evidence chain for a TF--phenotype association; assessing impact after updating annotations or databases; verifying exact reproducibility from a manifest.
+
+\subsection{Requirements modeling}
+The model will represent source inputs, intermediate processing artifacts, derived claims, metadata and version information, and LLM outputs. Required trace links ensure that explanations and claims are not accepted without backing artifacts and configuration records. The model can align with existing structured outputs (e.g., merged CSV/JSON) extended by stable identifiers and manifest schemas.
+
+\subsection{Requirements analysis}
+Analyze requirements for \textbf{completeness} (are all explanation paths covered?), \textbf{consistency} (do trace rules contradict pipeline behavior?), and \textbf{enforceability} (can violations be detected automatically or in review?). Pay special attention to weakly grounded AI outputs and missing links across tool boundaries.
+
+\subsection{Traceability and impact analysis}
+Support tracing from final outputs to upstream artifacts (backward) and, in the stretch phase, from changed inputs or parameters to affected downstream products (forward), to answer RQ3.
+
+\subsection{Visualization}
+Prototype views aligned with \textbf{requirements visualization} and \textbf{visual analytics for RE}: artifact dependency graphs, evidence chains, claim-to-source trace maps, and (stretch) impact paths after configuration or data updates.
+
+\section{Evaluation Plan (addressing RQ4 and overall objectives)}
+
+Evaluation will combine \textbf{structural} and \textbf{human-centered} measures:
+\begin{itemize}[noitemsep]
+  \item \textbf{Trace coverage:} fraction of LLM sentences (or structured bullets) with valid links to evidence-bundle identifiers; count of orphan claims.
+  \item \textbf{Reproducibility:} ability to regenerate comparable structured outputs from manifest and archived artifacts under fixed configuration.
+  \item \textbf{Expert review:} small panel rates grounding and auditability of narratives with versus without enforced trace schemas (within-subjects or A/B on anonymized excerpts).
+  \item \textbf{Change scenarios:} scripted updates (e.g., annotation or database version) and measurement of which downstream artifacts and explanations require invalidation or relinking.
+\end{itemize}
+
+\section{Expected Contributions}
+
+\begin{itemize}[noitemsep]
+  \item A \textbf{requirements-driven framework} for end-to-end traceability in AI-assisted analytical pipelines.
+  \item A \textbf{requirements model} linking sources, intermediates, claims, and LLM explanations via typed trace links.
+  \item A \textbf{change impact analysis} approach (MVP: manual/query-based; stretch: automated propagation).
+  \item A \textbf{visual traceability} direction (graphs, evidence chains, coverage views) for stakeholder communication.
+  \item A \textbf{Motif2Gene case study} showing how RE methods can improve trust, auditability, and reproducibility in a realistic scientific software setting.
+\end{itemize}
+
+\section{Positioning within Requirements Engineering}
+
+This proposal is grounded in standard RE activities: \textbf{elicitation} (stakeholder needs), \textbf{modeling} (artifacts and traces), \textbf{analysis} (completeness and consistency), \textbf{traceability} (end-to-end evidence linkage), \textbf{requirements visualization} and \textbf{visual analytics for RE} (trace and impact views), and \textbf{GenAI for RE} in the sense of \emph{governed} generative outputs constrained by traceable evidence---not as unconstrained automation of requirements authoring. It also connects to \textbf{emerging trends}: trustworthy AI, provenance, and explainability as first-class quality requirements for software-intensive science.
+
+\section{GenAI for RE: Clarification}
+
+Course topics sometimes distinguish (i)~using GenAI to \emph{support} RE tasks (e.g., draft requirements from interviews) from (ii)~imposing RE discipline \emph{on} GenAI outputs. This work emphasizes \textbf{(ii)}: the LLM is not a source of truth but a natural-language layer whose outputs must satisfy traceability and grounding requirements. Optional future work could explore (i) in a separate, clearly bounded sub-study.
+
+\section{Conclusion}
+
+The proposal reframes Motif2Gene as a \textbf{case study} for a broader RE question: how to define and enforce end-to-end traceability and trace-based explainability in AI-assisted pipelines. By combining requirements modeling, traceability, impact analysis, visualization, and controlled generative interpretation---with explicit MVP/stretch scoping and an evaluation plan---the work aims to show how RE practice can improve trustworthiness and reproducibility in complex modern systems.
+
+\bibliographystyle{plainnat}
+\begin{thebibliography}{99}
+
+\bibitem[G{\"o}tel and Finkelstein(1994)]{gotel1994traceability}
+Orlena~C. G{\"o}tel and Anthony~C.~W. Finkelstein.
+\newblock An analysis of the requirements traceability problem.
+\newblock In \emph{Proceedings of the IEEE International Conference on Requirements Engineering (RE)}, pages 94--101, 1994.
+
+\bibitem[Winkler and von Pilgrim(2010)]{winkler2010traceability}
+J{\"o}rg Winkler and Jens von Pilgrim.
+\newblock A survey of traceability in requirements engineering and model-driven development.
+\newblock \emph{Software \& Systems Modeling}, 9(4):529--565, 2010.
+
+\bibitem[Freire et~al.(2008)]{freire2008provenance}
+Juliana Freire, David Koop, Emanuele Santos, and Cl{\'a}udio~T. Silva.
+\newblock Provenance for computational tasks: A survey.
+\newblock \emph{Computing in Science \& Engineering}, 10(3):11--21, 2008.
+
+\bibitem[Ji et~al.(2023)]{ji2023survey}
+Ziwei Ji, Nayeon Lee, Rita Frieske, Tiezheng Yu, Dan Su, Yan Xu, Etsuko Ishii, Ye~Jin Bang, Andrea Madotto, and Pascale Fung.
+\newblock Survey of hallucination in natural language generation.
+\newblock \emph{ACM Computing Surveys}, 55(12):248:1--248:38, 2023.
+
+\end{thebibliography}
+
+\end{document}

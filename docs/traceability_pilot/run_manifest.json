@@ -1,0 +1,36 @@
+{
+  "run_id": "RUN-YPETHANOL_top200_FR-001",
+  "analysis_name": "YPETHANOL_top200_FR",
+  "generated_utc": "2026-05-01T00:53:37.702450+00:00",
+  "source_run_directory": "C:\\Users\\sriha\\OneDrive\\Documents\\DIS_SPRING\\pipeline_output\\YPETHANOL_top200_FR",
+  "input_checksums_sha256": {
+    "run_summary.json": "41b52e4a69b51b4a35fcf9ac4a41aaf82b49a93b21ded10c3de6e60f9e746c95",
+    "TF_Closest_Genes_Report.csv": "cfd5e8d9c8527e6a8e828d42b7b489ac757f01e69171a4c5ef1d3ca20f9ec0c8",
+    "aligned.bed": "3693546dafb79d285d7da8ba960f4bdbdf1deac7016657c1c3d4dc5f8670b0d4",
+    "nearest_genes.bed": "062d3bbb1f7d7081caa03b8d93043cc08e0e412697ef9863eaf9aee56988483e",
+    "tomtom_output/tomtom.tsv": "104e70f86edf2fb263cd156e2d4b54fee0d8c9b919cdbe33850b1d8a572c0d60",
+    "meme_output/meme.txt": "631148128d25d3949030741eb844eb7922dd991c77a536f589461919ee72965f"
+  },
+  "tools": {
+    "bowtie2": "system package (see Docker image)",
+    "meme_suite": "5.5.5",
+    "python": "3.11 (container)"
+  },
+  "reference": {
+    "assembly": "S. cerevisiae S288C reference (project default)",
+    "gff_label": "user GFF as configured for batch",
+    "motif_database": "JASPAR CORE fungi 2024 (MEME format)"
+  },
+  "configuration": {
+    "run_mode": "full"
+  },
+  "outputs": {
+    "run_summary": "run_summary.json",
+    "tf_gene_report": "TF_Closest_Genes_Report.csv",
+    "aligned_bed": "aligned.bed",
+    "nearest_genes_bed": "nearest_genes.bed",
+    "meme_txt": "meme_output/meme.txt",
+    "tomtom_tsv": "tomtom_output/tomtom.tsv"
+  },
+  "llm": null
+}

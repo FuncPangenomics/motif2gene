@@ -1,0 +1,13 @@
+# Expected layout under /home/tvemuri/Motif2Gene (project root)
+
+data/
+  input/
+    regions/              # YPETHANOL_top200_FR.fa, random_baseline/*.fa
+    frs/                  # optional: BIBM FRs/*.fa for random_regions_fasta.py
+  references/
+    Yeast/
+      reference.fasta
+      annotations.gff
+      meta.json           # optional; pipeline loads chrom_mapping from here
+  output/                 # pipeline run folders (created automatically)
+  jaspar/                 # optional user uploads; bundled JASPAR is in the image

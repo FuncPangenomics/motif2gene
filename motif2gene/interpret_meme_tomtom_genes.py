@@ -29,7 +29,8 @@ def parse_meme_txt(meme_file):
                 consensus_seq, motif_id = parts[1], parts[2]
                 mw = re.search(r'width\s*=\s*(\d+)', line)
                 ms = re.search(r'sites\s*=\s*(\d+)', line)
-                me = re.search(r'E-value\s*=\s*([\d.e-]+)', line)
+                # MEME may use scientific notation with e+ or e- (e.g. 1.8e+125)
+                me = re.search(r'E-value\s*=\s*([\d.eE+\-]+)', line)
                 width = int(mw.group(1)) if mw else None
                 sites = int(ms.group(1)) if ms else None
                 e_value = float(me.group(1)) if me else None

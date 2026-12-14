@@ -1,0 +1,75 @@
+{
+  "n_sets": 500,
+  "files_copied": 3500,
+  "kept_basenames": [
+    "run_summary.json",
+    "TF_Closest_Genes_Report.csv",
+    "tf_gene_mapping.txt",
+    "FIMO_Q001_Closest_Genes_Report.csv",
+    "FIMO_Q001_Hit_Level_Report.csv",
+    "integrated_report.txt",
+    "nearest_genes.bed"
+  ],
+  "aligned": {
+    "mean": 200,
+    "median": 200.0,
+    "min": 200,
+    "max": 200,
+    "nonzero": 500
+  },
+  "overlap": {
+    "mean": 153.32,
+    "median": 153.0,
+    "min": 136,
+    "max": 172,
+    "nonzero": 500
+  },
+  "motifs": {
+    "mean": 0.856,
+    "median": 0.0,
+    "min": 0,
+    "max": 7,
+    "nonzero": 237
+  },
+  "tf_matches": {
+    "mean": 0.938,
+    "median": 0.0,
+    "min": 0,
+    "max": 28,
+    "nonzero": 116
+  },
+  "fimo_hits": {
+    "mean": 0.902,
+    "median": 1.0,
+    "min": 0,
+    "max": 7,
+    "nonzero": 285
+  },
+  "fimo_unique_motifs": {
+    "mean": 0.816,
+    "median": 1.0,
+    "min": 0,
+    "max": 4,
+    "nonzero": 285
+  },
+  "tf_ge_60": 0,
+  "tf_ge_30": 0,
+  "fimo_ge_30": 0,
+  "fimo_ge_2": 112,
+  "emp_p_ethanol_tf_ge_60": 0.001996007984031936,
+  "emp_p_acetate_tf_ge_30": 0.001996007984031936,
+  "emp_p_ethanol_fimo_ge_30": 0.001996007984031936,
+  "emp_p_acetate_fimo_ge_2": 0.22554890219560877,
+  "model_ypethanol": {
+    "aligned": 194,
+    "overlap": 165,
+    "tf": 60,
+    "fimo_hits": 30
+  },
+  "model_ypacetate": {
+    "aligned": 196,
+    "overlap": 154,
+    "tf": 30,
+    "fimo_hits": 2
+  }
+}

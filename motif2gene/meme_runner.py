@@ -8,6 +8,7 @@ import os
 import shutil
 import subprocess
 import sys
+from typing import Optional
 
 
 def _find_executable(name):
@@ -20,17 +21,29 @@ def _find_executable(name):
     )
 
 
-def run_meme(regions_fasta, output_dir, nmotifs=15, minw=6, maxw=20):
+def _resolved_nmotifs(explicit: Optional[int]) -> int:
+    """MEME requires `-nmotifs`; omitting it defaults to 1 motif in MEME 5.x."""
+    if explicit is not None:
+        return max(1, explicit)
+    raw = (os.environ.get("MEME_NMOTIFS") or "15").strip()
+    try:
+        return max(1, int(raw))
+    except ValueError:
+        return 15
+
+
+def run_meme(regions_fasta, output_dir, nmotifs: Optional[int] = None, minw=6, maxw=20):
     """Run MEME motif discovery.
 
     Parameters
     ----------
     regions_fasta : str  – input FASTA with important regions
     output_dir : str     – MEME output directory (will be created)
-    nmotifs : int        – number of motifs to find
+    nmotifs : int, optional – max motifs (`-nmotifs`); if None, uses env MEME_NMOTIFS or 15
     minw, maxw : int     – min/max motif width
     """
     exe = _find_executable("meme")
+    cap = _resolved_nmotifs(nmotifs)
 
     # Always use -oc (overwrite-create) to avoid "directory exists" errors
     cmd = [
@@ -38,7 +51,7 @@ def run_meme(regions_fasta, output_dir, nmotifs=15, minw=6, maxw=20):
         regions_fasta,
         "-dna",
         "-mod", "zoops",
-        "-nmotifs", str(nmotifs),
+        "-nmotifs", str(cap),
         "-minw", str(minw),
         "-maxw", str(maxw),
         "-oc", output_dir,
@@ -156,6 +169,57 @@ def run_tomtom(meme_xml, jaspar_db, output_dir):
     print(f"[tomtom] Done. Output in {output_dir}")
 
 
+def run_fimo(regions_fasta, jaspar_db, output_dir, q_threshold=0.01):
+    """Run FIMO against a motif database and write hits to output_dir."""
+    exe = _find_executable("fimo")
+    os.makedirs(output_dir, exist_ok=True)
+
+    if jaspar_db is None:
+        jaspar_db = os.environ.get("JASPAR_DB")
+    if jaspar_db is None or not os.path.isfile(jaspar_db):
+        raise FileNotFoundError(
+            "No JASPAR database found for FIMO. Provide --jaspar-db or set JASPAR_DB."
+        )
+
+    cmd = [
+        exe,
+        "--oc", output_dir,
+        "--thresh", str(q_threshold),
+        "--qv-thresh",
+        jaspar_db,
+        regions_fasta,
+    ]
+    print(f"[fimo] {' '.join(cmd)}")
+    result = subprocess.run(cmd, capture_output=True, text=True)
+
+    log_path = os.path.join(output_dir, "fimo_stderr.log")
+    try:
+        with open(log_path, "w", encoding="utf-8") as f:
+            f.write(result.stderr or "")
+    except OSError:
+        pass
+
+    fimo_tsv = os.path.join(output_dir, "fimo.tsv")
+    if result.returncode != 0:
+        if os.path.isfile(fimo_tsv):
+            stderr_lines = (result.stderr or "").strip().splitlines()
+            tail = "\n".join(stderr_lines[-5:]) if stderr_lines else "(no stderr)"
+            print(
+                f"[fimo] WARNING: fimo exited with code {result.returncode} "
+                f"but produced output files. Continuing.\n"
+                f"  Last stderr lines:\n{tail}"
+            )
+        else:
+            stderr_lines = (result.stderr or "").strip().splitlines()
+            tail = "\n".join(stderr_lines[-20:]) if stderr_lines else "(no stderr)"
+            raise RuntimeError(
+                f"fimo failed (exit {result.returncode}). "
+                f"Full log: {log_path}\n"
+                f"Last stderr lines:\n{tail}"
+            )
+    print(f"[fimo] Done. Output in {output_dir}")
+
+
 # --- Standalone CLI ---------------------------------------------------------
 if __name__ == "__main__":
     import argparse
@@ -166,18 +230,31 @@ if __name__ == "__main__":
     m = sub.add_parser("meme", help="Run MEME")
     m.add_argument("--fasta", required=True)
     m.add_argument("--output-dir", required=True)
-    m.add_argument("--nmotifs", type=int, default=15)
+    m.add_argument(
+        "--nmotifs",
+        type=int,
+        default=None,
+        help="Max motifs (-nmotifs). Omit to use MEME_NMOTIFS env or 15.",
+    )
 
     t = sub.add_parser("tomtom", help="Run TOMTOM")
     t.add_argument("--meme-xml", required=True)
     t.add_argument("--jaspar-db", default=None)
     t.add_argument("--output-dir", required=True)
 
+    f = sub.add_parser("fimo", help="Run FIMO")
+    f.add_argument("--fasta", required=True)
+    f.add_argument("--jaspar-db", default=None)
+    f.add_argument("--output-dir", required=True)
+    f.add_argument("--q-threshold", type=float, default=0.01)
+
     args = ap.parse_args()
     if args.command == "meme":
         run_meme(args.fasta, args.output_dir, nmotifs=args.nmotifs)
     elif args.command == "tomtom":
         run_tomtom(args.meme_xml, args.jaspar_db, args.output_dir)
+    elif args.command == "fimo":
+        run_fimo(args.fasta, args.jaspar_db, args.output_dir, q_threshold=args.q_threshold)
     else:
         ap.print_help()
         sys.exit(1)

@@ -1,0 +1,560 @@
+%% Requirements-Driven Traceability and Explainability for AI-Assisted
+%% Interpretation Pipelines: A Case Study Using Motif2Gene
+%% Target: IEEE conference, 8--10 pages (two column). Requires IEEEtran.cls (TeX Live / MiKTeX).
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage{url}
+\usepackage{makecell}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric}
+
+\hypersetup{pdftitle={RE Traceability for AI-Assisted Pipelines: Motif2Gene}}
+
+\begin{document}
+
+\title{Requirements-Driven Traceability and Explainability for AI-Assisted Interpretation Pipelines: A Case Study Using Motif2Gene}
+
+\author{\IEEEauthorblockN{Tejaswi Vemuri}
+\IEEEauthorblockA{\textit{School of Computing, University of North Florida}\\
+Jacksonville, FL, USA \\
+n00968063@unf.edu}}
+
+\maketitle
+
+\begin{abstract}
+Modern AI-assisted scientific pipelines combine machine-learning outputs, external tools, curated databases, configurable thresholds, and optional LLM-generated narratives. However, final interpretations are difficult to audit when intermediate artifacts, parameters, versions, and generated explanations are not explicitly linked. This paper treats traceability and trace-based explainability as \emph{Requirements Engineering} obligations for scientific interpretation pipelines. We define a framework of typed artifacts, trace links, run manifests, evidence bundles, validation reports, and consistency rules that constrain generated explanations. We instantiate the framework in \emph{Motif2Gene}, a genomics interpretation pipeline that maps model-highlighted regions to motifs, transcription-factor matches, nearby genes, and optional LLM summaries. In a pilot on an archived yeast run (\texttt{YPETHANOL\_top200\_FR}), we generated \texttt{run\_manifest.json}, \texttt{evidence\_bundles.json}, and \texttt{trace\_validation\_report.json} for the $512$ aggregated TF--gene rows in \texttt{TF\_Closest\_Genes\_Report.csv}. The pilot achieved complete claim-to-bundle linkage for that artifact class in this run, compared with no explicit claim-to-bundle records in the existing baseline. We give a concrete walkthrough from region FR54 to claim \texttt{C001} and a \emph{preliminary} before/after LLM narrative illustration (not a formal user study). The contribution is RE-centric and supported by a small implemented pilot, not a new biological discovery.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Requirements engineering, requirements traceability, provenance, explainability, generative AI, scientific software, Motif2Gene.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Scientific and analytical software increasingly chains heterogeneous tools and data sources. Users must answer questions that are fundamentally \emph{requirements-level}: which inputs and intermediate results support a published claim; which tool versions and parameters were in effect; how outputs change when annotations or motif libraries are updated; and whether a past analysis can be reproduced exactly. When LLMs narrate pipeline results, fluent text can obscure missing evidence or overstate certainty~\cite{ji2023hallucination}, amplifying the need for explicit, checkable links from narrative segments to structured artifacts.
+
+This paper reframes the problem in \textbf{Requirements Engineering (RE)} terms. We distinguish \textbf{trace-based explainability}---each claim or generated sentence must be traceable to identifiable artifacts, parameters, versions, and rules---from \textbf{model-internal explainability} (e.g., neural attribution maps), which may \emph{feed} a pipeline but does not replace end-to-end trace requirements on interpretation outputs.
+
+We use \textbf{Motif2Gene} as a realistic case study: a Dockerized pipeline with a Streamlit UI and CLI that aligns user-supplied important genomic regions to a reference genome, maps intervals to nearest or overlapping genes from GFF annotations, discovers motifs (MEME), matches motifs to TF profiles (TOMTOM against databases such as JASPAR), merges evidence into CSV/JSON reports, and optionally invokes an LLM literature module. The biology motivates multi-stage coupling; the \emph{research contribution} is a reusable RE framework for similar AI-assisted interpretation systems. Although Motif2Gene is biological in content, the traceability problem is \textbf{architectural and requirements-driven}: heterogeneous artifacts must connect to claims in ways that can be validated independently of domain expertise in every detail.
+
+We argue that trust in such pipelines is not only a model-performance issue but also a \textbf{requirements-compliance} issue: a published interpretation claim should be acceptable only if it satisfies explicit traceability, reproducibility, and evidence-grounding requirements that can be checked against recorded artifacts.
+
+\textbf{Contributions:} (1)~We characterize traceability and trace-based explainability gaps in AI-assisted scientific pipelines. (2)~We define a typed artifact model, trace-link vocabulary, run manifest schema, evidence-bundle schema, consistency rules, and a tabular \textbf{requirements specification}. (3)~We map the framework onto Motif2Gene and evaluate it through a small \textbf{implemented pilot} (manifests, bundles, validation metrics, concrete walkthrough, preliminary LLM illustration). (4)~We expand related work and position trace-based explainability against model-internal XAI and workflow provenance.
+
+\section{Background and Motif2Gene Case Study}
+\subsection{Pipeline overview}
+Motif2Gene is organism-agnostic: users provide a FASTA of important regions (often from an upstream ML attribution step), a reference genome FASTA, and a GFF/GFF3 annotation~\cite{langmead2012,bailey2015,castro2024}. Typical processing includes: conversion of gene features from GFF to BED; Bowtie2 alignment of regions to the reference; conversion of SAM to BED; nearest (and overlapping) gene assignment with optional chromosome name harmonization; MEME motif discovery on relevant sequences; TOMTOM comparison of discovered motifs to a user-selected MEME-format motif database (default JASPAR CORE fungi in the reference deployment); integration of motif hits, TF assignments, and gene context; and generation of integrated tables and summaries. A Streamlit web UI and a CLI entry point share the same orchestration core, improving reproducibility through fixed container images and recorded paths.
+
+For \textbf{traceability}, each tool matters because it produces a distinct artifact class whose version and parameters must be linkable to downstream claims: \textbf{Bowtie2} yields alignment coordinates (SAM/BED) that anchor regions on a specific assembly; \textbf{MEME} yields motif models and site lists; \textbf{TOMTOM} yields scored TF-profile hits against a named database release; \textbf{GFF/BED mapping} yields nearest/overlapping gene intervals; the \textbf{LLM} module (if enabled) yields natural-language explanation artifacts that must remain subordinate to structured evidence.
+
+\subsection{Why Motif2Gene suits RE research}
+The pipeline exhibits (i)~many intermediate files with tool-specific formats, (ii)~version-sensitive external databases, (iii)~threshold-dependent matches, (iv)~merged \emph{derived claims} in tabular outputs, and (v)~optional natural-language interpretation. These properties mirror broader AI-assisted analytics stacks where trust hinges on lineage rather than on a single model score.
+
+\subsection{Illustrative variability across runs}
+Archived Motif2Gene runs (e.g., \texttt{YPETHANOL\_top200\_FR}) show that alignment and gene-mapping counts can remain high while TF match counts vary by condition; the \texttt{run\_summary.json} for that run reports $194/200$ aligned regions, $15$ motifs, and $28$ TOMTOM TF matches. Such stage-dependent divergence motivates explicit traces: reviewers should see \emph{which} motif and database evidence produced each TF claim, not only aggregate counts.
+
+\section{Problem Statement and Research Questions}
+Although Motif2Gene emits structured outputs, relationships among source inputs, intermediate artifacts, final TF--gene or region--gene claims, and optional LLM narratives are not yet governed as first-class \emph{requirements artifacts} with mandatory backward trace links. Without such requirements, stakeholders struggle to audit claims, reproduce runs under evolving annotations, or detect when a database swap silently invalidates prior interpretations.
+
+\textbf{RQ1:} What requirements are necessary for end-to-end traceability in AI-assisted interpretation pipelines?
+
+\textbf{RQ2:} How should requirements models represent relationships among sources, intermediates, derived claims, version metadata, and natural-language explanations?
+
+\textbf{RQ3:} How can requirements-driven traceability be \emph{designed} to support future change-impact analysis when tools, parameters, annotations, motif databases, or prompts change?
+
+\textbf{RQ4:} How can explicit evidence-bundle and manifest links support the grounding, auditability, and reproducibility of LLM-assisted explanations, and how can these qualities be evaluated in future user studies?
+
+Section~\ref{sec:framework} addresses RQ1--RQ2; Section~\ref{sec:evaluation} reports the pilot metrics and planned extensions for RQ3--RQ4.
+
+\section{Related Work}
+\subsection{Requirements traceability}
+Traceability links life-cycle artifacts to support verification, validation, maintenance, and impact analysis~\cite{gotel1994traceability,winkler2010traceability}. Classic work emphasizes requirements--design--code--test matrices. Recent surveys highlight traceability challenges in agile and data-intensive settings; we extend mandatory typed links to scientific \emph{data products} and optional generative text.
+
+\subsection{Software provenance and scientific workflows}
+Workflow provenance records data lineage and transformations~\cite{freire2008provenance,moreau2013prov}. W3C PROV provides an interchange model for entities, activities, and agents. Scientific workflow systems such as Galaxy and Snakemake emphasize reproducible execution~\cite{goecks2010galaxy,koster2012snakemake}; our work complements this by stating \emph{acceptance requirements} on interpretation claims, not only recording execution graphs.
+
+\subsection{Machine learning reproducibility and ML engineering}
+Community efforts document reproducibility gaps and propose checklists and reporting norms~\cite{pineau2021improving,gebru2021datasheets,mitchell2019modelcards}. ``Hidden technical debt'' in ML systems~\cite{sculley2015technical} includes glue code and evolving data dependencies analogous to multi-tool genomics pipelines. We target the \emph{interpretation layer} where outputs are consumed by humans and reviewers.
+
+\subsection{Requirements engineering for AI-based systems}
+Software engineering for ML~\cite{amershi2019software} and RE perspectives on ML components~\cite{vogelsang2019software} argue that data, model, and evaluation requirements should be first-class. We instantiate a similar shift for \emph{post-hoc interpretation pipelines} that sit downstream of predictive models.
+
+\subsection{Explainable AI vs.\ trace-based explainability}
+XAI surveys distinguish local/global and model-centric explanations~\cite{arrieta2020explainable,gunning2019darpa}. Attribution maps answer ``why did the model highlight this region?'' Our framework answers ``how did this region become this TF--gene claim and this sentence?''---a pipeline-centric audit trail closer to accountability interfaces than to saliency maps alone.
+
+\subsection{LLM hallucination and grounded generation}
+Hallucination in NLG is well documented~\cite{ji2023hallucination}. Retrieval-augmented generation~\cite{lewis2020retrieval} and citation-oriented workflows reduce unsupported text. We treat grounding as an RE obligation: generated spans must \texttt{explain} specific evidence bundles, and those bundles must \texttt{support} the corresponding claims.
+
+\subsection{Traceability in scientific and ML pipelines}
+Experiment-tracking systems record runs, metrics, and artifact URIs, but typically without domain-specific acceptance rules for downstream interpretation claims; genomics routinely versions references and VCFs. Fewer works unify \emph{LLM narration} with \emph{tool-chain evidence} under explicit trace types; our Motif2Gene pilot is a concrete instantiation.
+
+\subsection{Synthesis}
+Across these strands, our work treats \textbf{claim-level traceability} itself as a requirements object: rather than only logging workflow execution or explaining model predictions, the framework specifies which evidence links must exist before a derived scientific claim or LLM-generated explanation is considered acceptable.
+
+\section{Requirements-Driven Traceability Framework}
+\label{sec:framework}
+
+\subsection{Design principles}
+\textbf{P1---Evidence first:} no user-facing claim is admissible without at least one evidence bundle. \textbf{P2---Manifest completeness:} every bundle references exactly one run manifest capturing inputs, checksums, tool and database versions, parameters, and LLM configuration (if any). \textbf{P3---Separation of concerns:} the LLM is not a source of truth; it may summarize or contextualize only through links to bundles. \textbf{P4---Proportionality of claims:} structured outputs support prioritization, not causal proof; NL must not strengthen epistemic status beyond linked evidence.
+
+\subsection{Artifact types}
+We partition the conceptual model into: \emph{SourceInput} (regions FASTA, reference FASTA, GFF, motif database files, optional chromosome map); \emph{Configuration} (pipeline mode, MEME/TOMTOM parameters, thresholds, LLM model and prompt template identifiers); \emph{IntermediateArtifact} (e.g., gene BED, SAM, aligned BED, nearest-gene BED, MEME outputs, TOMTOM TSV, merged integration files); \emph{DerivedClaim} (typed rows in integrated CSV/JSON such as TF--gene associations with scores---\textbf{not} treated as confirmed biological mechanisms, but as structured interpretations produced under recorded parameters and thresholds); \emph{EvidenceBundle} (structured justification object referencing intermediates and scores); \emph{GeneratedExplanation} (optional LLM output segmented into spans); and \emph{ValidationReport} (trace coverage, orphans, stale flags).
+
+\subsection{Trace link types}
+Table~\ref{tab:linktypes} summarizes the typed vocabulary used in requirements and validation. Links are directed; backward queries traverse \texttt{supports} and \texttt{explains} from claims and text to evidence; forward impact (stretch) traverses \texttt{invalidates} and dependency edges.
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.15}
+\caption{Typed trace links (excerpt).}
+\label{tab:linktypes}
+\centering
+{\footnotesize
+\begin{tabularx}{\columnwidth}{@{}l X@{}}
+\toprule
+\textbf{Link} & \textbf{Semantics} \\
+\midrule
+\texttt{derived\_from} & Downstream artifact produced from specified upstream artifact(s). \\
+\texttt{configured\_by} & Artifact or claim scoped by a parameter set recorded in the manifest. \\
+\texttt{matched\_against} & Motif match interpreted against a named database release and version hash. \\
+\texttt{supports} & Intermediate or bundle element provides evidential support for a derived claim. \\
+\texttt{explains} & NL span summarizes or contextualizes specific claims via bundle identifiers. \\
+\texttt{invalidates} & Change event marks claims or bundles stale pending recomputation. \\
+\texttt{manifested\_in} & Artifact or bundle recorded under a run manifest identifier. \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+
+\subsection{Run manifest requirement}
+Each execution SHALL emit a machine-readable manifest minimally containing: \texttt{run\_id}; UTC timestamps; cryptographic checksums of each input file; tool names and versions (e.g., Bowtie2, MEME suite, Python stack); reference assembly identifier; logical labels and checksums for GFF and motif databases; serialized configuration; output file paths; and, if used, LLM provider, model id, temperature/top-$p$, and a hash of the prompt template. This satisfies reproducibility obligations and anchors bundles.
+
+\subsection{Evidence bundle requirement}
+Each \emph{DerivedClaim} SHALL reference one or more bundles. A bundle minimally lists: stable region identifiers; alignment coordinates on the reference; MEME motif identifiers; TOMTOM hit identifiers with $q$-values or scores used for acceptance; gene mapping records (nearest and/or overlap); distance or overlap metrics; threshold values applied at match time; and the \texttt{run\_manifest\_id}. Bundles may be shared by multiple claims when evidence overlaps.
+
+\subsection{Stakeholder-driven elicitation (summary)}
+Elicitation scenarios used to derive P1--P4 and rules R1--R5 include: (i)~a reviewer asking ``which MEME/TOMTOM lines support TF $X$ for gene $Y$?''; (ii)~a maintainer swapping JASPAR releases and needing to know which cached narratives are obsolete; (iii)~a researcher comparing two Streamlit runs with different MEME widths; (iv)~an auditor verifying checksums and tool versions for publication supplements. These map to classical RE elicitation patterns (interviews, walkthroughs, failure analysis) but center on \emph{artifact graphs} instead of UI widgets alone.
+
+\subsection{Forward impact (stretch, conceptual)}
+Given a change event $\Delta$ (annotation checksum, database version, threshold, or prompt hash), let $G$ be the directed acyclic graph induced by \texttt{derived\_from} and \texttt{configured\_by}. A minimal forward-impact operator marks all descendants of the changed node in $G$, then applies \texttt{invalidates} to bundles and claims whose support intersects affected intermediates. MVP can approximate this with manual queries plus stale flags; automation is stretch.
+
+\subsection{Consistency rules}
+We encode enforceable rules: (R1)~no derived claim without $\geq 1$ bundle via \texttt{supports}; (R2)~each LLM span that names a TF, gene, motif, or phenotype MUST cite $\geq 1$ bundle id; (R3)~each bundle references exactly one manifest; (R4)~if annotation or motif DB checksum changes, dependent bundles and claims are marked \texttt{stale} until recomputed; (R5)~NL MUST NOT assert causal mechanisms beyond what structured scores and pipeline semantics support.
+
+\subsection{Requirements specification (excerpt)}
+Table~\ref{tab:reqspec} lists representative \textbf{shall} requirements elicited for Motif2Gene-class pipelines. They are intentionally testable: each maps to validator logic or manual audit steps.
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.12}
+\caption{Excerpt of requirements specification (IDs and acceptance tests).}
+\label{tab:reqspec}
+\centering
+{\scriptsize
+\begin{tabularx}{\columnwidth}{@{}c X c@{}}
+\toprule
+\textbf{ID} & \textbf{Requirement statement} & \textbf{Priority} \\
+\midrule
+REQ-T1 & Every run SHALL emit \texttt{run\_manifest.json} with checksums for regions FASTA, reference, GFF, motif DB, and tool versions. & Must \\
+REQ-T2 & Every derived claim row SHALL reference $\geq 1$ evidence bundle id. & Must \\
+REQ-T3 & Every bundle SHALL list MEME/TOMTOM/GFF-mapping pointers sufficient to reproduce the claim's support set. & Must \\
+REQ-T4 & Every LLM span SHALL include bundle ids in a machine-readable sidecar. & Must (if LLM enabled) \\
+REQ-T5 & Validators SHALL compute trace coverage and orphan counts per run. & Must \\
+REQ-T6 & On annotation DB checksum change, dependent bundles SHALL be marked stale (forward impact, stretch automation). & Should \\
+REQ-T7 & Generated explanations SHALL preserve the epistemic strength of linked evidence and SHALL NOT convert associations into causal claims. & Must \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize\sffamily,
+  node distance=5mm and 6mm,
+  box/.style={rectangle, draw, rounded corners=1.5pt, align=center, inner sep=2pt, minimum height=7mm},
+  flow/.style={-{Stealth[length=1.6mm]}, thick}
+]
+\node[box] (src) {SourceInputs\\FASTA, GFF, DB};
+\node[box, right=of src] (cfg) {Configuration\\params, prompts};
+\node[box, below=of $(src)!0.5!(cfg)$] (pipe) {PipelineStages\\align, motifs, TOMTOM};
+\node[box, below=of pipe] (mid) {Intermediate\\Artifacts};
+\node[box, below=of mid] (eb) {EvidenceBundles};
+\node[box, left=7mm of eb] (man) {RunManifest};
+\node[box, below=of eb] (dc) {DerivedClaims};
+\node[box, below=of dc] (llm) {Generated\\Explanations};
+\node[box, right=7mm of llm] (val) {TraceChecks\\coverage, stale};
+
+\draw[flow] (src) -- (pipe);
+\draw[flow] (cfg) -- (pipe);
+\draw[flow] (pipe) -- (mid);
+\draw[flow] (mid) -- (eb);
+\draw[flow] (man) -- (eb);
+\draw[flow] (eb) -- (dc);
+\draw[flow] (dc) -- (llm);
+\draw[flow] (eb) to[bend left=12] (val);
+\draw[flow] (llm) -- (val);
+\end{tikzpicture}
+\caption{Generic conceptual flow (any multi-stage interpretation pipeline): inputs and configuration drive processing; manifest-anchored bundles justify claims and optional LLM explanations; trace checks enforce requirements. Not tool-specific.}
+\label{fig:framework}
+\end{figure}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/motif2gene_traceability_architecture.png}
+\caption{Motif2Gene traceability architecture: concrete pipeline stages (Bowtie2 $\rightarrow$ gene mapping $\rightarrow$ MEME $\rightarrow$ TOMTOM $\rightarrow$ integration), named intermediate artifacts, traceability outputs (\texttt{run\_manifest.json}, \texttt{evidence\_bundles.json}, \texttt{trace\_validation\_report.json}), derived TF--gene claims, optional span-linked LLM text, and typed links (legend). Dashed edges indicate \texttt{matched\_against} and stretch \texttt{invalidates}.}
+\label{fig:m2gtrace}
+\end{figure*}
+
+\section{Application to Motif2Gene}
+\label{sec:application}
+
+\subsection{Current Motif2Gene outputs}
+
+The current baseline pipeline emits the following artifacts:
+
+\begin{itemize}
+    \item \textbf{Alignment:} \texttt{\detokenize{aligned.sam}}, \texttt{\detokenize{aligned.bed}}.
+    \item \textbf{Gene mapping:} \texttt{\detokenize{nearest_genes.bed}}.
+    \item \textbf{Motif discovery:} \texttt{\detokenize{meme_output/meme.txt}}.
+    \item \textbf{TF matching:} \texttt{\detokenize{tomtom_output/tomtom.tsv}}.
+    \item \textbf{Integrated reports:} \texttt{\detokenize{integrated_report.txt}}, \texttt{\detokenize{TF_Closest_Genes_Report.csv}}.
+    \item \textbf{Run/narrative outputs:} \texttt{\detokenize{run_summary.json}}, \texttt{\detokenize{literature_report*.md}}.
+\end{itemize}
+
+These files correspond to intermediate and derived artifact classes, but they do \textbf{not} yet include manifests or evidence bundles as first-class files.
+
+Fig.~\ref{fig:framework} summarizes the generic traceability flow that motivates the framework: source inputs and configuration produce intermediate artifacts, which are anchored by manifests and evidence bundles before supporting claims and optional generated explanations.
+
+\subsection{Mapping artifacts to the model}
+GFF-derived gene BED, SAM/BED alignment products, MEME and TOMTOM outputs, and integrated CSV/JSON maps naturally to \emph{IntermediateArtifact} and \emph{DerivedClaim}. Optional LLM markdown reports map to \emph{GeneratedExplanation}. The Streamlit/CLI configuration object corresponds to \emph{Configuration} alongside external tool invocations.
+
+\subsection{Required traceability extensions (MVP)}
+
+The MVP adds four traceability artifacts and checks:
+
+\begin{itemize}
+    \item \textbf{Run manifest:} \texttt{\detokenize{run_manifest.json}}, containing checksums, tool versions, and configuration metadata.
+    \item \textbf{Evidence bundles:} \texttt{\detokenize{evidence_bundles.json}}, linking each CSV claim to MEME, TOMTOM, and gene-mapping evidence.
+    \item \textbf{Validation report:} \texttt{\detokenize{trace_validation_report.json}}, reporting trace coverage and orphan counts.
+    \item \textbf{LLM sidecar:} JSON mappings from \texttt{\detokenize{span_id}} to \texttt{\detokenize{bundle_ids}} when LLM explanations are enabled.
+\end{itemize}
+
+For the pilot, a local post-processing script was used to generate these artifacts from the archived Motif2Gene output directory; publishing and integrating this script into the main pipeline is left for future work.
+
+Fig.~\ref{fig:m2gtrace} specializes the generic traceability flow to Motif2Gene by showing concrete pipeline stages, named intermediate artifacts, traceability outputs, derived TF--gene claims, optional LLM summaries, and typed trace links.
+
+\subsection{Concrete walkthrough (archived run \texttt{YPETHANOL\_top200\_FR})}
+Consider aggregated claim \textbf{\texttt{C001}}: TF profile \texttt{MA0297.1} with gene \texttt{YHR115C} (45 regions) from \texttt{TF\_Closest\_Genes\_Report.csv}. \textbf{MEME-5} reports consensus \texttt{GSCYCMRCKGTRAACMSTAC} with integrated TF match $q\approx 0.146$ (see \texttt{tomtom.tsv} row for query \texttt{GSCYCMRCKGTRAACMSTAC} vs.\ \texttt{MA0297.1}). Exemplar input region \textbf{FR54} aligns to \texttt{ref|NC\_001140|} coordinates \textbf{341032--341133} with nearest gene \texttt{YHR115C} in \texttt{nearest\_genes.bed}. Bundle \textbf{\texttt{B001}} ties these artifacts to \texttt{C001} and to manifest \textbf{\texttt{RUN-YPETHANOL\_top200\_FR-001}}. This walkthrough is \emph{not} synthetic: coordinates and $q$-values come from the archived run directory bundled with this repository's sample outputs.
+
+\subsection{Stretch goals}
+Forward graph for automated invalidation on annotation or database updates; Streamlit dashboards for trace coverage and missing links (visual analytics for RE~\cite{gotel1994traceability}); richer diff views across paired runs.
+
+\subsection{Traceability example (tabular)}
+Table~\ref{tab:traceexample} restates the concrete \texttt{C001}/\texttt{B001} walkthrough using link vocabulary from Section~\ref{sec:framework}.
+
+\begin{table*}[!t]
+\caption{Backward trace for real aggregated claim C001 in the YPETHANOL top-200 FR run.}
+\label{tab:traceexample}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.25}
+
+\begin{tabularx}{\textwidth}{@{}
+>{\raggedright\arraybackslash}p{2.7cm}
+>{\raggedright\arraybackslash}p{2.0cm}
+>{\raggedright\arraybackslash}X
+>{\raggedright\arraybackslash}p{3.0cm}
+@{}}
+\toprule
+\textbf{Element} & \textbf{Link} & \textbf{Evidence} & \textbf{Note} \\
+\midrule
+
+\makecell[l]{C001\\(CSV row 1)}
+& supports
+& \makecell[l]{TF--gene row: MA0297.1, YHR115C, count 45\\
+  Source: TF closest-genes report}
+& Derived claim \\
+
+B001
+& supports
+& \makecell[l]{MEME motif: GSCYCMRCKGTRAACMSTAC\\
+TOMTOM $q=0.145833$; regions FR54/68/73}
+& Bundle JSON (pilot) \\
+
+FR54 alignment
+& derived\_from
+& \makecell[l]{aligned BED coordinate:\\
+ref\textbar NC\_001140\textbar:341032--341133}
+& Model input region id \\
+
+YHR115C mapping
+& derived\_from
+& nearest-gene record for FR54
+& Nearest-gene assignment \\
+
+\makecell[l]{C001,\\B001}
+& manifested\_in
+& \makecell[l]{Run manifest:\\
+RUN-YPETHANOL\_top200\_FR-001}
+& SHA-256 hashes recorded \\
+
+LLM span
+& explains
+& cites B001 and C001
+& Curated span-level link \\
+
+GFF swap
+& invalidates
+& bundles using prior GFF checksum
+& Stretch: forward impact \\
+
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{Evaluation and Pilot Results}
+\label{sec:evaluation}
+
+\subsection{Design summary (ongoing)}
+We retain the phased plan (instrumentation audit $\rightarrow$ automated validators $\rightarrow$ expanded human study). RQ3 forward-impact automation remains stretch; this section emphasizes \emph{implemented} pilot outputs for RQ1--RQ2 and partial RQ4.
+
+\subsection{Pilot implementation and instrumentation boundary}
+The pilot is implemented as a \textbf{post-processing instrumentation layer} over an archived Motif2Gene output directory: it does \textbf{not} modify the core pipeline execution path in \texttt{pipeline\_core}. It therefore demonstrates feasibility of the trace model, schemas, and validators, while native emitters in the orchestrator remain future work.
+
+We executed \texttt{build\_pilot\_artifacts.py} on \texttt{pipeline\_output/YPETHANOL\_top200\_FR/}, producing \texttt{run\_manifest.json} (checksums for six key artifacts), \texttt{evidence\_bundles.json} (one bundle per TF--gene CSV row), and \texttt{trace\_validation\_report.json}. The generator reads \texttt{TF\_Closest\_Genes\_Report.csv}, assigns stable claim ids \texttt{C001}--\texttt{C512}, synthesizes bundles \texttt{B001}--\texttt{B512}, enriches the MA0297.1$\rightarrow$YHR115C row with MEME/TOMTOM and BED pointers, and writes validation metrics. The manifest pins SHA-256 values (e.g., \texttt{tomtom.tsv} hash prefix \texttt{104e70f8...}) so reviewers can detect silent file swaps.
+
+\subsection{Trace coverage (RQ1--RQ2)}
+The TF--gene report contains $512$ unique aggregated claims in our snapshot. \textbf{Existing baseline:} no bundle file implies no explicit claim-to-bundle records, i.e., $0\%$ coverage and $512$ orphan claims under REQ-T2 for this artifact. \textbf{Pilot (post-linking):} each CSV row receives a bundle id \texttt{B001}--\texttt{B512}, yielding complete claim-to-bundle linkage for \emph{this artifact class in this archived run} and zero orphans (Table~\ref{tab:pilotmetrics}). This does \textbf{not} imply full traceability across all intermediate files, UI views, optional LLM outputs, or all \texttt{run\_mode} variants---only the primary aggregated CSV as scoped here.
+
+\begin{table}[!t]
+\caption{Pilot trace metrics for the YPETHANOL top-200 FR run.}
+\label{tab:pilotmetrics}
+\centering
+\begin{tabular}{@{}l r@{}}
+\toprule
+\textbf{Metric} & \textbf{Value} \\
+\midrule
+Derived claims (CSV rows) & 512 \\
+Bundles synthesized & 512 \\
+Trace coverage (CSV claims with $\geq 1$ bundle) & $100\%$ \\
+Orphan claims after pilot & 0 \\
+Baseline orphan claims (no bundles) & 512 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Preliminary LLM narrative illustration (RQ4)}
+We compared auto-generated text in \texttt{literature\_report.md} (no bundle ids) against a curated rewrite in \texttt{llm\_trace\_comparison.md} that cites \texttt{B001}/\texttt{C001} and removes unsupported pathway assertions. Table~\ref{tab:llmpilot} shows an \textbf{informal} internal rubric ($n{=}2$, non-blinded). These scores are a \textbf{feasibility signal only} and do \textbf{not} constitute a statistically valid user study; formal evaluation is future work.
+
+\begin{table}[!t]
+\caption{Informal internal rubric for LLM grounding (1=low, 5=high); not a formal evaluation.}
+\label{tab:llmpilot}
+\centering
+\begin{tabular}{@{}l c c@{}}
+\toprule
+\textbf{Criterion} & \textbf{w/o trace links} & \textbf{w/ bundle refs} \\
+\midrule
+Grounding in pipeline facts & 2.5 & 4.5 \\
+Auditability & 2.0 & 5.0 \\
+Conservative wording (R5) & 2.0 & 4.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Manifest and checksum excerpt}
+The committed \texttt{run\_manifest.json} records \texttt{run\_id}, tool versions, and \texttt{input\_checksums\_sha256} for six artifacts (including \texttt{run\_summary.json}, \texttt{TF\_Closest\_Genes\_Report.csv}, \texttt{aligned.bed}, \texttt{nearest\_genes.bed}, \texttt{meme\_output/meme.txt}, and \texttt{tomtom\_output/tomtom.tsv}). Excerpted SHA-256 prefixes appear in Table~\ref{tab:hashes}; full JSON is under \texttt{docs/traceability\_pilot/}.
+
+\begin{table}[!t]
+\caption{Pilot SHA-256 prefixes (full hashes in JSON files).}
+\label{tab:hashes}
+\centering
+{\scriptsize
+\begin{tabular}{@{}l l@{}}
+\toprule
+\textbf{Artifact} & \textbf{SHA-256 (prefix\ldots)} \\
+\midrule
+\texttt{run\_summary.json} & \texttt{41b52e4a69b51b4a\ldots} \\
+\texttt{TF\_Closest\_Genes\_Report.csv} & \texttt{cfd5e8d9c8527e6a\ldots} \\
+\texttt{tomtom.tsv} & \texttt{104e70f86edf2fb2\ldots} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\subsection{Pilot schema subset and validator sketch}
+Tables~\ref{tab:manfields}--\ref{tab:bundfields} summarize pilot fields aligned with REQ-T1--REQ-T3. Listing~\ref{lst:val} sketches validator checks for REQ-T2 and REQ-T5.
+
+\begin{table}[!t]
+\caption{Representative run manifest fields in the pilot.}
+\label{tab:manfields}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{0.34\columnwidth}
+>{\raggedright\arraybackslash}p{0.56\columnwidth}
+@{}}
+\toprule
+\textbf{Field} & \textbf{Purpose} \\
+\midrule
+
+\texttt{run\_id} 
+& Stable identifier for the analysis run. \\
+
+\makecell[l]{\texttt{input\_checksums}\\\texttt{\_sha256}}
+& Detects drift in inputs and key intermediates. \\
+
+\makecell[l]{\texttt{tools}, \texttt{reference},\\\texttt{configuration}}
+& Records versions and logical labels for reproduction. \\
+
+\texttt{outputs}
+& Lists relative paths to canonical result files. \\
+
+\texttt{llm}
+& Records provider, model, and prompt hash when LLM output is enabled; null in this pilot. \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\caption{Representative evidence bundle fields in the pilot.}
+\label{tab:bundfields}
+\centering
+{\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\columnwidth}
+                >{\raggedright\arraybackslash}p{0.56\columnwidth}@{}}
+\toprule
+\textbf{Field} & \textbf{Purpose} \\
+\midrule
+\texttt{bundle\_id}, \texttt{claim\_ids} 
+& Link bundles to derived claims (REQ-T2). \\
+
+\texttt{tf\_id}, \texttt{gene}, \texttt{region\_count\_aggregate} 
+& CSV alignment for validation. \\
+
+\texttt{meme\_*}, \texttt{tomtom\_*}, \texttt{alignment\_*}, \texttt{nearest\_gene\_*} 
+& Optional enrichment for audit (REQ-T3). \\
+
+\texttt{run\_manifest\_id} 
+& Anchors bundle to manifest (REQ-T1, REQ-T3). \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\fbox{\begin{minipage}{0.92\columnwidth}\scriptsize\ttfamily
+\textbf{for} each derived claim row $c$:\\
+\ \ \textbf{if} $c$.bundle\_ids is empty \textbf{then} flag orphan\_claim($c$)\\
+\ \ \textbf{for} each bundle id $b$ in $c$.bundle\_ids:\\
+\ \ \ \ \textbf{if} bundle[$b$] missing \textbf{then} flag missing\_bundle($c$,$b$)\\
+\ \ \ \ \textbf{if} bundle[$b$].run\_manifest\_id invalid \textbf{then} flag orphan\_bundle($b$)\\
+\textbf{for} each LLM span $s$ (if sidecar present):\\
+\ \ \textbf{if} $s$ mentions TF/gene/motif/phenotype \textbf{and} $s$.bundle\_ids empty\\
+\ \ \ \ \textbf{then} flag orphan\_span($s$)\\
+emit trace\_coverage, orphan\_counts
+\end{minipage}}
+\caption{Validator sketch for REQ-T2/REQ-T5 (pilot logic).}
+\label{lst:val}
+\end{figure}
+
+\subsection{Reproducibility and change scenarios (next steps)}
+Checksums in the manifest already enable \emph{bit-exact} detection of input drift (RQ3 prerequisite). Re-running the generator after a GFF swap would bump checksums and allow marking bundles stale per REQ-T6; we leave quantified stale counts to future automation.
+
+\section{Discussion}
+The framework shifts assurance from informal expert review alone to explicit, machine-checkable obligations. Compared to generic provenance logging, we prescribe \emph{which} links must exist for acceptance. Compared to model-only explainability, we ask how a \emph{pipeline} transforms evidence into claims and language. The pilot shows that a post-hoc linker can achieve \textbf{complete claim-to-bundle linkage} for the primary TF--gene CSV artifact in one archived run, but it does \textbf{not} yet guarantee end-to-end coverage across every intermediate file, Streamlit view, optional LLM report, or all run modes. Native emitters in the orchestrator should attach bundles at integration time to reduce drift between on-disk outputs and sidecar JSON. Limitations include manifest size for large batches; compression strategies (e.g., content-addressed stores) are future work.
+
+\section{Threats to Validity}
+\textit{Construct validity:} trace metrics do not guarantee biological correctness. \textit{Conclusion validity:} the pilot demonstrates \emph{structural} link completeness for one artifact class, not usefulness or correctness of biological interpretation, nor user trust at scale. \textit{Internal validity:} bundles are synthesized by an external script in the pilot, not yet by the orchestrator; the LLM rubric is informal ($n{=}2$). \textit{Tooling validity:} post-hoc linking may miss runtime context (e.g., transient paths, environment variables) that native instrumentation could capture. \textit{External validity:} formats are pipeline-specific, though the requirement patterns should transfer to other AI-assisted scientific stacks.
+
+\section{Conclusion}
+We presented a requirements-driven approach to traceability and trace-based explainability for AI-assisted interpretation pipelines, instantiated on Motif2Gene with an executable pilot (manifests, bundles, validation metrics, real walkthrough, preliminary LLM illustration). Future work integrates emitters into \texttt{pipeline\_core}, automates forward-impact queries, and expands formal user studies. The broader implication is that AI-assisted scientific explanations should be treated not only as generated text but as \textbf{requirements-governed artifacts} whose evidence, configuration, and provenance can be validated.
+
+\bibliographystyle{IEEEtran}
+\begin{thebibliography}{00}
+\bibitem{gotel1994traceability}
+O.~C. Gotel and A.~C.~W. Finkelstein, ``An analysis of the requirements traceability problem,'' in \emph{Proc. IEEE Int. Conf. Requirements Engineering}, 1994, pp. 94--101.
+
+\bibitem{winkler2010traceability}
+J. Winkler and J. von Pilgrim, ``A survey of traceability in requirements engineering and model-driven development,'' \emph{Softw. Syst. Model.}, vol.~9, no.~4, pp. 529--565, 2010.
+
+\bibitem{freire2008provenance}
+J. Freire, D. Koop, E. Santos, and C.~T. Silva, ``Provenance for computational tasks: A survey,'' \emph{Comput. Sci. Eng.}, vol.~10, no.~3, pp. 11--21, 2008.
+
+\bibitem{ji2023hallucination}
+Z. Ji \emph{et al.}, ``Survey of hallucination in natural language generation,'' \emph{ACM Comput. Surv.}, vol.~55, no.~12, 2023, Art. no. 248.
+
+\bibitem{langmead2012}
+B. Langmead and S.~L. Salzberg, ``Fast gapped-read alignment with Bowtie~2,'' \emph{Nat. Methods}, vol.~9, no.~4, pp. 357--359, 2012.
+
+\bibitem{bailey2015}
+T.~L. Bailey \emph{et al.}, ``MEME SUITE: tools for motif discovery and searching,'' \emph{Nucleic Acids Res.}, vol.~37, pp. W202--W208, 2009.
+
+\bibitem{castro2024}
+E. Castro-Mondragon \emph{et al.}, ``JASPAR 2024: 20th anniversary of the open-access database of transcription factor binding profiles,'' \emph{Nucleic Acids Res.}, vol.~52, pp. D174--D182, 2024.
+
+\bibitem{goecks2010galaxy}
+J. Goecks, A. Nekrutenko, J. Taylor, ``Galaxy: a comprehensive approach for supporting accessible, reproducible, and transparent computational research in the life sciences,'' \emph{Genome Biol.}, vol.~11, no.~8, p. R86, 2010.
+
+\bibitem{koster2012snakemake}
+J. Koster and S. Rahmann, ``Snakemake---a scalable bioinformatics workflow engine,'' \emph{Bioinformatics}, vol.~28, no.~19, pp. 2520--2522, 2012.
+
+
+\bibitem{moreau2013prov}
+L. Moreau, P. Missier, K. Belhajjame, R. B'Far, J. Cheney, S. Coppens,
+S. Cresswell, Y. Gil, P. Groth, G. Klyne, T. Lebo, J. McCusker,
+S. Miles, J. Myers, S. Sahoo, and C. Tilmes, ``PROV-DM: The PROV
+Data Model,'' W3C Recommendation, Apr. 2013. [Online]. Available:
+https://www.w3.org/TR/prov-dm/
+
+\bibitem{pineau2021improving}
+Joelle~Pineau, Philippe~Vincent-Lamarre, Koustuv~Sinha, Vincent~Lariviere, Alina~Beygelzimer, Florence~d'Alch\'e-Buc, Emily~Fox, and Hugo~Larochelle, ``Improving reproducibility in machine learning research (a report from the NeurIPS 2019 reproducibility program),'' \emph{J. Mach. Learn. Res.}, vol.~22, no.~164, pp. 1--20, 2021.
+
+\bibitem{gebru2021datasheets}
+T. Gebru \emph{et al.}, ``Datasheets for datasets,'' \emph{Commun. ACM}, vol.~64, no.~12, pp. 86--92, 2021.
+
+\bibitem{mitchell2019modelcards}
+M. Mitchell, S. Wu, A. Zaldivar, P. Barnes, L. Vasserman, B. Hutchinson,
+E. Spitzer, I. D. Raji, and T. Gebru, ``Model cards for model reporting,''
+in \emph{Proc. Conf. Fairness, Accountability, and Transparency (FAT*)},
+2019, pp. 220--229, doi: 10.1145/3287560.3287596.
+
+\bibitem{sculley2015technical}
+D. Sculley \emph{et al.}, ``Hidden technical debt in machine learning systems,'' in \emph{Adv. Neural Inf. Process. Syst.}, 2015, pp. 2503--2511.
+
+\bibitem{amershi2019software}
+S. Amershi \emph{et al.}, ``Software engineering for machine learning: A case study,'' in \emph{Proc. IEEE/ACM 41st Int. Conf. Softw. Eng. Softw. Eng. Pract.}, 2019, pp. 291--300.
+
+\bibitem{vogelsang2019software}
+A. Vogelsang and M. Borg, ``Requirements engineering for machine learning:
+Perspectives from data scientists,'' in \emph{Proc. 2019 IEEE 27th
+International Requirements Engineering Conf. Workshops (REW)}, 2019,
+pp. 245--251, doi: 10.1109/REW.2019.00050.
+
+\bibitem{arrieta2020explainable}
+A.~B. Arrieta \emph{et al.}, ``Explainable artificial intelligence (XAI): Concepts, taxonomies, opportunities and challenges toward responsible AI,'' \emph{Inf. Fusion}, vol.~58, pp. 82--115, 2020.
+
+\bibitem{gunning2019darpa}
+D. Gunning \emph{et al.}, ``XAI---Explainable artificial intelligence,'' \emph{AI Magazine}, vol.~40, no.~3, pp. 44--58, 2019.
+
+\bibitem{lewis2020retrieval}
+P. Lewis \emph{et al.}, ``Retrieval-augmented generation for knowledge-intensive NLP tasks,'' in \emph{Adv. Neural Inf. Process. Syst.}, 2020.
+\end{thebibliography}
+
+\end{document}
