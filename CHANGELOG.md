@@ -154,6 +154,14 @@ outside its region location; default mode 748 MEME + 5 FIMO rows, paper mode (pr
 Sites in regions that did not align to the genome are skipped (no position). Instances are clamped to the aligned
 region, because gapped alignments (indels) make the linear local-to-genome projection a few bp off (same as FIMO).
 
+Streamlit Results tab, section "Motif instances and their nearest genes" (charts in `motif2gene/instance_charts.py`):
+filters (source, primary location only, motif) and four views - Locus view (genome-browser style: one lane per
+motif instance with strand arrows, then one lane per slot with the nearest gene, distance and rank; yellow = nearest
+of the four; pick region and genome location), Nearest-gene slots (motif x slot heatmap), Distances (per motif),
+Top genes (stacked by motif). Checked with Streamlit AppTest (no exceptions, filters and region/location switching)
+and by rendering the charts from the real YPDKCL2M data. Note: multi-copy regions (e.g. subtelomeric Y' elements:
+YAR060C / YHR212C) dominate "Top genes" unless "Primary location only" is ticked.
+
 ### 4.8 Retrofit tool
 `scripts/add_strand_neighbors_to_run.py` adds all of the above (including the motif-instance report) to a finished run without re-running
 MEME/TOMTOM/FIMO. It overwrites the aggregate reports unless `--keep-aggregates` (writes

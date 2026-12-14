@@ -540,6 +540,83 @@ def _render_strand_neighbors(run_path, key_prefix="res"):
     )
 
 
+def _render_motif_instance_viz(run_path, key_prefix="res"):
+    """Charts for Motif_Instance_Neighbors_Report.csv (MEME sites + FIMO hits)."""
+    import re
+    from motif2gene import instance_charts as ic
+    csv_path = os.path.join(run_path, "Motif_Instance_Neighbors_Report.csv")
+    if not os.path.isfile(csv_path):
+        return
+    try:
+        df = ic.load_instances(csv_path)
+    except Exception as exc:
+        st.warning(f"Could not read the motif-instance report: {exc}")
+        return
+    if df.empty:
+        return
+
+    st.divider()
+    st.subheader("Motif instances and their nearest genes")
+    st.caption(
+        "Each motif occurrence (MEME site or FIMO hit) with the closest gene in four slots: same or "
+        "opposite strand as the motif, upstream or downstream of it. Distances are measured from the "
+        "motif instance itself."
+    )
+    f1, f2, f3 = st.columns([1.2, 1.2, 2])
+    with f1:
+        sources = st.multiselect("Source", sorted(df["Source"].unique()),
+                                 default=sorted(df["Source"].unique()), key=f"{key_prefix}_mi_src")
+    with f2:
+        multi = bool((df["Location_Count"] > 1).any())
+        primary_only = st.checkbox("Primary location only", value=False, disabled=not multi,
+                                   key=f"{key_prefix}_mi_prim",
+                                   help="Regions that match several genome copies have one row per copy.")
+    with f3:
+        motifs = st.multiselect("Motif (empty = all)", sorted(df["Motif_Label"].unique()),
+                                key=f"{key_prefix}_mi_motif")
+    d = df[df["Source"].isin(sources)] if sources else df.iloc[0:0]
+    if primary_only:
+        d = d[d["Is_Primary"] == "Yes"]
+    if motifs:
+        d = d[d["Motif_Label"].isin(motifs)]
+    if d.empty:
+        st.info("No motif instances match these filters.")
+        return
+    st.caption(f"{len(d):,} instances, {d['Region_ID'].nunique():,} regions, "
+               f"{d['Motif_Label'].nunique()} motifs")
+
+    t_locus, t_slots, t_dist, t_genes = st.tabs(
+        ["Locus view", "Nearest-gene slots", "Distances", "Top genes"])
+
+    with t_locus:
+        def _num(x):
+            m = re.search(r"\d+", x)
+            return int(m.group()) if m else 0
+        regions = sorted(d["Region_ID"].unique(), key=_num)
+        lc1, lc2 = st.columns([2, 1])
+        with lc1:
+            region = st.selectbox("Region", regions, key=f"{key_prefix}_mi_region")
+        locs = sorted(d.loc[d["Region_ID"] == region, "Location_Index"].dropna().astype(int).unique())
+        with lc2:
+            loc = st.selectbox("Genome location", locs, key=f"{key_prefix}_mi_loc",
+                               help="Location 1 is the primary alignment.")
+        st.plotly_chart(ic.locus_figure(d, region, loc), use_container_width=True,
+                        key=f"{key_prefix}_mi_locus")
+        st.caption("Boxes on the top lane are motif instances (coloured by motif, arrow = strand). The lanes "
+                   "below hold the closest gene in each slot; yellow marks the nearest of the four. "
+                   "Hover for coordinates, distance and p-values; drag to zoom.")
+    with t_slots:
+        st.plotly_chart(ic.slot_heatmap(d), use_container_width=True, key=f"{key_prefix}_mi_heat")
+    with t_dist:
+        lim = st.select_slider("Show instances within (bp)", options=[500, 1000, 2500, 5000, 10000, "all"],
+                               value="all", key=f"{key_prefix}_mi_lim")
+        st.plotly_chart(ic.distance_chart(d, None if lim == "all" else int(lim)),
+                        use_container_width=True, key=f"{key_prefix}_mi_dist")
+    with t_genes:
+        n = st.slider("Top genes", 5, 40, 20, key=f"{key_prefix}_mi_topn")
+        st.plotly_chart(ic.top_genes_chart(d, n), use_container_width=True, key=f"{key_prefix}_mi_genes")
+
+
 def _render_steps(steps, idx=-1, fail=-1):
     h = ""
     for i,(ic,lb) in enumerate(steps):
@@ -909,6 +986,7 @@ with tab_results:
             st.warning("No results CSV in this run.")
 
         _render_strand_neighbors(sp, key_prefix="res")
+        _render_motif_instance_viz(sp, key_prefix="res")
 
 
 # ===== TAB 3: EXPLORE ======================================================
